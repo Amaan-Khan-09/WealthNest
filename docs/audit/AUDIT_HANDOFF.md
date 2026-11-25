@@ -44,6 +44,8 @@ The files are on the public repo (raw links open/download directly on a phone; o
 
 All are invented ("Synthetic sample ... Not a real bank statement"). Never upload anything real.
 
+> **On a phone, start with [`PHONE_WALKTHROUGH.md`](PHONE_WALKTHROUGH.md):** first record which document types the app *offers*, send that to the assistant, and only then pick a fixture. The run sheet below assumes bank-statement import is offered.
+
 ## 4. Run sheet (≈30 min). Record the exact words on screen
 **A. Find statement import (5 min).** Sign in. Where is import: onboarding, the Add button, an account card, Settings? How many taps from home? What does the screen say about supported documents, banks, size, passwords?
 **B. Clean file (8 min).** Import file 1. Is a bank-statement PDF accepted? Exact status/message; progress; what you can inspect afterwards (dates, transactions, balances, opening/closing); did family net worth change.

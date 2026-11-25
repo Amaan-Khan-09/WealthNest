@@ -65,7 +65,7 @@ Things only the team can supply. The package is **not ready to upload** until th
 
 1. **Live-app audit evidence** (30% of the score): **not performed yet, 0 of 3 observations verified.** The assistant cannot operate a mobile app. The official link
    (`wealthnest.sng.link/D7wl6/n0lh6` → Play `com.wealthnest.app` / App Store `id6757753223`, Tatvartha WealthNest AI Pvt Ltd) is verified. Follow
-   [`docs/audit/AUDIT_HANDOFF.md`](docs/audit/AUDIT_HANDOFF.md) (exact run sheet and the synthetic files in `fixtures/samples/` and `fixtures/audit/`),
+   [`docs/audit/PHONE_WALKTHROUGH.md`](docs/audit/PHONE_WALKTHROUGH.md) (short, phone-first) and [`docs/audit/AUDIT_HANDOFF.md`](docs/audit/AUDIT_HANDOFF.md) (exact run sheet and the synthetic files in `fixtures/samples/` and `fixtures/audit/`),
    then fill [`docs/audit/AUDIT_EVIDENCE.md`](docs/audit/AUDIT_EVIDENCE.md), slide 2 and the form's 100-word observations.
 2. **Team name and any second member** (slide 1); rename `TeamName_Tech.pdf` accordingly.
 3. **Your individual contribution**: confirm it, then add it to the Q&A notes.
