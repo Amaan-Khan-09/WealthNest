@@ -52,6 +52,17 @@
    ],
    "reason": "End-to-end review after the holdout: (1) fixes=True only: a transaction whose narration reads like 'closing balance ...' is no longer swallowed as a summary row; the summary finder skips dated lines; short statements (a column with 1-2 entries) keep their amount columns. (2) all modes: process() is fail-safe, any exception while reading/processing returns UNSUPPORTED (a fuzz run found an uncaught PyMuPDF 'malformed page tree' crash). (3) balance_break flags carry the amount the printed balances imply. (4) CSV export neutralises formula injection; zero amounts exported correctly. (5) dead variables removed.",
    "affects": "Arm 3 (locked, fixes=False) and arms 0-2 re-run after these changes: 0 per-case differences across 780 case/arm results on dev+holdout. Arm 3b re-run: also 0 differences (the new edge cases are not present in the benchmark fixtures; covered by unit tests instead)."
+  },
+  {
+   "files": [
+    "statement_guard/models.py",
+    "statement_guard/extract.py (fixes=True only)",
+    "statement_guard/validate.py",
+    "app/",
+    "bench/generator.py (optional period/account parameters)"
+   ],
+   "reason": "Dates are now checked against the statement period printed on the file (full_fixed only). Motivated by the pre-registered challenge set (challenge/SPEC.md), which showed 0/45 wrong-period dates held. Generator parameters default to the old behaviour: fixture truth hashes and rendered words unchanged.",
+   "affects": "Locked benchmark re-run on dev and holdout: 0 per-case differences in all five arms. Challenge set: wrong-period dates 0/45 -> 45/45 held; unaltered controls held 0/30 before and after."
   }
  ]
 }

@@ -196,3 +196,25 @@ def test_audit_password_protected_fixture_is_unsupported_not_guessed():
     d = pymupdf.open(stream=blob, filetype="pdf")
     assert d.needs_pass and d.authenticate(PROTECTED_PASSWORD)          # the published password really opens it
     assert len(short_statement()) > 0
+
+
+# ----------------------------------------------------------------------------- statement period
+def test_date_outside_printed_period_is_held_by_the_fixed_pipeline_only():
+    from challenge.run import make_case
+    pdf = make_case("D1", "A", 70123)
+    st = process(pdf, mode="full_fixed")
+    assert st.status == Status.NEEDS_REVIEW and {f.code for f in st.errors()} == {"date_outside_period"}
+    assert st.period_start and st.period_end
+    locked = process(pdf, mode="full")
+    assert locked.status == Status.READY and locked.period_start is None      # locked behaviour unchanged
+
+
+def test_wider_printed_period_does_not_hold_a_clean_statement():
+    from challenge.run import make_case
+    assert process(make_case("C2", "B", 70999), mode="full_fixed").status == Status.READY
+
+
+def test_wrong_date_inside_period_and_in_order_is_a_documented_blind_spot():
+    from challenge.run import make_case
+    pdf = next(p for p in (make_case("D5", "A", s) for s in range(70300, 70340)) if p)
+    assert process(pdf, mode="full_fixed").status == Status.READY

@@ -23,7 +23,7 @@ Documents: 100; ground-truth rows: 3931. Brackets are Wilson 95% intervals.
 | Straight-through and correct | 6/100 (6%) | 23/100 (23%) | 11/100 (11%) | 56/100 (56%) | 59/100 (59%) |
 | Auto-corrected docs: correct | – | – | – | 17/17 (100%) [82–100] | 7/7 (100%) [65–100] |
 | Row localisation (a flagged row within ±1 of the true culprit) | – | – | 54/54 (100%) [93–100] | 21/21 (100%) [85–100] | 17/17 (100%) [82–100] |
-| Median runtime per PDF (ms) | 27 | 28 | 34 | 58 | 58 |
+| Median runtime per PDF (ms) | 6 | 5 | 7 | 10 | 11 |
 
 ### holdout: by fixture category
 
@@ -55,7 +55,7 @@ Each cell: documents fully correct / documents; then flagged for review.
 | G | 20 | 0/20 · 0 | 16/20 · 7 | 16/20 · 7 |
 | H | 20 | 0/20 · 0 | 19/20 · 20 | 19/20 · 20 |
 
-_Lock status when run: {'fixtures_match': True, 'code_identical_to_lock': False, 'post_lock_changes': 3, 'locked_at_utc': '2026-11-24T13:00:31+00:00'}_
+_Lock status when run: {'fixtures_match': True, 'code_identical_to_lock': False, 'post_lock_changes': 5, 'locked_at_utc': '2026-11-24T13:00:31+00:00'}_
 
 ### Development set (used to build the parser: optimistic, shown for transparency)
 
@@ -80,7 +80,7 @@ Documents: 56; ground-truth rows: 2478. Brackets are Wilson 95% intervals.
 | Straight-through and correct | 8/56 (14%) | 17/56 (30%) | 5/56 (9%) | 44/56 (79%) | 44/56 (79%) |
 | Auto-corrected docs: correct | – | – | – | 7/7 (100%) [65–100] | 7/7 (100%) [65–100] |
 | Row localisation (a flagged row within ±1 of the true culprit) | – | – | 27/27 (100%) [88–100] | 9/9 (100%) [70–100] | 9/9 (100%) [70–100] |
-| Median runtime per PDF (ms) | 33 | 34 | 46 | 64 | 66 |
+| Median runtime per PDF (ms) | 6 | 7 | 8 | 12 | 12 |
 
 ### dev: by fixture category
 
@@ -110,7 +110,7 @@ Each cell: documents fully correct / documents; then flagged for review.
 | C | 14 | 11/14 · 0 | 13/14 · 3 | 13/14 · 3 |
 | D | 14 | 0/14 · 0 | 13/14 · 2 | 13/14 · 2 |
 
-_Lock status when run: {'fixtures_match': True, 'code_identical_to_lock': False, 'post_lock_changes': 3, 'locked_at_utc': '2026-11-24T13:00:31+00:00'}_
+_Lock status when run: {'fixtures_match': True, 'code_identical_to_lock': False, 'post_lock_changes': 5, 'locked_at_utc': '2026-11-24T13:00:31+00:00'}_
 
 ### Validator-only benchmark: errors injected directly into extracted records
 

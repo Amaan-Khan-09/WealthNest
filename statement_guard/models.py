@@ -67,6 +67,8 @@ class Statement(BaseModel):
     closing: Decimal | None = None
     declared_total_debits: Decimal | None = None
     declared_total_credits: Decimal | None = None
+    period_start: Date | None = None            # printed statement period, if any (full_fixed only)
+    period_end: Date | None = None
     txns: list[Txn] = Field(default_factory=list)
     flags: list[Flag] = Field(default_factory=list)
     repairs: list[Repair] = Field(default_factory=list)

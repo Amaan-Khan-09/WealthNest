@@ -1,0 +1,137 @@
+{
+ "model": "qwen3:4b",
+ "prompt_sha256": "e466ce6c9852442930884f2a923659a32aad9b9ec6cae0410b1edc045edde8dc",
+ "pages": [
+  {
+   "seconds": 193.1,
+   "out_tokens": 1234,
+   "prompt_tokens": 1714,
+   "output": {
+    "opening": "8,25,871.82 Cr",
+    "closing": "9,56,357.47 Cr",
+    "rows": [
+     {
+      "date": "04/05/2026",
+      "debit": "411.13 Dr",
+      "credit": null,
+      "balance": "8,25,460.69 Cr"
+     },
+     {
+      "date": "05/05/2026",
+      "debit": "3,994.16 Dr",
+      "credit": null,
+      "balance": "8,21,466.53 Cr"
+     },
+     {
+      "date": "06/05/2026",
+      "debit": "12,827.86 Dr",
+      "credit": null,
+      "balance": "8,08,638.67 Cr"
+     },
+     {
+      "date": "07/05/2026",
+      "debit": "1,624.35 Dr",
+      "credit": null,
+      "balance": "8,07,014.32 Cr"
+     },
+     {
+      "date": "08/05/2026",
+      "debit": "3,009.55 Dr",
+      "credit": null,
+      "balance": "8,04,004.77 Cr"
+     },
+     {
+      "date": "10/05/2026",
+      "debit": "21,028.09 Dr",
+      "credit": null,
+      "balance": "7,82,976.68 Cr"
+     },
+     {
+      "date": "13/05/2026",
+      "debit": "4,619.88 Dr",
+      "credit": null,
+      "balance": "7,78,356.80 Cr"
+     },
+     {
+      "date": "16/05/2026",
+      "debit": null,
+      "credit": "4,275.06 Cr",
+      "balance": "7,82,631.86 Cr"
+     },
+     {
+      "date": "18/05/2026",
+      "debit": "45,071.97 Dr",
+      "credit": null,
+      "balance": "7,37,559.89 Cr"
+     },
+     {
+      "date": "18/05/2026",
+      "debit": null,
+      "credit": "9,221.92 Cr",
+      "balance": "7,46,781.81 Cr"
+     },
+     {
+      "date": "19/05/2026",
+      "debit": "51,543.78 Dr",
+      "credit": null,
+      "balance": "6,95,238.03 Cr"
+     },
+     {
+      "date": "19/05/2026",
+      "debit": "132.01 Dr",
+      "credit": null,
+      "balance": "6,95,106.02 Cr"
+     },
+     {
+      "date": "21/05/2026",
+      "debit": "5,652.96 Dr",
+      "credit": null,
+      "balance": "6,89,453.06 Cr"
+     },
+     {
+      "date": "23/05/2026",
+      "debit": null,
+      "credit": "1,04,221.93 Cr",
+      "balance": "7,93,674.99 Cr"
+     },
+     {
+      "date": "24/05/2026",
+      "debit": "5,002.43 Dr",
+      "credit": null,
+      "balance": "7,88,672.56 Cr"
+     },
+     {
+      "date": "25/05/2026",
+      "debit": null,
+      "credit": "19,923.64 Cr",
+      "balance": "8,08,596.20 Cr"
+     },
+     {
+      "date": "28/05/2026",
+      "debit": "12,682.36 Dr",
+      "credit": null,
+      "balance": "7,95,913.84 Cr"
+     },
+     {
+      "date": "29/05/2026",
+      "debit": null,
+      "credit": "1,67,327.33 Cr",
+      "balance": "9,63,241.17 Cr"
+     },
+     {
+      "date": "29/05/2026",
+      "debit": "2,627.79 Dr",
+      "credit": null,
+      "balance": "9,60,613.38 Cr"
+     },
+     {
+      "date": "30/05/2026",
+      "debit": "4,255.91 Dr",
+      "credit": null,
+      "balance": "9,56,357.47 Cr"
+     }
+    ]
+   }
+  }
+ ]
+}

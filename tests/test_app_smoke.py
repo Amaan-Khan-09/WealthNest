@@ -15,7 +15,7 @@ def test_landing_then_clean_then_error_sample():
     assert not at.exception
     assert any("Pick a sample" in i.value for i in at.info)
     labels = [b.label for b in at.sidebar.button]
-    assert len(labels) == 5
+    assert len(labels) == 6
     at.sidebar.button[0].click().run()
     assert not at.exception
     assert "READY TO IMPORT" in banner_text(at)
@@ -50,7 +50,8 @@ def test_switching_pipeline_reprocesses_the_same_file():
     assert "NEEDS REVIEW" in banner_text(at)
     at.sidebar.selectbox[0].select("baseline").run()
     assert not at.exception
-    assert "READY TO IMPORT" in banner_text(at)
+    assert "WITHOUT ANY CHECKS" in banner_text(at)
+    assert "Every check passed" not in banner_text(at)          # a no-check mode must never claim checks passed
     at.sidebar.selectbox[0].select("full_fixed").run()
     assert "NEEDS REVIEW" in banner_text(at)
 
@@ -61,3 +62,44 @@ def test_deep_link_opens_a_sample_directly():
     at.run()
     assert not at.exception
     assert "NEEDS REVIEW" in banner_text(at)
+
+
+def test_ninety_second_demo_path():
+    """Sample 6: correct file, wrong simple reading is imported unchecked, held with checks, read right by the full pipeline."""
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    at.sidebar.button[5].click().run()
+    at.sidebar.selectbox[0].select("baseline").run()
+    assert "WITHOUT ANY CHECKS" in banner_text(at)
+    assert any(m.label == "Money out (as read)" and m.value == "\u20b90.00" for m in at.metric)
+    at.sidebar.selectbox[0].select("validated").run()
+    assert "NEEDS REVIEW" in banner_text(at) and any("Check row 2" in h.value for h in at.subheader)
+    at.sidebar.selectbox[0].select("full_fixed").run()
+    assert "READY TO IMPORT" in banner_text(at)
+    assert any(m.label == "Money out (as read)" and m.value == "\u20b95,05,372.51" for m in at.metric)
+
+
+def test_reviewer_card_applies_the_correction_only_after_confirmation():
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    at.sidebar.button[1].click().run()
+    apply = next(b for b in at.button if b.key == "apply_hint")
+    assert apply.disabled
+    next(c for c in at.checkbox if "bank" in c.label).check().run()
+    next(b for b in at.button if b.key == "apply_hint").click().run()
+    assert not at.exception
+    assert "human-reviewed" in banner_text(at)
+
+
+def test_unanchored_statement_asks_for_two_balances():
+    import json
+    root = Path(__file__).resolve().parent.parent
+    case = sorted((root / "fixtures" / "holdout").glob("H_clean_*.pdf"))[0]
+    truth = json.loads(case.with_suffix(".truth.json").read_text())
+    from statement_guard.pipeline import process
+    from statement_guard.review import apply_table_edits, table_rows
+    from decimal import Decimal
+    st0 = process(case.read_bytes())
+    assert {f.code for f in st0.errors()} == {"unanchored"}
+    ok = apply_table_edits(st0, table_rows(st0), opening=Decimal(truth["opening"]), closing=Decimal(truth["closing"]))
+    assert ok.importable
+    wrong = apply_table_edits(st0, table_rows(st0), opening=Decimal(truth["opening"]) + 1, closing=Decimal(truth["closing"]))
+    assert not wrong.importable                                  # a wrong typed balance is rejected by the checks

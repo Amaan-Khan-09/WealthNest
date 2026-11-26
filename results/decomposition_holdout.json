@@ -1,0 +1,73 @@
+{
+ "arms": {
+  "A": {
+   "label": "A. Simple parser, no checks",
+   "n": 100,
+   "extracted_correct": 32,
+   "wrong_extraction": 68,
+   "wrong_extraction_ready": 68,
+   "defective_source": 9,
+   "defective_source_ready": 9,
+   "good": 23,
+   "good_sent_to_review": 0,
+   "ready_total": 100,
+   "ready_and_correct": 23
+  },
+  "B": {
+   "label": "B. Simple parser + checks",
+   "n": 100,
+   "extracted_correct": 32,
+   "wrong_extraction": 68,
+   "wrong_extraction_ready": 0,
+   "defective_source": 9,
+   "defective_source_ready": 0,
+   "good": 23,
+   "good_sent_to_review": 12,
+   "ready_total": 11,
+   "ready_and_correct": 11
+  },
+  "C": {
+   "label": "C. Layout-learning parser, no checks",
+   "n": 100,
+   "extracted_correct": 67,
+   "wrong_extraction": 33,
+   "wrong_extraction_ready": 33,
+   "defective_source": 15,
+   "defective_source_ready": 15,
+   "good": 52,
+   "good_sent_to_review": 0,
+   "ready_total": 100,
+   "ready_and_correct": 52
+  },
+  "D": {
+   "label": "D. Layout-learning parser + checks",
+   "n": 100,
+   "extracted_correct": 67,
+   "wrong_extraction": 33,
+   "wrong_extraction_ready": 0,
+   "defective_source": 15,
+   "defective_source_ready": 0,
+   "good": 52,
+   "good_sent_to_review": 13,
+   "ready_total": 39,
+   "ready_and_correct": 39
+  },
+  "E": {
+   "label": "E. D + evidence-gated repair (full pipeline)",
+   "n": 100,
+   "extracted_correct": 87,
+   "wrong_extraction": 13,
+   "wrong_extraction_ready": 0,
+   "defective_source": 15,
+   "defective_source_ready": 0,
+   "good": 72,
+   "good_sent_to_review": 16,
+   "ready_total": 56,
+   "ready_and_correct": 56
+  }
+ },
+ "anchor": {
+  "held_only_for_missing_anchor": 16,
+  "pass_and_correct_after_two_true_numbers": 16
+ }
+}

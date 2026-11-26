@@ -1,0 +1,346 @@
+{
+ "model": "qwen3:4b",
+ "prompt_sha256": "e466ce6c9852442930884f2a923659a32aad9b9ec6cae0410b1edc045edde8dc",
+ "pages": [
+  {
+   "seconds": 427.8,
+   "out_tokens": 2116,
+   "prompt_tokens": 2867,
+   "output": {
+    "opening": null,
+    "closing": null,
+    "rows": [
+     {
+      "date": "2026-01-26",
+      "debit": "22,477.37",
+      "credit": null,
+      "balance": "3,21,213.91"
+     },
+     {
+      "date": "2026-01-26",
+      "debit": "28,918.41",
+      "credit": null,
+      "balance": "2,92,295.50"
+     },
+     {
+      "date": "2026-01-29",
+      "debit": "2,000.00",
+      "credit": null,
+      "balance": "2,90,295.50"
+     },
+     {
+      "date": "2026-01-31",
+      "debit": "3,478.31",
+      "credit": null,
+      "balance": "2,86,817.19"
+     },
+     {
+      "date": "2026-02-01",
+      "debit": "6,685.73",
+      "credit": null,
+      "balance": "2,80,131.46"
+     },
+     {
+      "date": "2026-02-01",
+      "debit": "4,359.19",
+      "credit": null,
+      "balance": "2,75,772.27"
+     },
+     {
+      "date": "2026-02-04",
+      "debit": "1,780.14",
+      "credit": null,
+      "balance": "2,73,992.13"
+     },
+     {
+      "date": "2026-02-06",
+      "debit": "98,568.48",
+      "credit": null,
+      "balance": "3,72,560.61"
+     },
+     {
+      "date": "2026-02-08",
+      "debit": "28,074.05",
+      "credit": null,
+      "balance": "4,00,634.66"
+     },
+     {
+      "date": "2026-02-11",
+      "debit": "5,830.59",
+      "credit": null,
+      "balance": "3,94,804.07"
+     },
+     {
+      "date": "2026-02-12",
+      "debit": "746.71",
+      "credit": null,
+      "balance": "3,94,057.36"
+     },
+     {
+      "date": "2026-02-14",
+      "debit": "17,861.19",
+      "credit": null,
+      "balance": "3,76,196.17"
+     },
+     {
+      "date": "2026-02-16",
+      "debit": "10,405.57",
+      "credit": null,
+      "balance": "3,65,790.60"
+     },
+     {
+      "date": "2026-02-18",
+      "debit": "28,030.56",
+      "credit": null,
+      "balance": "3,93,821.16"
+     },
+     {
+      "date": "2026-02-19",
+      "debit": "1,59,153.95",
+      "credit": null,
+      "balance": "5,52,975.11"
+     },
+     {
+      "date": "2026-02-22",
+      "debit": "19,954.50",
+      "credit": null,
+      "balance": "5,72,929.61"
+     },
+     {
+      "date": "2026-02-24",
+      "debit": "1,03,429.53",
+      "credit": null,
+      "balance": "6,76,359.14"
+     },
+     {
+      "date": "2026-02-25",
+      "debit": "52,958.17",
+      "credit": null,
+      "balance": "6,23,400.97"
+     },
+     {
+      "date": "2026-02-25",
+      "debit": "2,27,589.40",
+      "credit": null,
+      "balance": "8,50,990.37"
+     },
+     {
+      "date": "2026-02-28",
+      "debit": "2,22,346.03",
+      "credit": null,
+      "balance": "10,73,336.40"
+     },
+     {
+      "date": "2026-02-28",
+      "debit": "9,650.05",
+      "credit": null,
+      "balance": "10,82,986.45"
+     },
+     {
+      "date": "2026-03-01",
+      "debit": "4,120.92",
+      "credit": null,
+      "balance": "10,78,865.53"
+     },
+     {
+      "date": "2026-03-01",
+      "debit": "5,188.25",
+      "credit": null,
+      "balance": "10,84,053.78"
+     },
+     {
+      "date": "2026-03-01",
+      "debit": "3,407.41",
+      "credit": null,
+      "balance": "10,80,646.37"
+     },
+     {
+      "date": "2026-03-02",
+      "debit": "3,669.90",
+      "credit": null,
+      "balance": "10,76,976.47"
+     },
+     {
+      "date": "2026-03-02",
+      "debit": "756.08",
+      "credit": null,
+      "balance": "10,76,220.39"
+     },
+     {
+      "date": "2026-03-04",
+      "debit": "13,282.53",
+      "credit": null,
+      "balance": "10,62,937.86"
+     },
+     {
+      "date": "2026-03-05",
+      "debit": "1,46,363.16",
+      "credit": null,
+      "balance": "12,09,301.02"
+     },
+     {
+      "date": "2026-03-06",
+      "debit": "297.82",
+      "credit": null,
+      "balance": "12,09,003.20"
+     },
+     {
+      "date": "2026-03-07",
+      "debit": "10,000.00",
+      "credit": null,
+      "balance": "11,99,003.20"
+     },
+     {
+      "date": "2026-03-10",
+      "debit": "7,781.17",
+      "credit": null,
+      "balance": "11,91,222.03"
+     },
+     {
+      "date": "2026-03-10",
+      "debit": "1,19,591.94",
+      "credit": null,
+      "balance": "13,10,813.97"
+     },
+     {
+      "date": "2026-03-12",
+      "debit": "3,077.28",
+      "credit": null,
+      "balance": "13,07,736.69"
+     },
+     {
+      "date": "2026-03-14",
+      "debit": "13,840.78",
+      "credit": null,
+      "balance": "12,93,895.91"
+     },
+     {
+      "date": "2026-03-15",
+      "debit": "96,514.17",
+      "credit": null,
+      "balance": "13,90,410.08"
+     },
+     {
+      "date": "2026-03-18",
+      "debit": "5,000.00",
+      "credit": null,
+      "balance": "13,85,410.08"
+     }
+    ]
+   }
+  },
+  {
+   "seconds": 178.8,
+   "out_tokens": 1021,
+   "prompt_tokens": 1445,
+   "output": {
+    "opening": null,
+    "closing": null,
+    "rows": [
+     {
+      "date": "2026-03-20",
+      "debit": "7,815.17",
+      "credit": null,
+      "balance": "13,93,225.25"
+     },
+     {
+      "date": "2026-03-21",
+      "debit": "2,241.15",
+      "credit": null,
+      "balance": "13,90,984.10"
+     },
+     {
+      "date": "2026-03-22",
+      "debit": "87,941.19",
+      "credit": null,
+      "balance": "14,78,925.29"
+     },
+     {
+      "date": "2026-03-22",
+      "debit": "23,037.78",
+      "credit": null,
+      "balance": "14,55,887.51"
+     },
+     {
+      "date": "2026-03-22",
+      "debit": "2,502.66",
+      "credit": null,
+      "balance": "14,58,390.17"
+     },
+     {
+      "date": "2026-03-22",
+      "debit": "258.56",
+      "credit": null,
+      "balance": "14,58,131.61"
+     },
+     {
+      "date": "2026-03-22",
+      "debit": "10,714.57",
+      "credit": null,
+      "balance": "14,47,417.04"
+     },
+     {
+      "date": "2026-03-23",
+      "debit": "21,976.69",
+      "credit": null,
+      "balance": "14,25,440.35"
+     },
+     {
+      "date": "2026-03-23",
+      "debit": "10,000.00",
+      "credit": null,
+      "balance": "14,15,440.35"
+     },
+     {
+      "date": "2026-03-26",
+      "debit": "2,104.37",
+      "credit": null,
+      "balance": "14,13,335.98"
+     },
+     {
+      "date": "2026-03-26",
+      "debit": "9,436.83",
+      "credit": null,
+      "balance": "14,03,899.15"
+     },
+     {
+      "date": "2026-03-27",
+      "debit": "1,64,840.40",
+      "credit": null,
+      "balance": "15,68,739.55"
+     },
+     {
+      "date": "2026-03-29",
+      "debit": "1,70,672.94",
+      "credit": null,
+      "balance": "17,39,412.49"
+     },
+     {
+      "date": "2026-03-31",
+      "debit": "19,046.71",
+      "credit": null,
+      "balance": "17,58,459.20"
+     },
+     {
+      "date": "2026-04-03",
+      "debit": "10,000.00",
+      "credit": null,
+      "balance": "17,48,459.20"
+     },
+     {
+      "date": "2026-04-05",
+      "debit": "20,000.00",
+      "credit": null,
+      "balance": "17,28,459.20"
+     },
+     {
+      "date": "2026-04-06",
+      "debit": "21,193.46",
+      "credit": null,
+      "balance": "17,49,652.66"
+     }
+    ]
+   }
+  }
+ ]
+}

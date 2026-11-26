@@ -12,10 +12,10 @@ CI: GitHub Actions run passed on commit `661c4d3` (https://github.com/Amaan-Khan
 Note: the deck PDF in the repo (`submission/TeamName_Tech.pdf`) is the draft with PENDING markers; upload the final one to Unstop.
 
 ## "Top 3 observations from using the app" (max 100 words)
-**Ready to paste: 75 words** (numbers not counted). Check each against your own memory of the app before pasting.
+**Ready to paste: 79 words** (numbers not counted). Check each against your own memory of the app before pasting.
 
 ```
-1. Investment tab says "upload your bank statements to get started", but the only link there is "Add PAN". Statement import sits inside "Add account" sheets.
+1. After skipping PAN, the Investment tab says "upload your bank statements to get started", but the only link there is "Add PAN". Statement import sits inside "Add account" sheets.
 2. "Add account" names no category and options vary: Account Aggregator plus statement import, or import only. Documents appear a tap later; the investment submenu captured listed only "Import EPF Passbook".
 3. Mobile-number step reports NPS (three sources) and KFintech mutual funds "currently down", so, I infer, a dependable document import matters.
 ```

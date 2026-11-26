@@ -1,99 +1,65 @@
-# 30-minute presentation plan and likely Q&A
+# 30-minute finalist presentation and Q&A
 
-## Timing (30 min)
+## Timing
 | Min | Section | Slides |
 |---|---|---|
-| 0–3 | Problem, the question, what is **not** claimed | 1–2 |
-| 3–6 | Scope decision and architecture | 3–4 |
-| 6–12 | **Live demo**: clean → caught → review → fix (see `DEMO_SCRIPT.md`) | 5 |
-| 12–16 | What the checks can/cannot see | 6 |
-| 16–21 | Benchmark design and results | 7–8 |
-| 21–25 | Limitations and post-lock changes (say them first) | 9 |
-| 25–28 | Rollout, pilot, hypotheses | 10 |
-| 28–30 | Buffer / close | 11 |
+| 0–2 | Problem and the app evidence | 1–2 |
+| 2–5 | Result: what each part contributes | 3 |
+| 5–7 | What we saw in the app, and what we did not | 4 |
+| 7–11 | **Live demo** (`DEMO_SCRIPT.md`, then extras) | 5 |
+| 11–15 | How it works; why more than a balance check | 6 |
+| 15–19 | Where AI helps, measured | 7 |
+| 19–23 | What the checks cannot see; benchmark design | 8–9 |
+| 23–26 | Limits | 10 |
+| 26–29 | Pilot | 11 |
+| 29–30 | Close | 12 |
 
-**Individual contribution:** `PENDING: to be written only after you confirm what you personally built, decided and tested.`
-(Nothing about contribution is drafted on purpose.)
+**Individual contribution:** `PENDING: write only what you personally built, decided and tested.` Rehearse: explain one check, one repair rule and one failure from the code (`statement_guard/validate.py`, `recover.py`) without notes.
 
-## Likely questions, with answers you can defend
+## Accuracy
+**How accurate is it?** On 100 held-out synthetic statements the full pipeline read 87 correctly (95% interval 79–92). Dates, amounts and balances matched on 95%, 94% and 96% of 3,931 rows. Nothing says how it does on real bank files.
 
-**1. The generator and the parser are both yours. Isn't this circular?**
-Partly, and I say so. What limits it: the ground-truth ledger is computed in exact `Decimal` before any rendering and rendered with
-reportlab, while the parser uses PyMuPDF on the result, so the parser never sees the truth. The holdout uses four layouts I did not
-develop against, and the fixtures and code are hash-locked. What it cannot do: tell us how real bank PDFs behave. Seven invented layouts
-are not a sample of reality. The pilot plan exists to close that gap.
+**0 wrong imports: do you really claim that?** No. "0 of 13 wrong readings and 0 of 15 defective statements were marked ready", upper bounds 23% and 20%. The stronger sample is the simple parser: 68 of 68 wrong readings were held once checks were added (upper bound about 5%). And the blind spots are real: narration, in-order wrong dates, cancelling errors without a running balance.
 
-**2. 28/28 flagged: do you believe that generalises?**
-No. It says: "no misses observed in 28 problem documents", with a 95% interval of 88–100%. The more useful statement is structural:
-every injected arithmetic error was caught 300/300 in the validator-only test, and the cases arithmetic cannot see (descriptions,
-in-order dates, cancelling errors with no running balance) are listed with 0% next to them.
+**Isn't the benchmark circular, since you wrote the generator and the parser?** Partly. Truth is computed before rendering, the parser reads the PDF with a different library, four layouts were unseen and the run was locked. It still cannot represent real banks. That is why the pilot starts with consented real files in shadow mode.
 
-**3. Your first baseline scored 9/100. Why should I trust the comparison?**
-That draft was a strawman: it assigned narration words to numeric columns. I replaced it with a baseline that classifies money tokens first,
-then fixed a second bug (it read the "D" in "JOSEPH D SOUZA" as a Dr/Cr marker) found on *dev* data. Both changes are disclosed in
-`bench/LOCK.json`. The v1 baseline was written after I had seen the naive baseline's holdout score, so its holdout number is not blind. The headline
-that does not depend on the baseline is the check itself: 0 wrong imports of 28 problem documents, 100% detection in the validator-only test.
+**Your first baseline was weak.** Yes, 9/100; it assigned narration words to number columns. We replaced it, disclose both, and the replacement was written after seeing that score. The component breakdown on slide 3 uses the replaced baseline.
 
-**4. Isn't arm 3b just tuning on the test set?**
-Yes: that is why the headline is the *locked* arm 3 (87/100), and 3b (93/100) is labelled optimistic. 3b exists to show the two failures
-were real bugs rather than noise.
+**Is 93/100 your number?** No. 87 is the locked headline. 93 comes after fixing two bugs the held-out run exposed, so it is tuned on that set.
 
-**5. Why not use an LLM or OCR?**
-Deliberate. No API keys needed, deterministic output I can explain line by line, and the brief's emphasis is *catching* errors. A model could be
-added as a candidate generator behind the same validation gate; it would need its own benchmark. OCR was not available/reproducible here, so
-image-only files return `UNSUPPORTED`.
+## More than a balance check
+**Why is this more than a balance check?** A balance check on a bad reading only produces review work: simple parser plus checks held 89 of 100 files and 52% of the good ones. What makes it usable: learning columns from the page (32 → 67 correct), repairs only when the balances on both sides confirm them (→ 87), naming the row with its source line, refusing unreadable or unanchored files, and checking dates against the printed period.
 
-**6. What if the bank's own statement is wrong?**
-Then the document is inconsistent with itself and the checks flag it: that is the `src_*` categories (missing row, duplicated row, altered amount). A parser
-cannot repair a source defect, only a human can, with the evidence crop.
+**Repair added 20 files. Is that real?** 13 of those were layout F direction repairs that covered a parser bug in the locked run. Correct results, but not "free" accuracy. After the fix, auto-repairs are from damaged text only.
 
-**7. Why did the recovery step fix those OCR tokens: isn't that guessing?**
-It only repairs when (a) the token was unreadable or the document already shows OCR damage, and (b) the printed balances before and after the row
-confirm exactly one candidate. A clean-text amount that disagrees with its balances is *not* overridden. Every repair is logged and the status is
-`READY_AUTOFIXED`, not `READY`.
+## Where is the AI?
+**Is this really AI?** The product path is document-layout analysis (columns learned from word positions) plus deterministic validation and bounded repair. No trained model. Say that first.
 
-**8. Locked run: 13 of 17 auto-corrections were layout F direction repairs. Doesn't that make recovery look better than it is?**
-That is exactly the caveat: recovery masked a parser bug. Correct, accepted, but it is not "free accuracy". After the fix 7 documents are
-auto-corrected, all from genuine OCR damage and all correct.
+**Why no LLM, then?** We measured one. On 7 held-out files (qwen3:4b, local, CPU, one prompt written before the run) it read 1 fully correctly; amounts were right on 225 of 276 rows; it dropped 1 row and got 5 others so wrong they could not be matched; median 392 s per file. Our pipeline read all 7. Our checks, applied to the model's output, held all 6 wrong files and passed the correct one.
 
-**9. Layout H: all 16 false alarms. Isn't that a design failure?**
-It is a policy trade-off. Without opening and closing balances the first row cannot be verified, so nothing is called "ready". Alternatives: allow
-"ready, first row unverified" with a visible tag; or ask the user for the opening balance. I chose strict because a silent import is the costlier error.
+**Isn't that an unfair test of LLMs?** It is one small model and one prompt on 7 files; a larger or hosted model may do much better, and I would not generalise. The point that does transfer: whatever reads the file, its numbers can be checked against the statement.
 
-**10. What about security of untrusted PDFs?**
-Caps on size, pages and words per page; encrypted files rejected; nothing is executed. In-process parsing is still a risk. Production should isolate in a
-sandboxed worker with timeouts and memory limits. The prototype does not.
+**Where would AI add value?** A hypothesis we have not built: a model as a second reader for scans or layouts the rules cannot parse, accepted only if its output passes the same checks; and, separately, categorising narrations, which arithmetic cannot verify and which would need its own labelled test set.
 
-**11. How would this plug into Account Aggregator?**
-AA delivers structured data directly; PDFs are the fallback for what AA does not cover. `export.to_aa_like()` emits an illustrative record in the shape of the
-public ReBIT deposit schema so downstream code is source-agnostic. Field names/enums are my assumption; I have not seen WealthNest's schema and would verify against
-ReBIT v2.0.0.
+## Review burden
+**22% of good files held is a lot.** All 16 are statements that print no opening or closing balance. We could mark them "ready, first row unverified"; we chose not to import silently. The app can ask for two numbers: in a simulated test with the true values, 16 of 16 passed and were correct. Real users could mistype; a wrong number fails the checks. The real burden on real statements is unmeasured and is pilot metric 2.
 
-**12. Why `Decimal`, why Indian grouping tests?**
-Floats can silently change paise; reconciliation relies on exact equality. `12,34,567.89` must parse the same as `1234567.89`, and a malformed group (a dropped
-digit) is itself a signal.
+**What does the user actually do?** One card: the source line, what we read, what the balances imply, the gap. They check the bank's record, confirm, and the checks run again; or the file stays held. Every edit is logged.
 
-**13. Mutual-fund/demat statements?**
-Out of scope: they lack the built-in redundancy to self-check. A CAS has per-folio unit/NAV/amount relationships that could carry a similar gate; that is the natural next step.
+**Could a user "fix" a statement to force it through?** Yes, by typing consistent numbers; that is a human decision, logged and marked "human-reviewed" so downstream code can treat it differently.
 
-**14. What did you see in the live app?** On v3.0.2 on 26 Nov: (1) the Investment tab says "upload your bank statements to get started" while the only link there is Add PAN;
-(2) the "Add account" sheet names no category, offers either Account Aggregator plus statement import or import only, and the investment import submenu I captured listed only the EPF passbook;
-(3) at the mobile-number step NPS and KFintech mutual funds were reported as currently down. I did **not** select a file, so I cannot speak to extraction or review.
-Say "I infer" before any reason. If you complete the 5-minute check in `AUDIT_EVIDENCE.md`, update this answer.
-The only thing verified so far is the *public store listing*, which says users can link accounts or import a CAS, and upload PDFs for PPF/NPS/Sukanya/post-office statements (password-protected ones work), and that
-"statement import shows clearer status messages". Say that this is the listing's claim, not something you tested.
+## Supported layouts
+Text-layer bank statements with a table of dated rows: separate debit/credit columns, single amount with Dr/Cr or an indicator, with or without a running balance, summary boxes, wrapped narrations, repeated headers, carry-forward lines, blank repeated dates, watermarks, Indian digit grouping, overdrafts. **Not supported:** scans, password-protected files, multi-account files (held), mutual-fund CAS, demat, EPF passbooks, trailing-minus amounts, multi-line headers (these fail into review).
 
-**14b. You only saw an EPF passbook option, and the store listing mentions CAS and schemes. Why build for bank statements?**
-Because the case brief's AI sub-track names bank, mutual-fund and demat PDFs, and because bank statements are the type with the strongest built-in checks, which makes the self-check measurable. The approach (reconcile against the
-document's own arithmetic, route doubt to a reviewer with evidence) extends to CAS with different invariants. The app's own Investment tab asks users to upload bank statements, but I did not see the picker, so I do not claim which bank PDFs it accepts.
+**The app showed an EPF passbook import. Why not that?** The same method applies but needs its own invariants (contributions, interest, closing balance). We did not build or measure it, so we do not claim it. The bank scope is grounded in the app's own "upload your bank statements" text.
 
-**14c. The app supports password-protected PDFs and yours doesn't.**
-Correct, a known gap: encrypted files return `UNSUPPORTED`. A password prompt in the review UI is a small next step; I kept the prototype to files it can read without credentials.
+## Deployment
+**How would we deploy it?** A function behind the upload endpoint, 10–40 ms median per file across runs on a laptop CPU, no GPU or key. Run it in a sandboxed worker with time and memory limits; the prototype does not isolate parsing. Output can be shaped like Account Aggregator deposit data; field names are our assumption, to verify against ReBIT v2.0.0 and your schema.
 
-**15. What would you do first at WealthNest?**
-Shadow-mode the guard on consented uploads for two weeks, human-audit a stratified sample, and decide on thresholds before looking at results.
+**Privacy?** Files stay in memory in the demo; production would follow your retention policy. No data goes to a third-party model in the product path.
 
-## One-liners to keep handy
-- "I report problem-document recall with denominators: 28/28, interval 88–100."
-- "Detection alone sends 89% to review; extraction is what makes it affordable."
-- "The checks are blind to descriptions and in-order dates, and to cancelling errors with no running balance. Measured, not hidden."
+## Live app
+**What did you observe?** v3.0.2, 26 November: (1) the Investment tab says "upload your bank statements to get started" while the only link there is Add PAN; (2) "Add account" names no category and its options differ; the investment submenu captured listed only the EPF passbook; (3) NPS and KFintech mutual funds were reported currently down. **We did not select a bank file** and do not claim how it is read.
+
+## Limitations to volunteer
+Synthetic only; no OCR; single-account bank statements; narration and in-order dates unverified; strict anchoring costs review; parsing not sandboxed.

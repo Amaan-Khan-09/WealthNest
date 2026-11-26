@@ -4,12 +4,11 @@ Synthetic statements only. Uploaded files are held in memory for the session and
 from __future__ import annotations
 
 import sys
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-
-from decimal import Decimal  # noqa: E402
 
 import pandas as pd  # noqa: E402
 import pymupdf  # noqa: E402
@@ -17,11 +16,25 @@ import streamlit as st  # noqa: E402
 
 from statement_guard.export import to_aa_like, to_csv, to_json  # noqa: E402
 from statement_guard.models import Status  # noqa: E402
+from statement_guard.money import fmt_indian  # noqa: E402
 from statement_guard.pipeline import MODES, process  # noqa: E402
 from statement_guard.review import apply_table_edits, table_rows  # noqa: E402
 
 SAMPLES = ROOT / "fixtures" / "samples"
 MAX_UPLOAD_MB = 10
+SAMPLE_LABELS = {
+    "1": "1 · Clean statement",
+    "2": "2 · Amount does not add up",
+    "3": "3 · A row is missing",
+    "4": "4 · Damaged text, repaired",
+    "5": "5 · Scanned image",
+    "6": "6 · Plausible but wrong (parser test)",
+}
+UNCHECKED = ("warning", "IMPORTED WITHOUT ANY CHECKS",
+             "This mode runs no verification. Whatever it read would reach the dashboard.")
+# the first problem worth showing a reviewer, most informative first
+CARD_ORDER = ["balance_break", "date_outside_period", "date_order", "unparsed_number", "direction_unknown",
+              "amount_missing", "layout_bleed"]
 
 st.set_page_config(page_title="Statement Guard", page_icon="🧾", layout="wide")
 
@@ -29,10 +42,14 @@ BANNER = {
     Status.READY: ("success", "READY TO IMPORT", "Every check passed. Nothing was auto-changed."),
     Status.READY_AUTOFIXED: ("warning", "READY TO IMPORT, with auto-corrections",
                              "Passed after evidence-backed repairs. Each repair is listed below; spot-check them."),
-    Status.READY_REVIEWED: ("success", "READY TO IMPORT (human-reviewed)", "A reviewer edited this and it re-validated."),
+    Status.READY_REVIEWED: ("success", "READY TO IMPORT (human-reviewed)", "A reviewer edited this and it passed the same checks again."),
     Status.NEEDS_REVIEW: ("error", "NEEDS REVIEW. Not import-ready", "At least one check failed. Nothing is imported until it is fixed."),
     Status.UNSUPPORTED: ("error", "UNSUPPORTED. Routed to review", "This file cannot be read reliably, so nothing was guessed."),
 }
+
+
+def inr(v: Decimal | None) -> str:
+    return "not found" if v is None else f"₹{fmt_indian(v)}"
 
 
 def load(name: str, data: bytes) -> None:
@@ -43,33 +60,134 @@ def load(name: str, data: bytes) -> None:
     st.session_state.rev = st.session_state.get("rev", 0) + 1
 
 
+def replace_stmt(new) -> None:
+    st.session_state.stmt = new
+    st.session_state.rev = st.session_state.get("rev", 0) + 1
+    st.rerun()
+
+
 def crop_png(pdf: bytes, page_no: int, bbox, prev_bbox=None) -> bytes:
     doc = pymupdf.open(stream=pdf, filetype="pdf")
     try:
         page = doc[page_no - 1]
         x0, y0, x1, y1 = bbox
         top = min(y0, prev_bbox[1]) if prev_bbox else y0
-        r = pymupdf.Rect(0, max(0, top - 26), page.rect.width, min(page.rect.height, y1 + 26))
+        r = pymupdf.Rect(24, max(0, top - 24), page.rect.width - 24, min(page.rect.height, y1 + 14))
         sh = page.new_shape()
         sh.draw_rect(pymupdf.Rect(x0 - 2, y0 - 1.5, x1 + 2, y1 + 1.5))
         sh.finish(color=(0.85, 0.1, 0.1), width=1.3)
         sh.commit()
-        return page.get_pixmap(clip=r, dpi=120).tobytes("png")
+        return page.get_pixmap(clip=r, dpi=150).tobytes("png")
     finally:
         doc.close()
+
+
+def revalidate(stmt, mutate) -> None:
+    rows = table_rows(stmt)
+    mutate(rows)
+    replace_stmt(apply_table_edits(stmt, rows))
+
+
+# ---------------------------------------------------------------------------- review cards
+def first_problem(stmt):
+    for code in CARD_ORDER:
+        hits = [f for f in stmt.errors() if f.code == code and f.row_idx is not None]
+        if hits:
+            return min(hits, key=lambda f: f.row_idx)
+    return next((f for f in stmt.errors() if f.row_idx is not None), None)
+
+
+def row_card(stmt, flag) -> None:
+    t = stmt.txns[flag.row_idx]
+    imp = flag.evidence.get("balances_imply")
+    n_rows = len({f.row_idx for f in stmt.errors() if f.row_idx is not None})
+    with st.container(border=True):
+        st.subheader(f"Check row {flag.row_idx + 1}" + (f"  ·  {n_rows} rows need attention" if n_rows > 1 else ""))
+        st.markdown("**1. The line in the statement**")
+        pdf = st.session_state.get("pdf")
+        if t.bbox and pdf:
+            prev = stmt.txns[t.idx - 1].bbox if t.idx > 0 and stmt.txns[t.idx - 1].page == t.page else None
+            st.image(crop_png(pdf, t.page, t.bbox, prev), caption=f"Page {t.page}. Red box = this row; the row above gives the starting balance.")
+        c1, c2, c3 = st.columns(3)
+        direction = "credit" if t.credit is not None else "debit"
+        amount = t.credit if t.credit is not None else t.debit
+        c1.metric(f"2. We read ({direction})", inr(amount))
+        if imp and flag.code == "balance_break" and Decimal(imp["amount"]) != 0:
+            c2.metric(f"Printed balances imply ({imp['direction']})", inr(Decimal(imp["amount"])))
+            diff = Decimal(imp["amount"]) - (amount or Decimal(0)) if imp["direction"] == direction else None
+            c3.metric("3. Discrepancy", inr(abs(diff)) if diff is not None else "direction differs")
+        st.text(flag.message)                                  # plain text: messages can echo PDF content
+        st.markdown("**4. What you can do**")
+        if flag.code == "balance_break" and imp and Decimal(imp["amount"]) != 0:
+            st.caption("The reading and the printed balances disagree: either the line was read wrongly or the "
+                       "statement itself is wrong. Compare with the line above, or your bank's record, before changing it.")
+            ok = st.checkbox("I checked this row against the bank's record", key=f"ok_{st.session_state.get('rev', 0)}")
+            if st.button(f"Set {imp['direction']} to {inr(Decimal(imp['amount']))} and run the checks again",
+                         type="primary", disabled=not ok, key="apply_hint"):
+                def mutate(rows):
+                    rows[flag.row_idx]["debit"] = rows[flag.row_idx]["credit"] = None
+                    rows[flag.row_idx][imp["direction"]] = Decimal(imp["amount"])
+                revalidate(stmt, mutate)
+        elif flag.code in ("date_outside_period", "date_order"):
+            new = st.date_input("Correct date (from the bank's record)", value=t.date, key=f"dt_{st.session_state.get('rev', 0)}")
+            if st.button("Save this date and run the checks again", type="primary", key="apply_date"):
+                revalidate(stmt, lambda rows: rows[flag.row_idx].__setitem__("date", new))
+        else:
+            st.caption("Correct the value in the **Review & edit** tab, then re-validate.")
+        st.caption("Or do nothing: the statement stays held and nothing is imported.")
+
+
+def anchor_card(stmt) -> None:
+    with st.container(border=True):
+        st.subheader("Two numbers would verify this statement")
+        st.write("It prints a running balance but no opening or closing balance, so the first row cannot be checked. "
+                 "Enter both from your bank's record. They are checked against every row.")
+        c1, c2 = st.columns(2)
+        op = c1.text_input("Opening balance", value="" if stmt.opening is None else str(stmt.opening), key="anchor_open")
+        cl = c2.text_input("Closing balance", value="" if stmt.closing is None else str(stmt.closing), key="anchor_close")
+        if st.button("Verify with these balances", type="primary", key="apply_anchor"):
+            try:
+                new = apply_table_edits(stmt, table_rows(stmt), opening=Decimal(op.replace(",", "")),
+                                        closing=Decimal(cl.replace(",", "")))
+            except (InvalidOperation, ValueError):
+                st.error("Enter both balances as numbers.")
+            else:
+                replace_stmt(new)
+
+
+def compare_panel(stmt) -> None:
+    pdf = st.session_state.get("pdf")
+    base = process(pdf, mode="baseline")
+    guard = st.session_state.original
+    money = lambda s, f: sum((getattr(t, f) or Decimal(0) for t in s.txns), Decimal(0))  # noqa: E731
+    keys = lambda s: [(t.date, t.debit, t.credit) for t in s.txns]  # noqa: E731
+    a, b = keys(base), keys(guard)
+    differ = sum(x != y for x, y in zip(a, b)) + abs(len(a) - len(b))
+    c1, c2 = st.columns(2)
+    for col, label, s in ((c1, "Straightforward parser, no checks", base), (c2, "Statement Guard", guard)):
+        with col, st.container(border=True):
+            st.markdown(f"**{label}**")
+            st.write(f"Status: `{s.status.value}`  ·  {len(s.txns)} rows")
+            st.metric("Money in", inr(money(s, "credit")))
+            st.metric("Money out", inr(money(s, "debit")))
+    if differ:
+        st.warning(f"The two readings differ on {differ} of {max(len(a), len(b))} rows. The parser without checks would import its version as it is.")
+    else:
+        st.info("Both read the same rows from this file; the difference is whether anything checks them.")
+    st.caption("The comparison parser is our own reproduction for this prototype. It says nothing about how any real app parses files.")
 
 
 # ---------------------------------------------------------------------------- sidebar
 with st.sidebar:
     st.header("Statement Guard")
-    st.caption("Bank-statement PDF → checked transactions, or a precise reason it can't be trusted. "
+    st.caption("Bank-statement PDF → checked transactions, or the exact reason it cannot be trusted. "
                "**Synthetic data only. Do not upload real statements.**")
     st.selectbox("Pipeline", MODES, index=MODES.index("full_fixed"), key="mode",
                  help="full_fixed = the demo pipeline. baseline/naive show what happens without checks.")
     st.subheader("Try a sample")
     labels = {p.name: p for p in sorted(SAMPLES.glob("*.pdf"))}
     for fname, p in labels.items():
-        if st.button(fname.replace(".pdf", "").replace("_", " ")[2:].capitalize(), key=f"s_{fname}", use_container_width=True):
+        if st.button(SAMPLE_LABELS.get(fname.split("_")[0], fname), key=f"s_{fname}", use_container_width=True):
             load(fname, p.read_bytes())
     st.subheader("Or upload")
     up = st.file_uploader("PDF (synthetic only)", type=["pdf"], label_visibility="collapsed")
@@ -79,52 +197,79 @@ with st.sidebar:
         else:
             load(up.name, up.getvalue())
 
-if st.session_state.get("pdf") and st.session_state.get("stmt_mode", st.session_state["mode"]) != st.session_state["mode"]:
-    load(st.session_state.name, st.session_state.pdf)          # pipeline changed: re-run on the same file
-st.session_state.stmt_mode = st.session_state["mode"]
 _q = st.query_params.get("sample")
 if _q and st.session_state.get("loaded_q") != _q:          # deep link: ?sample=2 opens the 2nd sample
     st.session_state.loaded_q = _q
     _hit = [p for n, p in labels.items() if n.startswith(f"{_q}_")]
     if _hit:
         load(_hit[0].name, _hit[0].read_bytes())
+if st.session_state.get("pdf") and st.session_state.get("stmt_mode", st.session_state["mode"]) != st.session_state["mode"]:
+    load(st.session_state.name, st.session_state.pdf)          # pipeline changed: re-run on the same file
+st.session_state.stmt_mode = st.session_state["mode"]
 stmt = st.session_state.get("stmt")
 st.title("Statement Guard")
 if stmt is None:
-    st.info("Pick a sample on the left. Start with **1 clean statement**, then **2 amount mismatch caught**.")
+    st.info("Pick a sample on the left. For the 90-second demo: **1**, then **6**, then **2**.")
     st.stop()
 
 # ---------------------------------------------------------------------------- result
 kind, title, sub = BANNER[stmt.status]
+if stmt.mode in ("baseline", "naive") and stmt.status == Status.READY:
+    kind, title, sub = UNCHECKED
 getattr(st, kind)(f"**{title}**  \n{sub}")
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Rows extracted", len(stmt.txns))
-c2.metric("Opening balance", f"{stmt.opening:,.2f}" if stmt.opening is not None else "not found")
-c3.metric("Closing balance", f"{stmt.closing:,.2f}" if stmt.closing is not None else "not found")
-c4.metric("Verification", {"full_chain": "row-by-row", "totals_only": "totals only", "none": "none"}[stmt.verification_level])
+c2.metric("Opening balance", inr(stmt.opening))
+c3.metric("Closing balance", inr(stmt.closing))
+c4.metric("Verification", {"full_chain": "row by row", "totals_only": "totals only", "none": "none"}[stmt.verification_level])
+if stmt.txns:
+    m1, m2, _, _ = st.columns(4)
+    m1.metric("Money in (as read)", inr(sum((t.credit or Decimal(0) for t in stmt.txns), Decimal(0))))
+    m2.metric("Money out (as read)", inr(sum((t.debit or Decimal(0) for t in stmt.txns), Decimal(0))))
+    if stmt.mode in ("baseline", "naive") and len(stmt.txns) > 1:
+        with st.expander("First rows as this parser read them", expanded=True):
+            st.dataframe(pd.DataFrame([{"date": t.date, "narration": t.description[:48], "money out": inr(t.debit) if t.debit is not None else "",
+                                        "money in": inr(t.credit) if t.credit is not None else ""} for t in stmt.txns[:6]]),
+                         hide_index=True, use_container_width=True)
 
-tab_res, tab_fix, tab_exp = st.tabs(["Why this status", "Review & fix", "Export"])
+if stmt.reviewer_edits:
+    st.markdown("**Reviewer edits (logged)**")
+    st.text("\n".join(stmt.reviewer_edits))
+
+if stmt.status == Status.NEEDS_REVIEW and stmt.mode not in ("baseline", "naive"):
+    if any(f.code == "unanchored" for f in stmt.errors()) and not first_problem(stmt):
+        anchor_card(stmt)
+    elif first_problem(stmt):
+        row_card(stmt, first_problem(stmt))
+
+if st.session_state.get("pdf") and stmt.status != Status.UNSUPPORTED and stmt.mode == "full_fixed":
+    if st.toggle("Compare with a parser that has no checks", key="compare"):
+        compare_panel(stmt)
+
+tab_res, tab_fix, tab_exp = st.tabs(["All checks", "Review & edit", "Export"])
 
 with tab_res:
     errs = stmt.errors()
     if errs:
         st.subheader(f"{len(errs)} check(s) failed")
-        st.dataframe(pd.DataFrame([{"row": (f.row_idx + 1 if f.row_idx is not None else "whole statement"),
+        st.dataframe(pd.DataFrame([{"row": (str(f.row_idx + 1) if f.row_idx is not None else "whole statement"),
                                     "check": f.code, "why": f.message} for f in errs]),
                      hide_index=True, use_container_width=True)
+    elif stmt.mode in ("baseline", "naive"):
+        st.warning("This pipeline runs **no checks**: whatever it read would be imported.")
     else:
         st.success("All checks passed: opening + credits − debits = closing, and every running balance follows from its row.")
     for f in stmt.flags:
         if f.severity == "info":
             st.caption(f"ℹ️ {f.message}")
+    if stmt.period_start:
+        st.caption(f"Dates checked against the printed period {stmt.period_start:%d %b %Y} to {stmt.period_end:%d %b %Y}. "
+                   "A wrong date that stays inside the period and in order cannot be detected.")
     if stmt.repairs:
         st.subheader("Auto-corrections (each confirmed by the printed balances)")
-        st.dataframe(pd.DataFrame([{"row": r.row_idx + 1 if r.row_idx is not None else "-", "kind": r.kind, "field": r.field,
+        st.dataframe(pd.DataFrame([{"row": str(r.row_idx + 1) if r.row_idx is not None else "-", "kind": r.kind, "field": r.field,
                                     "printed": r.before, "corrected to": r.after, "evidence": r.evidence}
                                    for r in stmt.repairs]), hide_index=True, use_container_width=True)
-    if stmt.reviewer_edits:
-        st.subheader("Reviewer edits")
-        st.write("\n".join(f"- {e}" for e in stmt.reviewer_edits))
     if stmt.layout_notes:
         st.caption("Layout notes: " + "; ".join(stmt.layout_notes))
     st.caption(f"Pipeline: {stmt.mode} · {stmt.runtime_ms:.0f} ms · {stmt.page_count} page(s)")
@@ -134,32 +279,7 @@ with tab_fix:
         st.warning("Nothing to edit: the file could not be read. Re-export a text-based PDF from the bank, "
                    "or enter the statement manually.")
     else:
-        bad_rows = sorted({f.row_idx for f in stmt.errors() if f.row_idx is not None})
-        if bad_rows:
-            st.subheader("Suspected rows: evidence from the source PDF")
-            pdf = st.session_state.get("pdf")
-            for ri in bad_rows[:4]:
-                t = stmt.txns[ri]
-                with st.container(border=True):
-                    why = "; ".join(f.message for f in stmt.errors() if f.row_idx == ri)
-                    st.markdown(f"**Row {ri + 1}** · page {t.page} · extracted: "
-                                f"{t.date} · debit {t.debit} · credit {t.credit} · balance {t.balance}")
-                    st.text(why)                      # plain text: flag messages can echo PDF content
-                    for f in stmt.errors():
-                        imp = f.evidence.get("balances_imply") if f.row_idx == ri else None
-                        if imp and imp["amount"] != "0":
-                            st.info(f"Hint: the printed balances imply a {imp['direction']} of {Decimal(imp['amount']):,.2f} "
-                                    "on this row. Confirm against the source before editing.")
-                    if t.bbox and pdf:
-                        prev = stmt.txns[ri - 1].bbox if ri > 0 and stmt.txns[ri - 1].page == t.page else None
-                        st.image(crop_png(pdf, t.page, t.bbox, prev), caption="Red box = the extracted row")
-            if len(bad_rows) > 4:
-                st.caption(f"{len(bad_rows) - 4} more suspected rows in the table below.")
-        elif stmt.errors():
-            st.info("The failed checks are about the statement as a whole (see 'Why this status').")
-        st.subheader("Edit extracted values, then re-validate")
-        st.caption("Add, delete or change rows. Re-validation applies the same checks; "
-                   "only a clean result unlocks import.")
+        st.caption("Add, delete or change rows. Re-validation applies the same checks; only a clean result unlocks import.")
         df = pd.DataFrame(table_rows(stmt))
         for col in ("debit", "credit", "balance"):
             df[col] = df[col].map(lambda v: None if v is None else str(v))
@@ -174,20 +294,17 @@ with tab_fix:
             op = st.text_input("Opening balance", value="" if stmt.opening is None else str(stmt.opening))
         with cc2:
             cl = st.text_input("Closing balance", value="" if stmt.closing is None else str(stmt.closing))
-        if st.button("Re-validate", type="primary"):
+        if st.button("Re-validate", key="revalidate"):
             try:
                 new = apply_table_edits(stmt, edited.to_dict("records"),
                                         opening=Decimal(op.replace(",", "")) if op.strip() else None,
                                         closing=Decimal(cl.replace(",", "")) if cl.strip() else None)
-                st.session_state.stmt = new
-                st.session_state.rev = st.session_state.get("rev", 0) + 1
-                st.rerun()
             except (ValueError, ArithmeticError) as e:
                 st.error(f"Could not apply edits: {e}")
+            else:
+                replace_stmt(new)
         if st.session_state.get("original") is not stmt and st.button("Reset to extracted result"):
-            st.session_state.stmt = st.session_state.original
-            st.session_state.rev = st.session_state.get("rev", 0) + 1
-            st.rerun()
+            replace_stmt(st.session_state.original)
 
 with tab_exp:
     if stmt.importable:

@@ -13,6 +13,15 @@ Nothing here is measured. It is the plan for turning the benchmark into evidence
 
 The benchmark does **not** say how large any of these effects are on real statements.
 
+## The two numbers WealthNest would watch
+
+| Metric | Definition | How measured | Suggested threshold (agree before looking) |
+|---|---|---|---|
+| **1. Wrong imports reaching the dashboard** | Imports marked ready whose date, amount or balance differs from the source PDF, per 1,000 statement imports | Human audit of a random, bank-stratified sample of ready imports; report the upper 95% bound | at most 5 per 1,000 |
+| **2. Review or retry burden** | Share of imports held, split by reason; share of held imports the user completes; median time to complete | Product analytics on the review screen (no statement content logged) | at most 20% held; most fixes under a minute |
+
+Both are **hypotheses to test**; nothing here estimates their value on real statements.
+
 ## Pilot design (assumes WealthNest chooses to run it; not something this repo can do)
 
 1. **Shadow mode first.** Run `statement_guard` alongside the existing importer on statements users *already consented to upload*,
@@ -34,7 +43,7 @@ The benchmark does **not** say how large any of these effects are on real statem
   **fallback path** for what AA does not deliver. `export.to_aa_like()` emits an illustrative record in that shape so downstream
   de-duplication and net-worth code would not care where a row came from. Field names and the DEBIT/CREDIT enum are **our assumption**;
   verify against ReBIT v2.0.0, and against WealthNest's internal schema, which this project has not seen.
-- Cheap fit: a synchronous function call (~40 ms median) behind the upload endpoint, returning `{status, statement, flags}`.
+- Cheap fit: a synchronous function call (10–40 ms median in our runs) behind the upload endpoint, returning `{status, statement, flags}`.
   The review screen is the part that needs product design; `app/streamlit_app.py` is a working sketch of it.
 - Security note: the parser runs in-process on untrusted PDFs with size/page/word caps. In production it should run in a sandboxed worker
   with a timeout and memory limit; this prototype does not provide that isolation.

@@ -64,5 +64,13 @@ The assistant did not operate the app; it read the screenshots. "Page N" refers 
 - "Statement import shows clearer status messages."
 
 ## One check that would settle the scope (about 5 minutes)
-1. Investment tab → **+** beside **Bank Accounts** → **Add via statement import** → screenshot the list of document types.
-2. If a bank statement is offered, select `2_amount_mismatch_caught.pdf` (link in `PHONE_WALKTHROUGH.md`) and screenshot every screen to the result, including any review or error message.
+
+**Taps:** Investment tab → **+** on the **Bank Accounts** row → "Add account" sheet → **Add via statement import**. Screenshot the list of document types.
+If a bank statement is offered, choose it and select this synthetic file (download first):
+https://raw.githubusercontent.com/Amaan-Khan-09/WealthNest/main/fixtures/samples/2_amount_mismatch_caught.pdf
+
+**The one result needed:** the first screen after the file is selected and processed (status, error, extracted rows or review prompt), with its exact words.
+Its row 4 amount is deliberately 1,000.00 off the printed balances, so we learn whether the app accepts it silently, flags it, or rejects the file.
+
+Note: if the app accepts it, synthetic transactions may appear in your own WealthNest account; delete them afterwards if the app allows. Blur personal details.
+If no bank option is offered, screenshot that list: it is the result.

@@ -293,12 +293,13 @@ def _bal_text(layout: Layout, v: Decimal) -> str:
 
 
 def render_pdf(layout: Layout, opening: Decimal, closing: Decimal, rows: list[Row], total_d: Decimal,
-               total_c: Decimal, category: str, seed: int) -> bytes:
-    pages_total = _render(layout, opening, closing, rows, total_d, total_c, category, seed, 99)[1]
-    return _render(layout, opening, closing, rows, total_d, total_c, category, seed, pages_total)[0]
+               total_c: Decimal, category: str, seed: int,
+               period=None, account: str = "4321") -> bytes:
+    pages_total = _render(layout, opening, closing, rows, total_d, total_c, category, seed, 99, period, account)[1]
+    return _render(layout, opening, closing, rows, total_d, total_c, category, seed, pages_total, period, account)[0]
 
 
-def _render(layout, opening, closing, rows, total_d, total_c, category, seed, n_pages):
+def _render(layout, opening, closing, rows, total_d, total_c, category, seed, n_pages, period=None, account="4321"):
     rng = random.Random(seed * 7919 + 13)
     noise_p = 0.07 if category == "ocr_noise" else 0.0
     buf = io.BytesIO()
@@ -364,8 +365,10 @@ def _render(layout, opening, closing, rows, total_d, total_c, category, seed, n_
     # ---- summary block
     d0 = rows[0].date if rows else date(2026, 1, 1)
     d1 = rows[-1].date if rows else date(2026, 1, 31)
+    if period:                     # challenge set: keep the printed period while altering row dates
+        d0, d1 = period
     c.setFont(f, 8)
-    c.drawString(left, y, f"Statement period: {d0.strftime('%d/%m/%Y')} to {d1.strftime('%d/%m/%Y')}   Account: XXXXXX{4321}   Currency: INR")
+    c.drawString(left, y, f"Statement period: {d0.strftime('%d/%m/%Y')} to {d1.strftime('%d/%m/%Y')}   Account: XXXXXX{account}   Currency: INR")
     y -= 16
     if layout.summary == "inline":
         c.setFont(fb, 8.5)

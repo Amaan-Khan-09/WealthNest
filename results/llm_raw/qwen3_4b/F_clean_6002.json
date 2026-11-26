@@ -1,0 +1,185 @@
+{
+ "model": "qwen3:4b",
+ "prompt_sha256": "e466ce6c9852442930884f2a923659a32aad9b9ec6cae0410b1edc045edde8dc",
+ "pages": [
+  {
+   "seconds": 272.9,
+   "out_tokens": 1657,
+   "prompt_tokens": 2272,
+   "output": {
+    "opening": "2,00,097.06",
+    "closing": "7,48,462.52",
+    "rows": [
+     {
+      "date": "03/03/2026",
+      "debit": "2,301.43",
+      "credit": null,
+      "balance": "1,97,795.63"
+     },
+     {
+      "date": "03/03/2026",
+      "debit": null,
+      "credit": "2,09,814.75",
+      "balance": "4,07,610.38"
+     },
+     {
+      "date": "04/03/2026",
+      "debit": null,
+      "credit": "462.78",
+      "balance": "4,08,073.16"
+     },
+     {
+      "date": "05/03/2026",
+      "debit": null,
+      "credit": "39,325.92",
+      "balance": "4,47,399.08"
+     },
+     {
+      "date": "05/03/2026",
+      "debit": "11,378.22",
+      "credit": null,
+      "balance": "4,36,020.86"
+     },
+     {
+      "date": "05/03/2026",
+      "debit": null,
+      "credit": "7,275.48",
+      "balance": "4,43,296.34"
+     },
+     {
+      "date": "05/03/2026",
+      "debit": "903.20",
+      "credit": null,
+      "balance": "4,42,393.14"
+     },
+     {
+      "date": "06/03/2026",
+      "debit": "5,712.78",
+      "credit": null,
+      "balance": "4,36,680.36"
+     },
+     {
+      "date": "09/03/2026",
+      "debit": "5,890.73",
+      "credit": null,
+      "balance": "4,30,789.63"
+     },
+     {
+      "date": "09/03/2026",
+      "debit": null,
+      "credit": "33,272.42",
+      "balance": "4,64,062.05"
+     },
+     {
+      "date": "10/03/2026",
+      "debit": null,
+      "credit": "25,128.39",
+      "balance": "4,89,190.44"
+     },
+     {
+      "date": "11/03/2026",
+      "debit": null,
+      "credit": "1,99,657.76",
+      "balance": "6,88,848.20"
+     },
+     {
+      "date": "13/03/2026",
+      "debit": null,
+      "credit": "29,160.86",
+      "balance": "7,18,009.06"
+     },
+     {
+      "date": "14/03/2026",
+      "debit": "1,030.84",
+      "credit": null,
+      "balance": "7,16,978.22"
+     },
+     {
+      "date": "15/03/2026",
+      "debit": null,
+      "credit": "26,642.20",
+      "balance": "7,43,620.42"
+     },
+     {
+      "date": "15/03/2026",
+      "debit": null,
+      "credit": "23,154.85",
+      "balance": "7,66,775.27"
+     },
+     {
+      "date": "17/03/2026",
+      "debit": "23,095.08",
+      "credit": null,
+      "balance": "7,43,680.19"
+     },
+     {
+      "date": "19/03/2026",
+      "debit": "11,370.02",
+      "credit": null,
+      "balance": "7,32,310.17"
+     },
+     {
+      "date": "20/03/2026",
+      "debit": "4,444.11",
+      "credit": null,
+      "balance": "7,27,866.06"
+     },
+     {
+      "date": "22/03/2026",
+      "debit": "3,841.99",
+      "credit": null,
+      "balance": "7,49,340.01"
+     },
+     {
+      "date": "23/03/2026",
+      "debit": "23,303.06",
+      "credit": null,
+      "balance": "7,26,036.95"
+     },
+     {
+      "date": "25/03/2026",
+      "debit": null,
+      "credit": "10,297.49",
+      "balance": "7,36,334.44"
+     },
+     {
+      "date": "26/03/2026",
+      "debit": "2,927.42",
+      "credit": null,
+      "balance": "7,33,407.02"
+     },
+     {
+      "date": "27/03/2026",
+      "debit": "27,349.34",
+      "credit": null,
+      "balance": "7,06,057.68"
+     },
+     {
+      "date": "27/03/2026",
+      "debit": null,
+      "credit": "95,825.11",
+      "balance": "8,01,882.79"
+     },
+     {
+      "date": "28/03/2026",
+      "debit": "4,561.32",
+      "credit": null,
+      "balance": "7,97,321.47"
+     },
+     {
+      "date": "29/03/2026",
+      "debit": "12,029.10",
+      "credit": null,
+      "balance": "7,85,292.37"
+     },
+     {
+      "date": "30/03/2026",
+      "debit": "36,829.85",
+      "credit": null,
+      "balance": "7,48,462.52"
+     }
+    ]
+   }
+  }
+ ]
+}

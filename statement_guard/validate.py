@@ -73,6 +73,17 @@ def validate(stmt: Statement) -> Statement:
             flags.append(Flag(code="balance_missing", severity="error", row_idx=i,
                               message="Running balance missing on this row.", evidence={"source": t.source_text}))
 
+    # ---- dates against the printed statement period (only when the statement prints one)
+    if s.period_start and s.period_end:
+        for t in rows:
+            if t.date and not (s.period_start <= t.date <= s.period_end):
+                flags.append(Flag(
+                    code="date_outside_period", severity="error", row_idx=t.idx,
+                    message=(f"Date {t.date:%d %b %Y} is outside the printed statement period "
+                             f"{s.period_start:%d %b %Y} to {s.period_end:%d %b %Y}."),
+                    evidence={"source": t.source_text, "period_start": s.period_start.isoformat(),
+                              "period_end": s.period_end.isoformat()}))
+
     # ---- chain (needs running balance)
     prev = s.opening
     chain_checked = 0

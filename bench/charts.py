@@ -165,10 +165,43 @@ def architecture() -> None:
     plt.close(fig)
 
 
+def chart_decomposition(dec: dict) -> None:
+    labels = {"A": "A  Simple parser,\nno checks", "B": "B  Simple parser\n+ checks", "C": "C  Layout-learning parser,\nno checks",
+              "D": "D  Layout-learning\n+ checks", "E": "E  + evidence-gated\nrepair (full)"}
+    fig, ax = plt.subplots(figsize=(7.6, 4.0))
+    keys = list(labels)
+    y = list(range(len(keys)))[::-1]
+    for yi, k in zip(y, keys):
+        a = dec["arms"][k]
+        ok = a["ready_and_correct"]
+        review = a["n"] - a["ready_total"]
+        bad = a["ready_total"] - ok
+        left = 0
+        for v, col, ink in ((ok, BLUE, "white"), (review, GRAY, INK), (bad, RED, "white")):
+            if v:
+                ax.barh(yi, v, left=left, color=col, height=0.62, edgecolor="white", linewidth=2)
+                ax.text(left + v / 2, yi, str(v), ha="center", va="center", fontsize=10.5, fontweight="bold", color=ink)
+            left += v
+    ax.set_yticks(y, [labels[k] for k in keys], fontsize=9.5)
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("same 100 held-out synthetic statements")
+    ax.grid(axis="x", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    _clean(ax)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=BLUE, label="ready and correct"), Patch(color=GRAY, label="held for review"),
+                       Patch(color=RED, label="ready but WRONG or defective")], loc="upper center",
+              bbox_to_anchor=(0.42, 1.14), ncol=3, frameon=False, fontsize=9)
+    fig.tight_layout()
+    fig.savefig(OUT / "decomposition.png", dpi=200)
+    plt.close(fig)
+
+
 def main() -> None:
     ev = json.loads((ROOT / "results" / "eval_holdout.json").read_text(encoding="utf-8"))
     inj = json.loads((ROOT / "results" / "injection.json").read_text(encoding="utf-8"))
     chart_outcomes(ev)
+    chart_decomposition(json.loads((ROOT / "results" / "decomposition_holdout.json").read_text(encoding="utf-8")))
     chart_layouts(ev)
     chart_injection(inj)
     architecture()

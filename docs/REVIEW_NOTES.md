@@ -26,6 +26,17 @@
 Items 4 and 5 are gated behind `fixes=True` so the benchmark's locked arm (`full`) stays exactly as locked. They do **not** change any benchmark number
 because the fixtures contain no such edge cases; they are covered by unit tests instead. All changes are listed in `bench/LOCK.json → post_lock_changes`.
 
+## Second review round (26 Nov 2026): judged against the rubric
+
+| Finding (from running the demo in a real browser and decomposing the results) | Change | Measured |
+|---|---|---|
+| In no-check mode the demo's banner said "Every check passed" | Banner now says "Imported without any checks"; test added | screens re-captured |
+| Review card said "the statement disagrees with itself" even when the *reading* was wrong | Neutral wording | screens re-captured |
+| Headline mixed parser errors, defective sources and images | `bench/decompose.py`: extraction, detection, repair and review cost reported separately | `results/decomposition_holdout.md` |
+| Wrong dates were invisible unless out of order | Pre-registered challenge set; dates checked against the printed period (`full_fixed`) | wrong-period dates held 0/45 → 45/45; clean files held 0/30; locked benchmark 0 differences |
+| Review needed hunting through tabs | Review card: source line, value read, discrepancy, confirm-then-apply; two-balance card for unanchored files | 16/16 unanchored pass with true balances (simulated) |
+| "Where is the AI?" had no evidence | Local-model arm with written protocol (`llm/PROTOCOL.md`) | `results/llm_qwen3_4b.json` |
+
 ## Known gaps left as they are (not fixed)
 - Statements with no printed opening/closing are always held for review (layout H, 16 false alarms): a policy trade-off.
 - No OCR; no sandboxing of the in-process PDF parser; no per-file timeout (worst observed 0.11 s, but a pathological PDF could be slower).

@@ -1,0 +1,346 @@
+{
+ "model": "qwen3:4b",
+ "prompt_sha256": "e466ce6c9852442930884f2a923659a32aad9b9ec6cae0410b1edc045edde8dc",
+ "pages": [
+  {
+   "seconds": 439.7,
+   "out_tokens": 2406,
+   "prompt_tokens": 2870,
+   "output": {
+    "opening": "12,99,436.94",
+    "closing": "24,68,209.68",
+    "rows": [
+     {
+      "date": "14.04.2025",
+      "debit": "11,769.27",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "17.04.2025",
+      "debit": "10,000.00",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "19.04.2025",
+      "debit": "1,626.75",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "19.04.2025",
+      "debit": null,
+      "credit": "5,827.74",
+      "balance": null
+     },
+     {
+      "date": "20.04.2025",
+      "debit": null,
+      "credit": "25,430.80",
+      "balance": null
+     },
+     {
+      "date": "21.04.2025",
+      "debit": "2,602.08",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "22.04.2025",
+      "debit": "7,124.19",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "22.04.2025",
+      "debit": "5,000.00",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "25.04.2025",
+      "debit": "1,550.96",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "25.04.2025",
+      "debit": "14,000.03",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "26.04.2025",
+      "debit": "6,873.80",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "29.04.2025",
+      "debit": null,
+      "credit": "38,075.38",
+      "balance": null
+     },
+     {
+      "date": "30.04.2025",
+      "debit": "517.70",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "03.05.2025",
+      "debit": "428.77",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "05.05.2025",
+      "debit": "3,067.45",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "08.05.2025",
+      "debit": "155.89",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "10.05.2025",
+      "debit": "3,001.53",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "10.05.2025",
+      "debit": "8,038.43",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "10.05.2025",
+      "debit": null,
+      "credit": "2,26,096.95",
+      "balance": null
+     },
+     {
+      "date": "11.05.2025",
+      "debit": null,
+      "credit": "2,42,949.41",
+      "balance": null
+     },
+     {
+      "date": "12.05.2025",
+      "debit": "2,179.11",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "12.05.2025",
+      "debit": "2,449.46",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "13.05.2025",
+      "debit": "10,000.00",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "14.05.2025",
+      "debit": "5,000.00",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "17.05.2025",
+      "debit": null,
+      "credit": "96,282.87",
+      "balance": null
+     },
+     {
+      "date": "18.05.2025",
+      "debit": null,
+      "credit": "135.04",
+      "balance": null
+     },
+     {
+      "date": "19.05.2025",
+      "debit": "1,859.39",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "21.05.2025",
+      "debit": null,
+      "credit": "1,94,366.52",
+      "balance": null
+     },
+     {
+      "date": "22.05.2025",
+      "debit": "15,146.51",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "22.05.2025",
+      "debit": "2,355.09",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "25.05.2025",
+      "debit": null,
+      "credit": "83,549.95",
+      "balance": null
+     },
+     {
+      "date": "25.05.2025",
+      "debit": null,
+      "credit": "45,867.72",
+      "balance": null
+     },
+     {
+      "date": "28.05.2025",
+      "debit": "4,304.13",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "30.05.2025",
+      "debit": "4,729.24",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "31.05.2025",
+      "debit": null,
+      "credit": "22,226.12",
+      "balance": null
+     },
+     {
+      "date": "02.06.2025",
+      "debit": "4,455.11",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "02.06.2025",
+      "debit": null,
+      "credit": "17,750.78",
+      "balance": null
+     },
+     {
+      "date": "03.06.2025",
+      "debit": null,
+      "credit": "46,573.51",
+      "balance": null
+     },
+     {
+      "date": "03.06.2025",
+      "debit": null,
+      "credit": "8,403.82",
+      "balance": null
+     },
+     {
+      "date": "04.06.2025",
+      "debit": null,
+      "credit": "7,890.73",
+      "balance": null
+     },
+     {
+      "date": "07.06.2025",
+      "debit": "2,438.15",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "07.06.2025",
+      "debit": "5,000.00",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "08.06.2025",
+      "debit": null,
+      "credit": "35,697.22",
+      "balance": null
+     },
+     {
+      "date": "11.06.2025",
+      "debit": "3,628.07",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "12.06.2025",
+      "debit": "781.19",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "12.06.2025",
+      "debit": null,
+      "credit": "374.30",
+      "balance": null
+     },
+     {
+      "date": "13.06.2025",
+      "debit": null,
+      "credit": "2,10,489.57",
+      "balance": null
+     },
+     {
+      "date": "14.06.2025",
+      "debit": "5,973.25",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "17.06.2025",
+      "debit": "4,879.09",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "17.06.2025",
+      "debit": null,
+      "credit": "2,467.76",
+      "balance": null
+     },
+     {
+      "date": "18.06.2025",
+      "debit": "9,063.54",
+      "credit": null,
+      "balance": null
+     }
+    ]
+   }
+  },
+  {
+   "seconds": 22.9,
+   "out_tokens": 117,
+   "prompt_tokens": 369,
+   "output": {
+    "opening": null,
+    "closing": null,
+    "rows": [
+     {
+      "date": "21.06.2025",
+      "debit": "1,29,767.07",
+      "credit": null,
+      "balance": null
+     },
+     {
+      "date": "22.06.2025",
+      "debit": "1,064.86",
+      "credit": null,
+      "balance": null
+     }
+    ]
+   }
+  }
+ ]
+}

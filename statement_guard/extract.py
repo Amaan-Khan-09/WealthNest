@@ -212,6 +212,19 @@ CR_WORDS = {"cr", "credit", "c", "cr."}
 FURNITURE = re.compile(r"page\s*\d+\s*(of|/)\s*\d+|synthetic sample|computer generated|end of statement|"
                        r"statement of account|\*\*\*|continued on|statement period")
 FWD = re.compile(r"(carried|brought)\s+forward|\bc/?f\b|\bb/?f\b")
+_D = r"(\d{1,2}[/\-. ](?:\d{1,2}|[a-z]{3,9})[/\-. ]\d{2,4}|\d{4}-\d{2}-\d{2})"
+PERIOD = re.compile(r"(?:statement\s+period|period|statement\s+from|from)\s*:?\s*" + _D + r"\s*(?:to|-)\s*" + _D)
+
+
+def find_period(lines_by_page: list) -> tuple:
+    """(start, end) of the printed statement period, from the first page, or (None, None)."""
+    for ln in (lines_by_page[0] if lines_by_page else []):
+        m = PERIOD.search(ln.text.lower())
+        if m:
+            a, b = parse_date(m.group(1)), parse_date(m.group(2))
+            if a and b and a <= b:
+                return a, b
+    return None, None
 OPENING = re.compile(r"opening\s+balance")
 CLOSING = re.compile(r"closing\s+balance")
 
@@ -593,7 +606,10 @@ def extract_robust(doc: pymupdf.Document, name: str = "", fixes: bool = False) -
             else:
                 cur = None
     notes.extend(role_note)
-    return _stmt_from_rows(name, len(doc), rows, summ, "robust", notes)
+    st = _stmt_from_rows(name, len(doc), rows, summ, "robust", notes)
+    if fixes:
+        st.period_start, st.period_end = find_period(lines_by_page)
+    return st
 
 
 def _leading_date(words: list[Word], limit_x: float) -> tuple:
