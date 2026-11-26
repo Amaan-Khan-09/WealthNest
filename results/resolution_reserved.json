@@ -1,0 +1,4744 @@
+{
+ "set": "reserved",
+ "files": 104,
+ "needs_review": 71,
+ "held_with_balance_break": 56,
+ "unsupported": 0,
+ "ready_as_read": 33,
+ "ready_as_read_wrong": [],
+ "card_on_defect_row": [
+  56,
+  56
+ ],
+ "outcomes": {
+  "previous/hurried": {
+   "balance_break": {
+    "ready_wrong": 15,
+    "held": 23,
+    "ready_correct": 18
+   },
+   "other_held": {
+    "held": 15
+   },
+   "balance_break:src_amount_tamper": {
+    "ready_correct": 18,
+    "held": 3
+   },
+   "balance_break:src_dup_row": {
+    "held": 14
+   },
+   "balance_break:src_missing_row": {
+    "ready_wrong": 15,
+    "held": 6
+   }
+  },
+  "previous/informed": {
+   "balance_break": {
+    "held": 35,
+    "ready_correct": 21
+   },
+   "other_held": {
+    "held": 10,
+    "ready_correct": 5
+   },
+   "balance_break:src_amount_tamper": {
+    "ready_correct": 21
+   },
+   "balance_break:src_dup_row": {
+    "held": 14
+   },
+   "balance_break:src_missing_row": {
+    "held": 21
+   }
+  },
+  "previous/typo": {
+   "balance_break": {
+    "held": 35,
+    "ready_correct": 21
+   },
+   "other_held": {
+    "held": 10,
+    "ready_correct": 5
+   },
+   "balance_break:src_amount_tamper": {
+    "ready_correct": 21
+   },
+   "balance_break:src_dup_row": {
+    "held": 14
+   },
+   "balance_break:src_missing_row": {
+    "held": 21
+   }
+  },
+  "previous/wrong_explanation": {
+   "balance_break": {
+    "ready_wrong": 18,
+    "held": 17,
+    "ready_correct": 21
+   },
+   "other_held": {
+    "held": 10,
+    "ready_correct": 5
+   },
+   "balance_break:src_amount_tamper": {
+    "ready_correct": 21
+   },
+   "balance_break:src_dup_row": {
+    "held": 14
+   },
+   "balance_break:src_missing_row": {
+    "ready_wrong": 18,
+    "held": 3
+   }
+  },
+  "guided/hurried": {
+   "balance_break": {
+    "held": 56
+   },
+   "other_held": {
+    "held": 15
+   },
+   "balance_break:src_amount_tamper": {
+    "held": 21
+   },
+   "balance_break:src_dup_row": {
+    "held": 14
+   },
+   "balance_break:src_missing_row": {
+    "held": 21
+   }
+  },
+  "guided/informed": {
+   "balance_break": {
+    "ready_correct": 56
+   },
+   "other_held": {
+    "held": 10,
+    "ready_correct": 5
+   },
+   "balance_break:src_amount_tamper": {
+    "ready_correct": 21
+   },
+   "balance_break:src_dup_row": {
+    "ready_correct": 14
+   },
+   "balance_break:src_missing_row": {
+    "ready_correct": 21
+   }
+  },
+  "guided/typo": {
+   "balance_break": {
+    "held": 42,
+    "ready_correct": 14
+   },
+   "other_held": {
+    "held": 10,
+    "ready_correct": 5
+   },
+   "balance_break:src_amount_tamper": {
+    "held": 21
+   },
+   "balance_break:src_dup_row": {
+    "ready_correct": 14
+   },
+   "balance_break:src_missing_row": {
+    "held": 21
+   }
+  },
+  "guided/wrong_explanation": {
+   "balance_break": {
+    "ready_wrong": 18,
+    "ready_correct": 35,
+    "held": 3
+   },
+   "other_held": {
+    "held": 10,
+    "ready_correct": 5
+   },
+   "balance_break:src_amount_tamper": {
+    "ready_correct": 21
+   },
+   "balance_break:src_dup_row": {
+    "ready_correct": 14
+   },
+   "balance_break:src_missing_row": {
+    "ready_wrong": 18,
+    "held": 3
+   }
+  }
+ },
+ "extraction": {
+  "full": {
+   "docs": 104,
+   "wrong_or_defective": 68,
+   "of_those_marked_ready": 0,
+   "good": 36,
+   "of_those_held": 5,
+   "fields": {
+    "date": [
+     4248,
+     4256
+    ],
+    "amount": [
+     4234,
+     4256
+    ]
+   }
+  },
+  "full_fixed": {
+   "docs": 104,
+   "wrong_or_defective": 66,
+   "of_those_marked_ready": 0,
+   "good": 38,
+   "of_those_held": 5,
+   "fields": {
+    "date": [
+     4251,
+     4256
+    ],
+    "amount": [
+     4251,
+     4256
+    ]
+   }
+  }
+ },
+ "cases": [
+  {
+   "name": "A_clean_900000",
+   "category": "clean",
+   "layout": "A",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "A_clean_900001",
+   "category": "clean",
+   "layout": "A",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "A_clean_900002",
+   "category": "clean",
+   "layout": "A",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "A_ocr_noise_900003",
+   "category": "ocr_noise",
+   "layout": "A",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "A_ocr_noise_900004",
+   "category": "ocr_noise",
+   "layout": "A",
+   "status_as_read": "READY_AUTOFIXED",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "A_src_missing_row_900005",
+   "category": "src_missing_row",
+   "layout": "A",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 6,
+   "defect_row": 6,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "A_src_missing_row_900006",
+   "category": "src_missing_row",
+   "layout": "A",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 10,
+   "defect_row": 10,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "A_src_missing_row_900007",
+   "category": "src_missing_row",
+   "layout": "A",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 46,
+   "defect_row": 46,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "A_src_dup_row_900008",
+   "category": "src_dup_row",
+   "layout": "A",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 11,
+   "defect_row": 10,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "A_src_dup_row_900009",
+   "category": "src_dup_row",
+   "layout": "A",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 24,
+   "defect_row": 23,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "A_src_amount_tamper_900010",
+   "category": "src_amount_tamper",
+   "layout": "A",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 20,
+   "defect_row": 20,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "A_src_amount_tamper_900011",
+   "category": "src_amount_tamper",
+   "layout": "A",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 29,
+   "defect_row": 29,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "A_src_amount_tamper_900012",
+   "category": "src_amount_tamper",
+   "layout": "A",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 38,
+   "defect_row": 38,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "B_clean_900100",
+   "category": "clean",
+   "layout": "B",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "B_clean_900101",
+   "category": "clean",
+   "layout": "B",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "B_clean_900102",
+   "category": "clean",
+   "layout": "B",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "B_ocr_noise_900103",
+   "category": "ocr_noise",
+   "layout": "B",
+   "status_as_read": "READY_AUTOFIXED",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "B_ocr_noise_900104",
+   "category": "ocr_noise",
+   "layout": "B",
+   "status_as_read": "READY_AUTOFIXED",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "B_src_missing_row_900105",
+   "category": "src_missing_row",
+   "layout": "B",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 34,
+   "defect_row": 34,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "B_src_missing_row_900106",
+   "category": "src_missing_row",
+   "layout": "B",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 29,
+   "defect_row": 29,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "B_src_missing_row_900107",
+   "category": "src_missing_row",
+   "layout": "B",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 17,
+   "defect_row": 17,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "B_src_dup_row_900108",
+   "category": "src_dup_row",
+   "layout": "B",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 11,
+   "defect_row": 10,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "B_src_dup_row_900109",
+   "category": "src_dup_row",
+   "layout": "B",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 55,
+   "defect_row": 54,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "B_src_amount_tamper_900110",
+   "category": "src_amount_tamper",
+   "layout": "B",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 47,
+   "defect_row": 47,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "B_src_amount_tamper_900111",
+   "category": "src_amount_tamper",
+   "layout": "B",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 23,
+   "defect_row": 23,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "B_src_amount_tamper_900112",
+   "category": "src_amount_tamper",
+   "layout": "B",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 10,
+   "defect_row": 10,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "C_clean_900200",
+   "category": "clean",
+   "layout": "C",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "C_clean_900201",
+   "category": "clean",
+   "layout": "C",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "C_clean_900202",
+   "category": "clean",
+   "layout": "C",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "C_ocr_noise_900203",
+   "category": "ocr_noise",
+   "layout": "C",
+   "status_as_read": "READY_AUTOFIXED",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "C_ocr_noise_900204",
+   "category": "ocr_noise",
+   "layout": "C",
+   "status_as_read": "READY_AUTOFIXED",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "C_src_missing_row_900205",
+   "category": "src_missing_row",
+   "layout": "C",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 29,
+   "defect_row": 29,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "C_src_missing_row_900206",
+   "category": "src_missing_row",
+   "layout": "C",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 46,
+   "defect_row": 46,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "C_src_missing_row_900207",
+   "category": "src_missing_row",
+   "layout": "C",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 14,
+   "defect_row": 14,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "C_src_dup_row_900208",
+   "category": "src_dup_row",
+   "layout": "C",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 13,
+   "defect_row": 12,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "C_src_dup_row_900209",
+   "category": "src_dup_row",
+   "layout": "C",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 32,
+   "defect_row": 31,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "C_src_amount_tamper_900210",
+   "category": "src_amount_tamper",
+   "layout": "C",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 34,
+   "defect_row": 34,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "C_src_amount_tamper_900211",
+   "category": "src_amount_tamper",
+   "layout": "C",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 10,
+   "defect_row": 10,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "C_src_amount_tamper_900212",
+   "category": "src_amount_tamper",
+   "layout": "C",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 20,
+   "defect_row": 20,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "D_clean_900300",
+   "category": "clean",
+   "layout": "D",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "D_clean_900301",
+   "category": "clean",
+   "layout": "D",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "D_clean_900302",
+   "category": "clean",
+   "layout": "D",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "D_ocr_noise_900303",
+   "category": "ocr_noise",
+   "layout": "D",
+   "status_as_read": "READY_AUTOFIXED",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "D_ocr_noise_900304",
+   "category": "ocr_noise",
+   "layout": "D",
+   "status_as_read": "READY_AUTOFIXED",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "D_src_missing_row_900305",
+   "category": "src_missing_row",
+   "layout": "D",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 14,
+   "defect_row": 14,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "D_src_missing_row_900306",
+   "category": "src_missing_row",
+   "layout": "D",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 9,
+   "defect_row": 9,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "D_src_missing_row_900307",
+   "category": "src_missing_row",
+   "layout": "D",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 45,
+   "defect_row": 45,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "D_src_dup_row_900308",
+   "category": "src_dup_row",
+   "layout": "D",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 46,
+   "defect_row": 45,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "D_src_dup_row_900309",
+   "category": "src_dup_row",
+   "layout": "D",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 18,
+   "defect_row": 17,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "D_src_amount_tamper_900310",
+   "category": "src_amount_tamper",
+   "layout": "D",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 6,
+   "defect_row": 6,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "D_src_amount_tamper_900311",
+   "category": "src_amount_tamper",
+   "layout": "D",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 17,
+   "defect_row": 17,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "D_src_amount_tamper_900312",
+   "category": "src_amount_tamper",
+   "layout": "D",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 22,
+   "defect_row": 22,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "E_clean_900400",
+   "category": "clean",
+   "layout": "E",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "E_clean_900401",
+   "category": "clean",
+   "layout": "E",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "E_clean_900402",
+   "category": "clean",
+   "layout": "E",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "E_ocr_noise_900403",
+   "category": "ocr_noise",
+   "layout": "E",
+   "status_as_read": "READY_AUTOFIXED",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "E_ocr_noise_900404",
+   "category": "ocr_noise",
+   "layout": "E",
+   "status_as_read": "READY_AUTOFIXED",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "E_src_missing_row_900405",
+   "category": "src_missing_row",
+   "layout": "E",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "held",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 3,
+   "defect_row": 3,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "E_src_missing_row_900406",
+   "category": "src_missing_row",
+   "layout": "E",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "held",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 12,
+   "defect_row": 12,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "E_src_missing_row_900407",
+   "category": "src_missing_row",
+   "layout": "E",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "held",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 18,
+   "defect_row": 18,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "E_src_dup_row_900408",
+   "category": "src_dup_row",
+   "layout": "E",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 54,
+   "defect_row": 53,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "E_src_dup_row_900409",
+   "category": "src_dup_row",
+   "layout": "E",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 53,
+   "defect_row": 52,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "E_src_amount_tamper_900410",
+   "category": "src_amount_tamper",
+   "layout": "E",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 43,
+   "defect_row": 43,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "E_src_amount_tamper_900411",
+   "category": "src_amount_tamper",
+   "layout": "E",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 37,
+   "defect_row": 37,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "E_src_amount_tamper_900412",
+   "category": "src_amount_tamper",
+   "layout": "E",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 12,
+   "defect_row": 12,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "F_clean_900500",
+   "category": "clean",
+   "layout": "F",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "F_clean_900501",
+   "category": "clean",
+   "layout": "F",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "F_clean_900502",
+   "category": "clean",
+   "layout": "F",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "F_ocr_noise_900503",
+   "category": "ocr_noise",
+   "layout": "F",
+   "status_as_read": "READY_AUTOFIXED",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "F_ocr_noise_900504",
+   "category": "ocr_noise",
+   "layout": "F",
+   "status_as_read": "READY_AUTOFIXED",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "F_src_missing_row_900505",
+   "category": "src_missing_row",
+   "layout": "F",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 13,
+   "defect_row": 13,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "F_src_missing_row_900506",
+   "category": "src_missing_row",
+   "layout": "F",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 14,
+   "defect_row": 14,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "F_src_missing_row_900507",
+   "category": "src_missing_row",
+   "layout": "F",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 13,
+   "defect_row": 13,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "F_src_dup_row_900508",
+   "category": "src_dup_row",
+   "layout": "F",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 22,
+   "defect_row": 21,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "F_src_dup_row_900509",
+   "category": "src_dup_row",
+   "layout": "F",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 21,
+   "defect_row": 20,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "F_src_amount_tamper_900510",
+   "category": "src_amount_tamper",
+   "layout": "F",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 4,
+   "defect_row": 4,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "F_src_amount_tamper_900511",
+   "category": "src_amount_tamper",
+   "layout": "F",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 8,
+   "defect_row": 8,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "F_src_amount_tamper_900512",
+   "category": "src_amount_tamper",
+   "layout": "F",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": true,
+   "card_row": 10,
+   "defect_row": 10,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "G_clean_900600",
+   "category": "clean",
+   "layout": "G",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "G_clean_900601",
+   "category": "clean",
+   "layout": "G",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "G_clean_900602",
+   "category": "clean",
+   "layout": "G",
+   "status_as_read": "READY",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "G_ocr_noise_900603",
+   "category": "ocr_noise",
+   "layout": "G",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "G_ocr_noise_900604",
+   "category": "ocr_noise",
+   "layout": "G",
+   "status_as_read": "READY_AUTOFIXED",
+   "held_as_read": false,
+   "results": {
+    "previous/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "G_src_missing_row_900605",
+   "category": "src_missing_row",
+   "layout": "G",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "G_src_missing_row_900606",
+   "category": "src_missing_row",
+   "layout": "G",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "G_src_missing_row_900607",
+   "category": "src_missing_row",
+   "layout": "G",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "G_src_dup_row_900608",
+   "category": "src_dup_row",
+   "layout": "G",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "G_src_dup_row_900609",
+   "category": "src_dup_row",
+   "layout": "G",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "G_src_amount_tamper_900610",
+   "category": "src_amount_tamper",
+   "layout": "G",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "G_src_amount_tamper_900611",
+   "category": "src_amount_tamper",
+   "layout": "G",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "G_src_amount_tamper_900612",
+   "category": "src_amount_tamper",
+   "layout": "G",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "H_clean_900700",
+   "category": "clean",
+   "layout": "H",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "H_clean_900701",
+   "category": "clean",
+   "layout": "H",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "H_clean_900702",
+   "category": "clean",
+   "layout": "H",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "H_ocr_noise_900703",
+   "category": "ocr_noise",
+   "layout": "H",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "H_ocr_noise_900704",
+   "category": "ocr_noise",
+   "layout": "H",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 1
+    }
+   },
+   "balance_break": false
+  },
+  {
+   "name": "H_src_missing_row_900705",
+   "category": "src_missing_row",
+   "layout": "H",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 2
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 2
+    }
+   },
+   "balance_break": true,
+   "card_row": 18,
+   "defect_row": 18,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "H_src_missing_row_900706",
+   "category": "src_missing_row",
+   "layout": "H",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 2
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 2
+    }
+   },
+   "balance_break": true,
+   "card_row": 11,
+   "defect_row": 11,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "H_src_missing_row_900707",
+   "category": "src_missing_row",
+   "layout": "H",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 2
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_wrong",
+     "steps": 2
+    }
+   },
+   "balance_break": true,
+   "card_row": 2,
+   "defect_row": 2,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "H_src_dup_row_900708",
+   "category": "src_dup_row",
+   "layout": "H",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 2
+    }
+   },
+   "balance_break": true,
+   "card_row": 15,
+   "defect_row": 14,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "H_src_dup_row_900709",
+   "category": "src_dup_row",
+   "layout": "H",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/informed": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/typo": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "previous/wrong_explanation": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "guided/typo": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 2
+    }
+   },
+   "balance_break": true,
+   "card_row": 18,
+   "defect_row": 17,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "H_src_amount_tamper_900710",
+   "category": "src_amount_tamper",
+   "layout": "H",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 2
+    }
+   },
+   "balance_break": true,
+   "card_row": 31,
+   "defect_row": 31,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "H_src_amount_tamper_900711",
+   "category": "src_amount_tamper",
+   "layout": "H",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 2
+    }
+   },
+   "balance_break": true,
+   "card_row": 41,
+   "defect_row": 41,
+   "card_on_defect_row": true
+  },
+  {
+   "name": "H_src_amount_tamper_900712",
+   "category": "src_amount_tamper",
+   "layout": "H",
+   "status_as_read": "NEEDS_REVIEW",
+   "held_as_read": true,
+   "results": {
+    "previous/hurried": {
+     "outcome": "held",
+     "steps": 1
+    },
+    "previous/informed": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "previous/typo": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "previous/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "guided/hurried": {
+     "outcome": "held",
+     "steps": 0
+    },
+    "guided/informed": {
+     "outcome": "ready_correct",
+     "steps": 2
+    },
+    "guided/typo": {
+     "outcome": "held",
+     "steps": 12
+    },
+    "guided/wrong_explanation": {
+     "outcome": "ready_correct",
+     "steps": 2
+    }
+   },
+   "balance_break": true,
+   "card_row": 39,
+   "defect_row": 39,
+   "card_on_defect_row": true
+  }
+ ]
+}
