@@ -9,7 +9,10 @@ transaction rows (date, description, debit, credit, running balance), then recon
 - **[OBSERVED]** The one investment "statement import" submenu captured listed only "Import EPF Passbook". The Bank Accounts import path was **not** captured.
 - **[STORE LISTING]** The public listing mentions CAS and PPF/NPS/scheme statement PDFs and does not mention bank-statement PDFs.
 
-**Open risk:** if the Bank Accounts import turns out not to accept bank PDFs, the prototype stays a *proposed* self-check, and a separate, separately measured
+**Update (follow-up session):** Bank Accounts → statement import offers **"Import Bank statement"**, and the dashboard showed "2 Statements are being parsed".
+The bank scope is confirmed as a flow the app offers. The parsed result has not been observed.
+
+**Earlier open risk, now resolved for availability only:** if the Bank Accounts import turns out not to accept bank PDFs, the prototype stays a *proposed* self-check, and a separate, separately measured
 check would be needed for a supported type (see `docs/audit/PHONE_WALKTHROUGH.md`). The locked benchmark is bank-only and stays unchanged.
 
 ## Why bank statements (default)

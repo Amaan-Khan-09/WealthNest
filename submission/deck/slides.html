@@ -61,20 +61,20 @@
     <div style="color:#52514e">College</div><div>CMR Institute of Technology, Hyderabad (B.Tech CSE, final year)</div>
     <div style="color:#52514e">Code / PoC</div><div><a href="https://github.com/Amaan-Khan-09/WealthNest">github.com/Amaan-Khan-09/WealthNest</a></div>
   </div>
-  <div class="foot"><span>All statements shown are synthetic. No real statement or account was used.</span><span>1</span></div>
+  <div class="foot"><span>All statements shown are synthetic. No real financial data appears in this deck.</span><span>1</span></div>
   <aside class="notes">One sentence: "A reader can be confidently wrong; we make it prove its numbers." Then the three figures. 20 seconds.</aside>
 </section>
 
 <!-- 2 PROBLEM + EVIDENCE -->
 <section class="slide">
   <div class="kicker">The user problem</div>
-  <h1>The app asks for bank statements. A parser can be confidently wrong.</h1>
+  <h1>The app takes bank statements. A parser can be confidently wrong.</h1>
   <div class="cols">
     <div class="col" style="flex:0.82">
-      <h2><span class="tag obs">OBSERVED</span> in the app, v3.0.2, 26 Nov</h2>
-      <img src="../../docs/audit/img/obs1_dashboard_copy.png" style="width:100%; border-radius:8px">
-      <img src="../../docs/audit/img/obs2a_sheet_two_options.png" style="width:68%; margin:8px auto 0; border:1px solid #e3e2dd; border-radius:8px">
-      <p style="font-size:15.5px; margin-top:8px">After skipping PAN, the Investment tab asks users to <b>upload bank statements</b>; an "Add account" sheet offers <b>statement import</b>. What the app does with a bank file was not observed.</p>
+      <h2><span class="tag obs">OBSERVED</span> in the app</h2>
+      <img src="../../docs/audit/img/obs4b_import_bank_statement.png" style="width:86%; border:1px solid #e3e2dd; border-radius:8px">
+      <img src="../../docs/audit/img/obs5_parsing_status.png" style="width:86%; margin-top:8px; border-radius:8px">
+      <p style="font-size:15.5px; margin-top:8px">Under Bank Accounts the app offers <b>Import Bank statement</b>, and the Investment tab later showed <b>"2 Statements are being parsed"</b>. The parsed result was not observed.</p>
     </div>
     <div class="col" style="flex:1.18">
       <h2><span class="tag proto">PROTOTYPE · synthetic</span> a correct statement, read by a simple parser</h2>
@@ -113,52 +113,53 @@
 
 <!-- 4 LIVE APP AUDIT -->
 <section class="slide">
-  <div class="kicker">Live-app audit · v3.0.2 · our Android walkthrough, 26 Nov 2026</div>
-  <h1>The app invites a statement upload; the route to it is indirect</h1>
+  <div class="kicker">Live-app audit · our Android walkthrough, 26 Nov 2026 (v3.0.2) and a follow-up session</div>
+  <h1>A statement goes in; the screen we saw next gives only a count</h1>
   <div class="cols" style="gap:26px; margin-top:4px">
     <div class="col">
-      <img src="../../docs/audit/img/obs1_dashboard_copy.png" style="width:100%; border-radius:8px">
-      <p style="font-size:17px; margin-top:12px"><span class="tag obs">OBSERVED 1</span> PAN can be skipped. The Investment tab then says "upload your bank statements to get started". The only link under that message is <b>Add PAN</b>.</p>
-      <p style="font-size:15.5px; color:#52514e"><b>Change we propose:</b> an "Upload statement" action right there.</p>
+      <img src="../../docs/audit/img/obs1_dashboard_copy.png" style="width:82%; margin:0 auto 6px; border-radius:8px">
+      <img src="../../docs/audit/img/obs4a_bank_add_account.png" style="width:66%; margin:0 auto 6px; border:1px solid #e3e2dd; border-radius:8px">
+      <img src="../../docs/audit/img/obs4b_import_bank_statement.png" style="width:66%; margin:0 auto; border:1px solid #e3e2dd; border-radius:8px">
+      <p style="font-size:16px; margin-top:9px"><span class="tag obs">OBSERVED 1</span> "Upload your bank statements" links only <b>Add PAN</b>. Import sits under <b>Bank Accounts → Add via statement import → Import Bank statement</b>.</p>
+      <p style="font-size:14.5px; color:#52514e"><b>Change we propose:</b> an upload action beside the invitation.</p>
     </div>
     <div class="col">
-      <div style="width:74%; margin:0 auto">
-        <img src="../../docs/audit/img/obs2a_sheet_two_options.png" style="width:100%; border:1px solid #e3e2dd; border-radius:8px; margin-bottom:6px">
-        <img src="../../docs/audit/img/obs2b_sheet_import_only.png" style="width:100%; border:1px solid #e3e2dd; border-radius:8px; margin-bottom:6px">
-        <img src="../../docs/audit/img/obs2c_epf_only.png" style="width:100%; border:1px solid #e3e2dd; border-radius:8px">
-      </div>
-      <p style="font-size:17px; margin-top:10px"><span class="tag obs">OBSERVED 2</span> "Add account" names no category and its options differ. The investment submenu captured listed only <b>Import EPF Passbook</b>; insurance has separate life and general import.</p>
-      <p style="font-size:15.5px; color:#52514e"><b>Change we propose:</b> name the category and accepted documents on the sheet.</p>
+      <img src="../../docs/audit/img/obs5_parsing_status.png" style="width:100%; border-radius:8px">
+      <p style="font-size:17.5px; margin-top:12px"><span class="tag obs">OBSERVED 2</span> The Investment tab showed "<b>2 Statements are being parsed</b>" with a refresh icon. That screen shows no file name, account or progress.</p>
+      <div class="card blue" style="margin-top:8px"><p style="font-size:16px; margin:0"><b>Change we propose:</b> when parsing ends, show each file as ready or held, with the row and the reason (next slide).</p></div>
     </div>
     <div class="col">
-      <img src="../../docs/audit/img/obs3_institutions_down.png" style="width:64%; margin:0 auto; border-radius:8px">
-      <p style="font-size:17px; margin-top:10px"><span class="tag obs">OBSERVED 3</span> At the mobile-number step, three NPS sources and KFintech mutual funds were "<b>currently down</b>".</p>
-      <p style="font-size:15.5px; color:#52514e"><span class="tag hyp">INFERENCE</span> when linking is unavailable, a dependable document import is the other way in.</p>
+      <img src="../../docs/audit/img/obs3_institutions_down.png" style="width:62%; margin:0 auto; border-radius:8px">
+      <p style="font-size:16.5px; margin-top:10px"><span class="tag obs">OBSERVED 3</span> At the mobile-number step, three NPS sources and KFintech mutual funds were "<b>currently down</b>".</p>
+      <p style="font-size:14.5px; color:#52514e"><span class="tag hyp">INFERENCE</span> when linking is unavailable, a dependable document import is the other way in.</p>
     </div>
   </div>
-  <div class="foot"><span>Cropped to remove personal details. <b>Not captured:</b> bank-file selection, accepted formats, extraction result, review or retry. No claim is made about them.</span><span>4</span></div>
-  <aside class="notes">Quote the screen text. Say what was not seen before anyone asks.</aside>
+  <div class="foot"><span>Cropped to remove personal details. <b>Not observed:</b> the file picker, accepted formats, the parsed result, errors, review or retry. No claim is made about them.</span><span>4</span></div>
+  <aside class="notes">Quote the status line. Say clearly that you did not see what came after it.</aside>
 </section>
 
 <!-- 5 REVIEW EXPERIENCE -->
 <section class="slide">
-  <div class="kicker">Proposed improvement · our prototype on a synthetic statement</div>
-  <h1>Show the line, the number, the gap and the next step</h1>
+  <div class="kicker">Proposed improvement · our prototype on synthetic statements</div>
+  <h1>When parsing ends: which file is held, which line, and what to do</h1>
   <div class="cols">
-    <div class="col" style="flex:1.45"><img src="../../docs/img/app_review.png" style="width:100%; border:1px solid #d6d5d0; border-radius:10px; max-height:560px; object-fit:contain; object-position:top left"></div>
+    <div class="col" style="flex:1.35">
+      <img src="../../docs/img/app_batch.png" style="width:100%; border:1px solid #d6d5d0; border-radius:10px; max-height:215px; object-fit:contain; object-position:top left">
+      <img src="../../docs/img/app_review.png" style="width:100%; margin-top:8px; border:1px solid #d6d5d0; border-radius:10px; max-height:345px; object-fit:contain; object-position:top left">
+    </div>
     <div class="col" style="flex:0.75">
       <ol style="font-size:17.5px">
+        <li><b>Per file:</b> ready, or held with one plain reason.</li>
         <li><b>The source line</b>, cut from the PDF, with the row boxed.</li>
-        <li><b>What was read:</b> credit ₹76,036.78.</li>
-        <li><b>The gap:</b> the printed balances imply ₹77,036.78, a difference of ₹1,000.</li>
+        <li><b>The gap:</b> read ₹76,036.78; the printed balances imply ₹77,036.78.</li>
         <li><b>The next step:</b> the user checks the bank's record, confirms, and the same checks run again. Or the file stays held.</li>
       </ol>
       <div class="card amber" style="margin-top:12px"><p style="margin:0; font-size:16.5px">Here the <i>statement</i> is inconsistent, so no parser can know the truth. The software must not pick a number silently.</p></div>
       <div class="card" style="margin-top:10px"><p style="margin:0; font-size:16.5px">Every human edit is logged, and only a clean re-check unlocks export.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Screenshot of the running demo (sample 2). The live app's own post-import behaviour was not observed.</span><span>5</span></div>
-  <aside class="notes">This is the slide to demo live. Tick the box before the button; say why.</aside>
+  <div class="foot"><span>Screenshots of our running demo. What the live app shows after parsing was not observed.</span><span>5</span></div>
+  <aside class="notes">Start the live demo here: "Two statements at once".</aside>
 </section>
 
 <!-- 6 HOW + MORE THAN A BALANCE CHECK -->
@@ -240,7 +241,7 @@
     <div class="col" style="flex:1.15">
       <table style="font-size:17px">
         <tr><th>Choice</th><th>What we did</th></tr>
-        <tr><td>Scope</td><td>Bank-statement transactions: the type the app's own screen asks for, and one with strong built-in checks</td></tr>
+        <tr><td>Scope</td><td>Bank-statement transactions: the app offers "Import Bank statement", and the type has strong built-in checks</td></tr>
         <tr><td>Truth</td><td>The generator builds an exact-decimal ledger first, then renders it with a different library from the parser's</td></tr>
         <tr><td>Held-out</td><td><b>100 PDFs, 3,931 rows</b>: 4 layouts never used in development, plus fresh seeds of 2 development layouts</td></tr>
         <tr><td>Cases</td><td>clean, watermark, blank dates, very large amounts, overdraft, damaged text, source row missing / duplicated / altered, image-only</td></tr>
@@ -309,7 +310,7 @@
 <pre>git clone https://github.com/Amaan-Khan-09/WealthNest.git
 cd WealthNest
 pip install -r requirements.txt
-streamlit run app/streamlit_app.py          # demo: samples 1, 6, 2
+streamlit run app/streamlit_app.py          # 90-second demo
 
 python -m pytest -q                         # tests
 python -m bench.make_fixtures --check       # fixtures match the lock
@@ -324,7 +325,7 @@ python -m challenge.run --label after       # dates, merged, truncated</pre>
         <li><span class="tag obs">OBSERVED</span> screens from our walkthrough (slides 2 and 4).</li>
         <li><span class="tag proto">PROTOTYPE</span> every number: synthetic statements only.</li>
         <li><span class="tag hyp">HYPOTHESIS</span> family impact, pilot targets, WealthNest internals.</li>
-        <li>No real statement, account or WealthNest data was used. Our app walkthrough stops before any bank file is selected.</li>
+        <li>Prototype and benchmark use synthetic data only; no real financial data appears here. No parsed result was seen in the app.</li>
       </ul>
       <div class="card blue" style="margin-top:14px"><p style="margin:0; font-size:19px"><b>Remember us for this:</b> before a statement touches a family's net worth it has to add up, and when it does not, the user sees exactly which line.</p></div>
     </div>

@@ -13,7 +13,7 @@ Tested on Python 3.14 / Windows 11.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                                   # 69 tests
+python -m pytest -q                                   # 70 tests
 python -m statement_guard.cli fixtures/samples/2_amount_mismatch_caught.pdf
 streamlit run app/streamlit_app.py                    # demo + review flow (http://localhost:8501)
 ```
@@ -41,7 +41,7 @@ Read [`docs/RESULTS.md`](docs/RESULTS.md) before quoting any number.
 
 ## Demo (90 seconds)
 
-`streamlit run app/streamlit_app.py`, then follow [`submission/DEMO_SCRIPT.md`](submission/DEMO_SCRIPT.md): samples **1**, **6** (switch pipeline
+`streamlit run app/streamlit_app.py`, then follow [`submission/DEMO_SCRIPT.md`](submission/DEMO_SCRIPT.md): **Two statements at once**, then sample **6** (switch pipeline
 baseline → validated → full_fixed), then **2**. Fallback screenshots are in `docs/img/demo/`.
 
 Extra evaluations: `python -m bench.decompose` · `python -m challenge.run --label after` · `python -m llm.run_llm --score` (re-scores saved local-model outputs).
@@ -54,7 +54,7 @@ challenge/         pre-registered date/merge/truncation set
 llm/               local-model comparison (not in the product path)
 bench/             generator.py  make_fixtures.py  metrics.py  run_eval.py  injection_eval.py  lock.py  report.py  charts.py  LOCK.json
 app/               streamlit_app.py            demo + review UI
-tests/             69 tests: money, validator (record-level error injection), PDF pipeline, robustness/fuzz, exports and CLI, reviewer fix, app smoke
+tests/             70 tests: money, validator (record-level error injection), PDF pipeline, robustness/fuzz, exports and CLI, reviewer fix, app smoke
 fixtures/          dev/ holdout/ (generated)  samples/ (5 demo PDFs)
 results/           eval_*.json  RESULTS_TABLES.md  per_case_*.csv  injection.json  summary.json
 docs/              SCOPE_DECISION  ARCHITECTURE  RESULTS  REVIEW_NOTES  PILOT_PLAN  audit/ (checklist + evidence template)  img/
@@ -73,8 +73,8 @@ submission/        deck/slides.html (editable)  TeamName_Tech.pdf  unstop_form_d
 
 Things only the team can supply. The package is **not ready to upload** until these are done:
 
-1. **One app test** (end of [`docs/audit/AUDIT_EVIDENCE.md`](docs/audit/AUDIT_EVIDENCE.md)): what happens after a bank statement is selected. Not observed yet.
-   The captured walkthrough is about 16 minutes; the brief asks for at least 30 minutes of use.
+1. **One capture left** (end of [`docs/audit/AUDIT_EVIDENCE.md`](docs/audit/AUDIT_EVIDENCE.md)): bank import is offered and a "being parsed" status was seen; the parsed result was not.
+   Also say which two files were selected. The brief asks for at least 30 minutes of app use.
 2. **Team name and any second member** (slide 1); rename `TeamName_Tech.pdf` and remove the DRAFT mark.
 3. **Your individual contribution**: confirm it, then add it to the Q&A notes.
 4. Rebuild the deck (`python submission/deck/build_deck.py`), re-check the PDF, upload on Unstop yourself.

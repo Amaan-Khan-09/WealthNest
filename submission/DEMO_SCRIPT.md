@@ -16,18 +16,18 @@ Open `http://localhost:8501`. Leave **Pipeline = full_fixed**. All files are syn
 
 | Time | Do | Say |
 |---|---|---|
-| 0:00 | Click **1 · Clean statement** | "Every row's balance follows from the one above, and the totals reconcile. Ready." |
-| 0:10 | Click **6 · Plausible but wrong**, set **Pipeline → baseline** | "A correct statement, read by a simple parser with no checks. It says imported. Money out: zero. This rent payment is shown as money received. Every line looks normal." |
-| 0:30 | **Pipeline → validated** | "Same parser, our checks added. Held. Row 2: the printed balance went down, but the reading says money came in. Here is the line." |
-| 0:50 | **Pipeline → full_fixed** | "Our reader learns where the columns are from the page: ₹13,06,760.05 in, ₹5,05,372.51 out, every row verified." |
-| 1:00 | Click **2 · Amount does not add up** | "Now the statement itself is inconsistent. Source line, what we read, what the balances imply, a ₹1,000 gap." |
-| 1:15 | Tick **I checked this row against the bank's record**, click **Set credit to ₹77,036.78 and run the checks again** | "Software will not choose a number on its own. The user confirms, the same checks run again, the edit is logged. Ready, human-reviewed." |
-| 1:30 | Stop | "Before a statement touches a family's net worth it has to add up, and when it does not, you see exactly which line." |
+| 0:00 | Click **Two statements at once** | "In the app, Bank Accounts offers Import Bank statement, and then shows '2 Statements are being parsed'. Here is what we propose it says when parsing ends: one ready, one held, with the row and the reason." |
+| 0:15 | **Open** the held statement | "Source line, what we read, what the printed balances imply, a ₹1,000 gap." |
+| 0:30 | Tick **I checked this row against the bank's record**, click **Set credit to ₹77,036.78 and run the checks again** | "Software will not choose a number on its own. The user confirms, the same checks run again, the edit is logged." |
+| 0:40 | Click **6 · Plausible but wrong**, set **Pipeline → baseline** | "Why hold anything? This statement is correct, but a simple parser with no checks reads it wrongly and imports it: money out, zero." |
+| 1:00 | **Pipeline → validated** | "Same parser with our checks: held. The balance went down, the reading says money came in." |
+| 1:15 | **Pipeline → full_fixed** | "Our reader gets it right and every row verifies." |
+| 1:25 | Stop | "Before a statement touches a family's net worth it has to add up, and when it does not, you see exactly which line." |
 
 **Say if asked:** sample 6 was chosen to illustrate the failure; the measured rates are on slide 3. The simple parser is ours, not WealthNest's.
 
 ## Framing sentence about the real app
-"In the app, the Investment tab asks users to upload bank statements. I did not get as far as choosing a bank file, so what you just saw is a proposed improvement on synthetic statements."
+"We saw bank-statement import offered and the app's 'being parsed' status. We did not see a parsed result, so everything after that point is our proposal, on synthetic statements."
 
 ## Optional extras (only if there is time)
 - **4 · Damaged text, repaired:** repairs listed with their evidence.
@@ -37,6 +37,7 @@ Open `http://localhost:8501`. Leave **Pipeline = full_fixed**. All files are syn
 
 ## Fallback if the live demo fails (30 seconds, screenshots)
 Open these in order (captured from this app in Edge):
+0. `docs/img/demo/00_two_statements.png`: one ready, one held with the reason.
 1. `docs/img/demo/01_clean_ready.png`: clean statement, ready.
 2. `docs/img/demo/02_simple_parser_ready_but_wrong.png`: imported without checks, money out ₹0.00.
 3. `docs/img/demo/03_same_parser_with_checks_held.png`: held, with the source line.

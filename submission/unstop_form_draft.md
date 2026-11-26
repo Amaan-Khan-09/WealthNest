@@ -12,15 +12,15 @@ CI: GitHub Actions run passed on commit `661c4d3` (https://github.com/Amaan-Khan
 Note: the deck PDF in the repo (`submission/TeamName_Tech.pdf`) is the draft with PENDING markers; upload the final one to Unstop.
 
 ## "Top 3 observations from using the app" (max 100 words)
-**Ready to paste: 79 words** (numbers not counted). Check each against your own memory of the app before pasting.
+**Ready to paste: 69 words** (numbers not counted). Check each against your own memory before pasting. For observation 2, confirm the status appeared after your own upload.
 
 ```
-1. After skipping PAN, the Investment tab says "upload your bank statements to get started", but the only link there is "Add PAN". Statement import sits inside "Add account" sheets.
-2. "Add account" names no category and options vary: Account Aggregator plus statement import, or import only. Documents appear a tap later; the investment submenu captured listed only "Import EPF Passbook".
-3. Mobile-number step reports NPS (three sources) and KFintech mutual funds "currently down", so, I infer, a dependable document import matters.
+1. The Investment tab says "upload your bank statements" but links only "Add PAN"; import sits under Bank Accounts, "Add via statement import", "Import Bank statement".
+2. Later the Investment tab showed the status "2 Statements are being parsed" with a refresh icon; that screen showed no file names, account or progress.
+3. The mobile-number step reported NPS (three sources) and KFintech mutual funds "currently down", so, I infer, document import matters.
 ```
 
-Based only on your screenshots of 26 Nov 2026 (app v3.0.2). Evidence and limits: `docs/audit/AUDIT_EVIDENCE.md`. File selection, extraction and review were not captured, and none of the three claims anything about them. Public store-listing text is not used.
+Based only on your screenshots (first session 26 Nov 2026, app v3.0.2; follow-up session, date not on screen). Evidence and limits: `docs/audit/AUDIT_EVIDENCE.md`. No parsed result was observed and none is claimed. Public store-listing text is not used.
 
 ## Self-check before you submit
 - [ ] Team name, members, colleges on slide 1 (PENDING markers removed)

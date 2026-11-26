@@ -37,6 +37,8 @@ CARD_ORDER = ["balance_break", "date_outside_period", "date_order", "unparsed_nu
               "amount_missing", "layout_bleed"]
 
 st.set_page_config(page_title="Statement Guard", page_icon="🧾", layout="wide")
+# constant CSS only: keep full rupee amounts visible on a 1200 px screen or projector
+st.markdown("<style>[data-testid='stMetricValue']{font-size:1.6rem}</style>", unsafe_allow_html=True)
 
 BANNER = {
     Status.READY: ("success", "READY TO IMPORT", "Every check passed. Nothing was auto-changed."),
@@ -53,6 +55,7 @@ def inr(v: Decimal | None) -> str:
 
 
 def load(name: str, data: bytes) -> None:
+    st.session_state.view = None
     st.session_state.pdf = data
     st.session_state.name = name
     st.session_state.stmt = process(data, mode=st.session_state.get("mode", "full_fixed"), name=name)
@@ -177,6 +180,35 @@ def compare_panel(stmt) -> None:
     st.caption("The comparison parser is our own reproduction for this prototype. It says nothing about how any real app parses files.")
 
 
+BATCH = ("1_clean_statement.pdf", "2_amount_mismatch_caught.pdf")
+
+
+def why(stmt) -> str:
+    """One plain sentence a user can act on."""
+    if stmt.importable:
+        return f"{len(stmt.txns)} rows. Every running balance and the totals add up."
+    f = first_problem(stmt)
+    if f:
+        return f"Row {f.row_idx + 1}: {f.message}"
+    return stmt.errors()[0].message if stmt.errors() else "Held for review."
+
+
+def batch_view() -> None:
+    """Proposed result screen for several statements: which file is ready, which is held, and why."""
+    results = [(n, process((SAMPLES / n).read_bytes(), mode="full_fixed", name=n)) for n in BATCH]
+    ready = sum(s.importable for _, s in results)
+    st.subheader(f"{len(results)} statements checked: {ready} ready, {len(results) - ready} held")
+    st.caption("A proposed result screen, shown with two synthetic statements. Nothing held is imported.")
+    for name, s in results:
+        with st.container(border=True):
+            left, right = st.columns([5, 1])
+            left.markdown(f"{'✅ **Ready**' if s.importable else '⛔ **Held**'}  ·  `{name}`")
+            left.text(why(s))
+            if right.button("Open", key=f"open_{name}", width="stretch"):
+                load(name, (SAMPLES / name).read_bytes())
+                st.rerun()
+
+
 # ---------------------------------------------------------------------------- sidebar
 with st.sidebar:
     st.header("Statement Guard")
@@ -184,10 +216,12 @@ with st.sidebar:
                "**Synthetic data only. Do not upload real statements.**")
     st.selectbox("Pipeline", MODES, index=MODES.index("full_fixed"), key="mode",
                  help="full_fixed = the demo pipeline. baseline/naive show what happens without checks.")
+    if st.button("Two statements at once", key="batch", width="stretch", type="primary"):
+        st.session_state.view = "batch"
     st.subheader("Try a sample")
     labels = {p.name: p for p in sorted(SAMPLES.glob("*.pdf"))}
     for fname, p in labels.items():
-        if st.button(SAMPLE_LABELS.get(fname.split("_")[0], fname), key=f"s_{fname}", use_container_width=True):
+        if st.button(SAMPLE_LABELS.get(fname.split("_")[0], fname), key=f"s_{fname}", width="stretch"):
             load(fname, p.read_bytes())
     st.subheader("Or upload")
     up = st.file_uploader("PDF (synthetic only)", type=["pdf"], label_visibility="collapsed")
@@ -208,8 +242,11 @@ if st.session_state.get("pdf") and st.session_state.get("stmt_mode", st.session_
 st.session_state.stmt_mode = st.session_state["mode"]
 stmt = st.session_state.get("stmt")
 st.title("Statement Guard")
+if st.session_state.get("view") == "batch":
+    batch_view()
+    st.stop()
 if stmt is None:
-    st.info("Pick a sample on the left. For the 90-second demo: **1**, then **6**, then **2**.")
+    st.info("Pick a sample on the left. For the 90-second demo start with **Two statements at once**.")
     st.stop()
 
 # ---------------------------------------------------------------------------- result
@@ -230,7 +267,7 @@ if stmt.txns:
         with st.expander("First rows as this parser read them", expanded=True):
             st.dataframe(pd.DataFrame([{"date": t.date, "narration": t.description[:48], "money out": inr(t.debit) if t.debit is not None else "",
                                         "money in": inr(t.credit) if t.credit is not None else ""} for t in stmt.txns[:6]]),
-                         hide_index=True, use_container_width=True)
+                         hide_index=True, width="stretch")
 
 if stmt.reviewer_edits:
     st.markdown("**Reviewer edits (logged)**")
@@ -254,7 +291,7 @@ with tab_res:
         st.subheader(f"{len(errs)} check(s) failed")
         st.dataframe(pd.DataFrame([{"row": (str(f.row_idx + 1) if f.row_idx is not None else "whole statement"),
                                     "check": f.code, "why": f.message} for f in errs]),
-                     hide_index=True, use_container_width=True)
+                     hide_index=True, width="stretch")
     elif stmt.mode in ("baseline", "naive"):
         st.warning("This pipeline runs **no checks**: whatever it read would be imported.")
     else:
@@ -269,7 +306,7 @@ with tab_res:
         st.subheader("Auto-corrections (each confirmed by the printed balances)")
         st.dataframe(pd.DataFrame([{"row": str(r.row_idx + 1) if r.row_idx is not None else "-", "kind": r.kind, "field": r.field,
                                     "printed": r.before, "corrected to": r.after, "evidence": r.evidence}
-                                   for r in stmt.repairs]), hide_index=True, use_container_width=True)
+                                   for r in stmt.repairs]), hide_index=True, width="stretch")
     if stmt.layout_notes:
         st.caption("Layout notes: " + "; ".join(stmt.layout_notes))
     st.caption(f"Pipeline: {stmt.mode} · {stmt.runtime_ms:.0f} ms · {stmt.page_count} page(s)")
@@ -284,7 +321,7 @@ with tab_fix:
         for col in ("debit", "credit", "balance"):
             df[col] = df[col].map(lambda v: None if v is None else str(v))
         edited = st.data_editor(
-            df, num_rows="dynamic", hide_index=True, use_container_width=True, key=f"ed_{st.session_state.get('rev', 0)}",
+            df, num_rows="dynamic", hide_index=True, width="stretch", key=f"ed_{st.session_state.get('rev', 0)}",
             column_config={"_orig": None, "page": st.column_config.NumberColumn(disabled=True),
                            "date": st.column_config.DateColumn(format="YYYY-MM-DD"),
                            "debit": st.column_config.TextColumn(), "credit": st.column_config.TextColumn(),

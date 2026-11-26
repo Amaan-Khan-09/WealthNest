@@ -51,7 +51,7 @@
 ## Supported layouts
 Text-layer bank statements with a table of dated rows: separate debit/credit columns, single amount with Dr/Cr or an indicator, with or without a running balance, summary boxes, wrapped narrations, repeated headers, carry-forward lines, blank repeated dates, watermarks, Indian digit grouping, overdrafts. **Not supported:** scans, password-protected files, multi-account files (held), mutual-fund CAS, demat, EPF passbooks, trailing-minus amounts, multi-line headers (these fail into review).
 
-**The app showed an EPF passbook import. Why not that?** The same method applies but needs its own invariants (contributions, interest, closing balance). We did not build or measure it, so we do not claim it. The bank scope is grounded in the app's own "upload your bank statements" text.
+**The app showed an EPF passbook import. Why not that?** The same method applies but needs its own invariants (contributions, interest, closing balance). We did not build or measure it, so we do not claim it. The bank scope is grounded in the app's own "upload your bank statements" text and its "Import Bank statement" option.
 
 ## Deployment
 **How would we deploy it?** A function behind the upload endpoint, 10–40 ms median per file across runs on a laptop CPU, no GPU or key. Run it in a sandboxed worker with time and memory limits; the prototype does not isolate parsing. Output can be shaped like Account Aggregator deposit data; field names are our assumption, to verify against ReBIT v2.0.0 and your schema.
@@ -59,7 +59,9 @@ Text-layer bank statements with a table of dated rows: separate debit/credit col
 **Privacy?** Files stay in memory in the demo; production would follow your retention policy. No data goes to a third-party model in the product path.
 
 ## Live app
-**What did you observe?** v3.0.2, 26 November: (1) the Investment tab says "upload your bank statements to get started" while the only link there is Add PAN; (2) "Add account" names no category and its options differ; the investment submenu captured listed only the EPF passbook; (3) NPS and KFintech mutual funds were reported currently down. **We did not select a bank file** and do not claim how it is read.
+**What did you observe?** (1) The Investment tab says "upload your bank statements to get started" while the only link there is Add PAN; the route is Bank Accounts → Add via statement import → Import Bank statement. (2) The dashboard then showed "2 Statements are being parsed" with a refresh icon and no file names or progress on that screen. (3) At the mobile-number step, NPS and KFintech mutual funds were reported currently down. **We did not see a parsed result** and do not claim how files are read.
+
+**So what does your work add to their flow?** A proposed end state for that "being parsed" line: each file ready or held, with the row and the reason, and a correction path that re-runs the checks.
 
 ## Limitations to volunteer
 Synthetic only; no OCR; single-account bank statements; narration and in-order dates unverified; strict anchoring costs review; parsing not sandboxed.
