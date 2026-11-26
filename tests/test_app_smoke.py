@@ -78,15 +78,54 @@ def test_ninety_second_demo_path():
     assert any(m.label == "Money out (as read)" and m.value == "\u20b95,05,372.51" for m in at.metric)
 
 
-def test_reviewer_card_applies_the_correction_only_after_confirmation():
+def choose(at, label, value):
+    next(r for r in at.radio if r.label == label).set_value(value).run()
+
+
+def test_review_card_prefills_nothing_and_needs_confirmation():
     at = AppTest.from_file(APP, default_timeout=60).run()
-    at.sidebar.button[2].click().run()
-    apply = next(b for b in at.button if b.key == "apply_hint")
-    assert apply.disabled
+    at.sidebar.button[2].click().run()                              # amount mismatch sample
+    why = next(r for r in at.radio if r.label == "What the record shows")
+    assert why.value == "hold"                                      # held is the default
+    assert not [b for b in at.button if b.key == "apply_fix"]       # no one-click correction exists
+    choose(at, "What the record shows", "amount")
+    amount = next(t for t in at.text_input if t.label == "Amount")
+    assert amount.value == ""                                       # nothing pre-filled
+    assert next(b for b in at.button if b.key == "apply_fix").disabled
+    choose(at, "Money in or out?", "credit")
+    next(t for t in at.text_input if t.label == "Amount").input("77,036.78").run()
     next(c for c in at.checkbox if "bank" in c.label).check().run()
-    next(b for b in at.button if b.key == "apply_hint").click().run()
+    next(b for b in at.button if b.key == "apply_fix").click().run()
     assert not at.exception
     assert "human-reviewed" in banner_text(at)
+
+
+def test_review_card_offers_both_explanations_for_the_missing_salary_and_applies_the_true_one():
+    from datetime import date
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    at.sidebar.button[3].click().run()                              # sample 3
+    assert any("different explanations" in w.value for w in at.warning)
+    texts = " ".join(t.value for t in at.text)
+    assert "amount (or direction) is different" in texts and "transaction is missing" in texts
+    choose(at, "What the record shows", "missing_row")
+    choose(at, "Money in or out?", "credit")
+    next(t for t in at.text_input if t.label == "Amount").input("1,43,554.84").run()
+    at.date_input[0].set_value(date(2025, 5, 21)).run()
+    next(c for c in at.checkbox if "bank" in c.label).check().run()
+    next(b for b in at.button if b.key == "apply_fix").click().run()
+    assert not at.exception
+    assert "human-reviewed" in banner_text(at)
+    assert any("What changed" in m.value for m in at.markdown)
+
+
+def test_incomplete_correction_shows_an_error_and_stays_held():
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    at.sidebar.button[3].click().run()
+    choose(at, "What the record shows", "missing_row")
+    next(c for c in at.checkbox if "bank" in c.label).check().run()
+    next(b for b in at.button if b.key == "apply_fix").click().run()
+    assert not at.exception and "NEEDS REVIEW" in banner_text(at)
+    assert any("money in or money out" in e.value for e in at.error)
 
 
 def test_unanchored_statement_asks_for_two_balances():
@@ -110,7 +149,7 @@ def test_two_statements_view_says_which_file_is_held_and_why_then_opens_it():
     at.sidebar.button[0].click().run()
     assert not at.exception
     assert any(h.value == "2 statements checked: 1 ready, 1 held" for h in at.subheader)
-    assert any(t.value.startswith("Row 4:") for t in at.text)
-    next(b for b in at.button if b.key == "open_2_amount_mismatch_caught.pdf").click().run()
+    assert any(t.value.startswith("Row 6:") for t in at.text)
+    next(b for b in at.button if b.key == "open_3_missing_row_caught.pdf").click().run()
     assert not at.exception
-    assert "NEEDS REVIEW" in banner_text(at) and any("Check row 4" in h.value for h in at.subheader)
+    assert "NEEDS REVIEW" in banner_text(at) and any("Check row 6" in h.value for h in at.subheader)

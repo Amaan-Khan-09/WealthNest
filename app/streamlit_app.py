@@ -18,6 +18,8 @@ from statement_guard.export import to_aa_like, to_csv, to_json  # noqa: E402
 from statement_guard.models import Status  # noqa: E402
 from statement_guard.money import fmt_indian  # noqa: E402
 from statement_guard.pipeline import MODES, process  # noqa: E402
+from statement_guard.resolve import (AMOUNT, BALANCE, DUPLICATE, MISSING, apply_amount, apply_balance,  # noqa: E402
+                                     apply_missing_row, apply_remove, explain, read_break)
 from statement_guard.review import apply_table_edits, table_rows  # noqa: E402
 
 SAMPLES = ROOT / "fixtures" / "samples"
@@ -25,7 +27,7 @@ MAX_UPLOAD_MB = 10
 SAMPLE_LABELS = {
     "1": "1 · Clean statement",
     "2": "2 · Amount does not add up",
-    "3": "3 · A row is missing",
+    "3": "3 · A credit is missing",
     "4": "4 · Damaged text, repaired",
     "5": "5 · Scanned image",
     "6": "6 · Plausible but wrong (parser test)",
@@ -52,6 +54,10 @@ BANNER = {
 
 def inr(v: Decimal | None) -> str:
     return "not found" if v is None else f"₹{fmt_indian(v)}"
+
+
+def signed_inr(v: Decimal) -> str:
+    return ("+" if v > 0 else "−" if v < 0 else "") + f"₹{fmt_indian(abs(v))}"
 
 
 def load(name: str, data: bytes) -> None:
@@ -100,44 +106,130 @@ def first_problem(stmt):
     return next((f for f in stmt.errors() if f.row_idx is not None), None)
 
 
+HOLD = "hold"
+
+
+def source_line(stmt, row_idx: int) -> None:
+    t = stmt.txns[row_idx]
+    pdf = st.session_state.get("pdf")
+    if t.bbox and pdf:
+        prev = stmt.txns[t.idx - 1].bbox if t.idx > 0 and stmt.txns[t.idx - 1].page == t.page else None
+        st.image(crop_png(pdf, t.page, t.bbox, prev), caption=f"Page {t.page}. Red box = this row; the row above gives the starting balance.")
+
+
+def money_input(label: str, key: str) -> str:
+    return st.text_input(label, value="", placeholder="type it from your bank record", key=key)
+
+
+def parse_money(text: str) -> Decimal:
+    try:
+        return Decimal(text.replace(",", "").replace("₹", "").strip())
+    except InvalidOperation as e:
+        raise ValueError("enter the amount as a number") from e
+
+
+def break_card(stmt, flag) -> None:
+    """The balance does not follow: show the line, the gap, every explanation that would balance it, and apply only
+    what the user chooses, types and confirms."""
+    b = read_break(stmt, flag)
+    i = b.row_idx
+    rev = st.session_state.get("rev", 0)
+    n_rows = len({f.row_idx for f in stmt.errors() if f.row_idx is not None})
+    with st.container(border=True):
+        st.subheader(f"Check row {i + 1}" + (f"  ·  {n_rows} rows need attention" if n_rows > 1 else ""))
+        st.markdown("**1. Where it stops adding up**")
+        source_line(stmt, i)
+        direction = "money in" if b.row_signed > 0 else "money out"
+        t = stmt.txns[i]
+        st.text(f"Read from the red line: {t.date:%d %b %Y} · {direction} {inr(abs(b.row_signed))} · balance {inr(t.balance)}"
+                if t.date else f"Read from the red line: no date · {direction} {inr(abs(b.row_signed))} · balance {inr(t.balance)}")
+        st.caption("If the PDF shows something different, the reading is wrong. If it shows the same, compare with your bank's record.")
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Balance moved by", signed_inr(b.movement))
+        c2.metric(f"This line says ({direction})", signed_inr(b.row_signed))
+        c3.metric("Unexplained gap", inr(abs(b.gap)))
+        st.markdown("**2. What could explain it**")
+        options = explain(stmt, flag)
+        working = [e for e in options if e.clears_all]
+        if len(working) > 1:
+            st.warning(f"{len(working)} different explanations would each make this statement add up. "
+                       "Arithmetic cannot tell which is true. Only your bank record can.")
+        for e in options:
+            st.text(f"• {e.title}: {e.needs}." + ("  Would then pass every check." if e.clears_all else "  Other checks would still fail."))
+        st.markdown("**3. What does your bank record show?**")
+        titles = {HOLD: "I can't confirm it yet: keep it held"} | {e.kind: e.title for e in options}
+        choice = st.radio("What the record shows", list(titles), format_func=titles.get, index=0, key=f"why_{rev}",
+                          label_visibility="collapsed")
+        if choice == HOLD:
+            st.caption("The statement stays held and nothing is imported.")
+            return
+        side = when = None
+        text = description = ""
+        if choice in (AMOUNT, MISSING):
+            side = st.radio("Money in or out?", ["credit", "debit"], index=None, horizontal=True, key=f"side_{rev}",
+                            format_func={"credit": "money in (credit)", "debit": "money out (debit)"}.get)
+            text = money_input("Amount", f"amt_{rev}")
+        if choice == MISSING:
+            when = st.date_input("Date of the missing transaction", value=None, key=f"when_{rev}")
+            description = st.text_input("Description", value="", key=f"desc_{rev}")
+        if choice == BALANCE:
+            text = money_input("Correct balance on this line", f"bal_{rev}")
+        ok = st.checkbox("I checked this against the bank's record", key=f"ok_{rev}")
+        if st.button("Apply and run the checks again", type="primary", disabled=not ok, key="apply_fix"):
+            try:
+                if choice in (AMOUNT, MISSING) and side is None:
+                    raise ValueError("choose money in or money out")
+                if choice == MISSING and when is None:
+                    raise ValueError("enter the date of the missing transaction")
+                if choice == AMOUNT:
+                    new = apply_amount(stmt, i, side, parse_money(text))
+                elif choice == MISSING:
+                    new = apply_missing_row(stmt, i, when, description or "(added by reviewer)", side, parse_money(text))
+                elif choice == BALANCE:
+                    new = apply_balance(stmt, i, parse_money(text))
+                else:
+                    new = apply_remove(stmt, i)
+            except ValueError as e:
+                st.error(str(e))
+            else:
+                replace_stmt(new)
+
+
 def row_card(stmt, flag) -> None:
+    if flag.code == "balance_break" and read_break(stmt, flag):
+        break_card(stmt, flag)
+        return
     t = stmt.txns[flag.row_idx]
-    imp = flag.evidence.get("balances_imply")
     n_rows = len({f.row_idx for f in stmt.errors() if f.row_idx is not None})
     with st.container(border=True):
         st.subheader(f"Check row {flag.row_idx + 1}" + (f"  ·  {n_rows} rows need attention" if n_rows > 1 else ""))
         st.markdown("**1. The line in the statement**")
-        pdf = st.session_state.get("pdf")
-        if t.bbox and pdf:
-            prev = stmt.txns[t.idx - 1].bbox if t.idx > 0 and stmt.txns[t.idx - 1].page == t.page else None
-            st.image(crop_png(pdf, t.page, t.bbox, prev), caption=f"Page {t.page}. Red box = this row; the row above gives the starting balance.")
-        c1, c2, c3 = st.columns(3)
-        direction = "credit" if t.credit is not None else "debit"
-        amount = t.credit if t.credit is not None else t.debit
-        c1.metric(f"2. We read ({direction})", inr(amount))
-        if imp and flag.code == "balance_break" and Decimal(imp["amount"]) != 0:
-            c2.metric(f"Printed balances imply ({imp['direction']})", inr(Decimal(imp["amount"])))
-            diff = Decimal(imp["amount"]) - (amount or Decimal(0)) if imp["direction"] == direction else None
-            c3.metric("3. Discrepancy", inr(abs(diff)) if diff is not None else "direction differs")
+        source_line(stmt, flag.row_idx)
         st.text(flag.message)                                  # plain text: messages can echo PDF content
-        st.markdown("**4. What you can do**")
-        if flag.code == "balance_break" and imp and Decimal(imp["amount"]) != 0:
-            st.caption("The reading and the printed balances disagree: either the line was read wrongly or the "
-                       "statement itself is wrong. Compare with the line above, or your bank's record, before changing it.")
-            ok = st.checkbox("I checked this row against the bank's record", key=f"ok_{st.session_state.get('rev', 0)}")
-            if st.button(f"Set {imp['direction']} to {inr(Decimal(imp['amount']))} and run the checks again",
-                         type="primary", disabled=not ok, key="apply_hint"):
-                def mutate(rows):
-                    rows[flag.row_idx]["debit"] = rows[flag.row_idx]["credit"] = None
-                    rows[flag.row_idx][imp["direction"]] = Decimal(imp["amount"])
-                revalidate(stmt, mutate)
-        elif flag.code in ("date_outside_period", "date_order"):
+        st.markdown("**2. What you can do**")
+        if flag.code in ("date_outside_period", "date_order"):
             new = st.date_input("Correct date (from the bank's record)", value=t.date, key=f"dt_{st.session_state.get('rev', 0)}")
             if st.button("Save this date and run the checks again", type="primary", key="apply_date"):
                 revalidate(stmt, lambda rows: rows[flag.row_idx].__setitem__("date", new))
         else:
             st.caption("Correct the value in the **Review & edit** tab, then re-validate.")
         st.caption("Or do nothing: the statement stays held and nothing is imported.")
+
+
+def changes_panel(stmt) -> None:
+    """What a correction changed, so the effect is visible before anything is exported."""
+    first = st.session_state.original
+    total = lambda s, f: sum((getattr(t, f) or Decimal(0) for t in s.txns), Decimal(0))  # noqa: E731
+    label = lambda s: "ready" if s.importable else "held"  # noqa: E731
+    st.markdown("**What changed after your correction**")
+    st.dataframe(pd.DataFrame([
+        {"": "Status", "As read": label(first), "Now": label(stmt)},
+        {"": "Rows", "As read": str(len(first.txns)), "Now": str(len(stmt.txns))},
+        {"": "Money in", "As read": inr(total(first, "credit")), "Now": inr(total(stmt, "credit"))},
+        {"": "Money out", "As read": inr(total(first, "debit")), "Now": inr(total(stmt, "debit"))},
+        {"": "Failed checks", "As read": str(len(first.errors())), "Now": str(len(stmt.errors()))},
+    ]), hide_index=True, width="stretch")
+    st.text("\n".join(stmt.reviewer_edits))
 
 
 def anchor_card(stmt) -> None:
@@ -180,7 +272,7 @@ def compare_panel(stmt) -> None:
     st.caption("The comparison parser is our own reproduction for this prototype. It says nothing about how any real app parses files.")
 
 
-BATCH = ("1_clean_statement.pdf", "2_amount_mismatch_caught.pdf")
+BATCH = ("1_clean_statement.pdf", "3_missing_row_caught.pdf")
 
 
 def why(stmt) -> str:
@@ -188,6 +280,11 @@ def why(stmt) -> str:
     if stmt.importable:
         return f"{len(stmt.txns)} rows. Every running balance and the totals add up."
     f = first_problem(stmt)
+    b = f and read_break(stmt, f)
+    if b:
+        side = "money in" if b.row_signed > 0 else "money out"
+        return (f"Row {b.row_idx + 1}: the balance moved by {signed_inr(b.movement)}, but this line says {side} "
+                f"{inr(abs(b.row_signed))}. {inr(abs(b.gap))} is unexplained.")
     if f:
         return f"Row {f.row_idx + 1}: {f.message}"
     return stmt.errors()[0].message if stmt.errors() else "Held for review."
@@ -261,8 +358,9 @@ c3.metric("Closing balance", inr(stmt.closing))
 c4.metric("Verification", {"full_chain": "row by row", "totals_only": "totals only", "none": "none"}[stmt.verification_level])
 if stmt.txns:
     m1, m2, _, _ = st.columns(4)
-    m1.metric("Money in (as read)", inr(sum((t.credit or Decimal(0) for t in stmt.txns), Decimal(0))))
-    m2.metric("Money out (as read)", inr(sum((t.debit or Decimal(0) for t in stmt.txns), Decimal(0))))
+    suffix = "" if stmt.reviewer_edits else " (as read)"
+    m1.metric("Money in" + suffix, inr(sum((t.credit or Decimal(0) for t in stmt.txns), Decimal(0))))
+    m2.metric("Money out" + suffix, inr(sum((t.debit or Decimal(0) for t in stmt.txns), Decimal(0))))
     if stmt.mode in ("baseline", "naive") and len(stmt.txns) > 1:
         with st.expander("First rows as this parser read them", expanded=True):
             st.dataframe(pd.DataFrame([{"date": t.date, "narration": t.description[:48], "money out": inr(t.debit) if t.debit is not None else "",
@@ -270,8 +368,7 @@ if stmt.txns:
                          hide_index=True, width="stretch")
 
 if stmt.reviewer_edits:
-    st.markdown("**Reviewer edits (logged)**")
-    st.text("\n".join(stmt.reviewer_edits))
+    changes_panel(stmt)
 
 if stmt.status == Status.NEEDS_REVIEW and stmt.mode not in ("baseline", "naive"):
     if any(f.code == "unanchored" for f in stmt.errors()) and not first_problem(stmt):
@@ -302,6 +399,15 @@ with tab_res:
     if stmt.period_start:
         st.caption(f"Dates checked against the printed period {stmt.period_start:%d %b %Y} to {stmt.period_end:%d %b %Y}. "
                    "A wrong date that stays inside the period and in order cannot be detected.")
+    if stmt.mode == "full_fixed" and stmt.status != Status.UNSUPPORTED:
+        with st.expander("What is read, what is checked, and what can slip through"):
+            st.markdown(
+                "- **Read from the PDF:** each line's date, description, money in or out and balance, plus the printed "
+                "opening and closing balance, totals and period.\n"
+                "- **Checked against each other:** every running balance, opening + money in − money out = closing, "
+                "printed totals, date order and the printed period. A statement with no running balance only gets the totals check.\n"
+                "- **Not verified:** descriptions, a wrong date that stays in order and inside the period, amounts and balances "
+                "changed so that they still agree, and whether the statement is genuine.")
     if stmt.repairs:
         st.subheader("Auto-corrections (each confirmed by the printed balances)")
         st.dataframe(pd.DataFrame([{"row": str(r.row_idx + 1) if r.row_idx is not None else "-", "kind": r.kind, "field": r.field,

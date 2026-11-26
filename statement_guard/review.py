@@ -56,7 +56,8 @@ def apply_table_edits(stmt: Statement, rows: list[dict], opening=None, closing=N
                 bbox=base.bbox if base else None, raw=dict(base.raw) if base else {},
                 notes=[] if base is None else [n for n in base.notes])
         if base is None:
-            edits.append(f"row {pos + 1}: inserted by reviewer")
+            edits.append(f"row {pos + 1}: inserted by reviewer (date {t.date}, "
+                         f"{'money in ' + str(t.credit) if t.credit is not None else 'money out ' + str(t.debit)})")
         else:
             seen.add(orig)
             for f in FIELDS:
