@@ -1,33 +1,23 @@
-"""Build deck assets from real pipeline output on the demo sample (nothing typed by hand)."""
-import json
-import sys
+"""Crop the app screenshots used on the slides. Sources are real screenshots in docs/img/demo/ (synthetic files only).
+
+    python submission/deck/make_assets.py
+"""
 from pathlib import Path
 
-import pymupdf
+from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
-from statement_guard.pipeline import process  # noqa: E402
-
-pdf = (ROOT / "fixtures/samples/2_amount_mismatch_caught.pdf").read_bytes()
-st = process(pdf, mode="full_fixed")
-base = process(pdf, mode="baseline")
-bad = min(f.row_idx for f in st.errors() if f.code == "balance_break")
-t = st.txns[bad]
-doc = pymupdf.open(stream=pdf, filetype="pdf")
-page = doc[t.page - 1]
-prev = st.txns[bad - 1].bbox
-x0, y0, x1, y1 = t.bbox
-r = pymupdf.Rect(30, max(0, min(y0, prev[1]) - 40), 565, y1 + 34)
-sh = page.new_shape()
-sh.draw_rect(pymupdf.Rect(x0 - 2, y0 - 1.5, x1 + 2, y1 + 1.5))
-sh.finish(color=(0.89, 0.29, 0.28), width=1.6)
-sh.commit()
-page.get_pixmap(clip=r, dpi=170).save(ROOT / "docs/img/worked_example.png")
-info = {
-    "status": st.status.value, "baseline_status": base.status.value, "row": bad + 1, "rows": len(st.txns),
-    "flags": [f.message for f in st.errors()], "baseline_closing": str(base.closing), "closing": str(st.closing),
-    "row_debit": str(t.debit), "row_credit": str(t.credit), "row_balance": str(t.balance),
+IMG = Path(__file__).resolve().parents[2] / "docs" / "img"
+CROPS = {  # name: (source, (left, top, right, bottom))
+    "before_button": ("before_1_previous_card", (8, 262, 832, 616)),
+    "before_ready": ("before_2_previous_ready_wrong", (78, 196, 920, 552)),
+    "card_evidence": ("03_break_card", (8, 12, 832, 700)),
+    "record_form": ("04_record_form", (8, 4, 832, 560)),
+    "what_changed": ("05_what_changed", (0, 250, 840, 565)),
 }
-(ROOT / "results" / "worked_example.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
-print(json.dumps(info, indent=1))
+
+if __name__ == "__main__":
+    out = IMG / "deck"
+    out.mkdir(exist_ok=True)
+    for name, (src, box) in CROPS.items():
+        Image.open(IMG / "demo" / f"{src}.png").crop(box).save(out / f"{name}.png", optimize=True)
+        print("wrote docs/img/deck/" + name + ".png")

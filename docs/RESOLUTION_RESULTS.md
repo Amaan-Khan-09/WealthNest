@@ -5,13 +5,13 @@ Plan, definitions and predictions: [`challenge/RESOLUTION_SPEC.md`](../challenge
 
 **Files:** 104 synthetic statements generated after the implementation was committed (`0c9dc79`); layouts A–H, seeds not used anywhere else. 71 were held, 33 were ready as read (0 of those wrong). The table covers the **56 held files whose first problem is a broken running balance** (21 amount altered, 14 row repeated, 21 row missing).
 
-**Users are scripts, not people.** “Bank record” is the generator's ledger. Both versions get the same files and read them with the same extraction code; only the review card differs.
+**Users are scripts, not people.** “Bank record” is the generator's ledger. Both versions get the same files and read them with the same extraction code; only the review card differs. The demo file (sample 3) was chosen to illustrate and is not counted here.
 
 Each cell: ready and correct / **ready and wrong** / still held.
 
 | Scripted user | Previous card (`0e820ec`) | Guided resolution |
 |---|---|---|
-| Takes whatever the card offers in one action; has no bank record | 18 / **15** / 23 | 0 / **0** / 56 |
+| Has no bank record and accepts whatever the card offers | 18 / **15** / 23 | 0 / **0** / 56 |
 | Has the bank record and uses the card correctly | 21 / **0** / 35 | 56 / **0** / 0 |
 | As above, but one digit of the typed amount is wrong | not applicable (nothing to type) | 14 / **0** / 42 |
 | When a row is missing, enters the balancing figure as “this amount is different” | 21 / **18** / 17 | 35 / **18** / 3 |
@@ -28,9 +28,9 @@ The card pointed at the defective row in **56 of 56** files with a planted defec
 
 ## What got better, what got worse, what did not change
 
-- **Better:** without a bank record, the previous card could turn 15 held files into ready files with wrong data in one click. The new card has no one-click action, so it turned 0. That follows from the design; it is not evidence about how people behave.
+- **Better:** without a bank record, the previous card could turn 15 held files into ready files with wrong data by accepting the suggestion (one tick, one button). The new card pre-fills nothing and has no accept button, so it turned 0. That follows from the design; it is not evidence about how people behave.
 - **Better:** with the record, correct resolutions went from 21 to 56 of 56, because a missing or repeated row can now be expressed on the card. (Previously it needed the separate table editor, which these scripts do not use.)
-- **Worse:** the previous one-click action also resolved 18 files **correctly** without a record. Those now stay held (56 of 56 held for a user with no record). More work in review is the price.
+- **Worse:** accepting the previous suggestion also resolved 18 files **correctly** without a record. Those now stay held (56 of 56 held for a user with no record). More work in review is the price.
 - **Unchanged limit:** arithmetic cannot tell the explanations apart. A user who types the balancing figure under the wrong one still gets a ready, wrong file in 18 of 21 missing-row cases. The rest were stopped by printed totals. The card shows the balancing figure, so a careless user can copy it; the confirmation tick is self-declared.
 - **Typing errors:** 42 stayed held and 0 became wrong. The 14 that became ready were repeated-row removals, where nothing is typed.
 

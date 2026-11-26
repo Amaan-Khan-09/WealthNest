@@ -75,9 +75,19 @@ The screenshots do not show the file picker or the selection.
 - v3.0.2 notes: "Import your PPF, NPS, Sukanya, Senior Citizen and post office scheme statements. Just upload the PDF; password-protected ones work too."
 - "Statement import shows clearer status messages."
 
-## The one capture still needed (about 2 minutes)
+## Where the captured walkthrough stops
+**No screen shows a bank file being chosen**, the accepted formats, or anything after parsing. The follow-up status screen
+("2 Statements are being parsed") is used only for the words visible on it. Which files it refers to, whether this user's action
+produced it, how long it lasted and what the result was are all **unverified**.
 
-Open the app's **Investment** tab, tap the refresh icon beside "being parsed" (or tap the line), then open **Bank Accounts**.
-**Capture the result:** the exact status for each statement (success, failure or review), and if transactions appear, the row for 04/11/25 "BRIGHTPATH LABS".
-If you uploaded `2_amount_mismatch_caught.pdf`, that row is printed as 76,036.78 although the printed balances imply 77,036.78; closing balance 12,16,850.21.
-Say which two files you selected. Blur personal details; share nothing from a real statement.
+## The one capture that would change the deck (about 1 minute, no upload needed)
+1. Open WealthNest and go to the **Investment** tab.
+2. Look for the line that read "2 Statements are being parsed" (or whatever has replaced it).
+3. Tap the **refresh icon** beside it, then tap **the line itself**.
+4. **Screenshot the screen that opens.** If nothing opens, screenshot the Investment tab as it now looks.
+
+Blur names, phone and account numbers. If the files behind that status were real statements, do not share the screen; describe only the labels and buttons.
+Do not upload anything new for this check and do not link an account.
+
+**Why it matters:** if the app already shows a per-file result or a review step, slide 2's proposal must be reframed around what it
+shows. If it shows nothing or a plain failure, the observation gets much stronger. Either way, claim only what the screenshot shows.

@@ -1,8 +1,8 @@
 # Statement Guard
 
 WealthNest National Case Study Challenge 2026: **Product Engineering & AI → Sub-track C (AI), problem 1: statement parsing.**
-A bank-statement PDF extractor that **checks itself**: it reconciles every number against the statement's own arithmetic, stops what does not
-add up, and shows a reviewer the suspect row, the evidence and the reason.
+A bank-statement PDF extractor that **checks itself**: it compares every amount and balance with the statement's own arithmetic, holds what does
+not add up, shows the line, and lists every explanation that would fit **without picking one**. *Balancing is not the same as being right.*
 
 > Synthetic data only. No real statement, account or WealthNest data is used anywhere. Nothing here claims how the live WealthNest importer behaves.
 > Status of the submission: see [Open items](#open-items).
@@ -13,8 +13,8 @@ Tested on Python 3.14 / Windows 11.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                                   # 70 tests
-python -m statement_guard.cli fixtures/samples/2_amount_mismatch_caught.pdf
+python -m pytest -q                                   # 84 tests
+python -m statement_guard.cli fixtures/samples/3_missing_row_caught.pdf   # exit code 2 = held
 streamlit run app/streamlit_app.py                    # demo + review flow (http://localhost:8501)
 ```
 
@@ -26,11 +26,19 @@ streamlit run app/streamlit_app.py                    # demo + review flow (http
 | Validator-only benchmark | `python -m bench.injection_eval` |
 | Tables + per-case CSV | `python -m bench.report` → `results/RESULTS_TABLES.md`, `results/per_case_*.csv` |
 | Charts + diagram | `python -m bench.charts` → `docs/img/` |
+| Review card: old against new | `python -m bench.resolution_eval --set reserved` → `python -m bench.resolution_report` |
 | Rebuild the deck PDF | `python submission/deck/make_assets.py && python submission/deck/build_deck.py` |
 
 Pipeline modes: `naive` (disclosed first draft), `baseline`, `validated`, `full` (code frozen at the benchmark lock), `full_fixed` (default; includes two post-lock fixes).
 
-## Result in one paragraph (held-out, 100 synthetic PDFs, 3,931 rows)
+## The review step (104 synthetic files generated after the code was committed)
+
+Of 56 held files with a broken running balance, a scripted user with no bank record who accepts what the card offers got **15 ready-and-wrong files
+with the earlier card and 0 with the new one**; with the record, correct resolutions went from 21 to 56. The new card is slower without a record
+(18 files the old one fixed correctly now wait), and a user who types the balancing figure under the wrong explanation still gets a wrong, ready file
+(18 of 21 missing-line cases). Scripts, not people. Details: [`docs/RESOLUTION_RESULTS.md`](docs/RESOLUTION_RESULTS.md).
+
+## Benchmark in one paragraph (held-out, 100 synthetic PDFs, 3,931 rows)
 
 Adding the checks to a simple parser cuts **wrong readings marked ready from 68/68 to 0/68** but holds 89 of 100 files. Learning columns from
 the page and repairing only what the balances confirm raises **correct readings from 32 to 87** and cuts review of good files from 52% to 22%
@@ -41,24 +49,24 @@ Read [`docs/RESULTS.md`](docs/RESULTS.md) before quoting any number.
 
 ## Demo (90 seconds)
 
-`streamlit run app/streamlit_app.py`, then follow [`submission/DEMO_SCRIPT.md`](submission/DEMO_SCRIPT.md): **Two statements at once**, then sample **6** (switch pipeline
-baseline → validated → full_fixed), then **2**. Fallback screenshots are in `docs/img/demo/`.
+`streamlit run app/streamlit_app.py`, then follow [`submission/DEMO_SCRIPT.md`](submission/DEMO_SCRIPT.md): sample **1**, then **Two statements at once**, open the held
+file, add the missing salary line from the record, and see what changed. Fallback screenshots are in `docs/img/demo/`.
 
 Extra evaluations: `python -m bench.decompose` · `python -m challenge.run --label after` · `python -m llm.run_llm --score` (re-scores saved local-model outputs).
 
 ## Repository map
 
 ```
-statement_guard/   money.py  models.py  extract.py  baseline.py  validate.py  recover.py  review.py  pipeline.py  export.py  cli.py
+statement_guard/   money.py  models.py  extract.py  baseline.py  validate.py  recover.py  review.py  resolve.py  pipeline.py  export.py  cli.py
 challenge/         pre-registered date/merge/truncation set
 llm/               local-model comparison (not in the product path)
 bench/             generator.py  make_fixtures.py  metrics.py  run_eval.py  injection_eval.py  lock.py  report.py  charts.py  LOCK.json
 app/               streamlit_app.py            demo + review UI
-tests/             70 tests: money, validator (record-level error injection), PDF pipeline, robustness/fuzz, exports and CLI, reviewer fix, app smoke
-fixtures/          dev/ holdout/ (generated)  samples/ (5 demo PDFs)
+tests/             84 tests: money, validator (record-level error injection), PDF pipeline, robustness/fuzz, exports and CLI, resolution, app smoke
+fixtures/          dev/ holdout/ (generated)  samples/ (6 demo PDFs)  audit/
 results/           eval_*.json  RESULTS_TABLES.md  per_case_*.csv  injection.json  summary.json
-docs/              SCOPE_DECISION  ARCHITECTURE  RESULTS  REVIEW_NOTES  PILOT_PLAN  audit/ (checklist + evidence template)  img/
-submission/        deck/slides.html (editable)  TeamName_Tech.pdf  unstop_form_draft.md  DEMO_SCRIPT.md  QA_PREP.md
+docs/              SCOPE_DECISION  ARCHITECTURE  RESULTS  RESOLUTION_RESULTS  REVIEW_NOTES  PILOT_PLAN  audit/ (evidence)  img/
+submission/        deck/slides.html (editable)  TeamName_Tech.pdf  REQUIREMENTS_CHECKLIST.md  unstop_form_draft.md  DEMO_SCRIPT.md  QA_PREP.md
 ```
 
 ## How the benchmark stays honest
@@ -71,17 +79,18 @@ submission/        deck/slides.html (editable)  TeamName_Tech.pdf  unstop_form_d
 
 ## Open items
 
-Things only the team can supply. The package is **not ready to upload** until these are done:
+Things only the team can supply. The checklist with sources is [`submission/REQUIREMENTS_CHECKLIST.md`](submission/REQUIREMENTS_CHECKLIST.md).
 
-1. **One capture left** (end of [`docs/audit/AUDIT_EVIDENCE.md`](docs/audit/AUDIT_EVIDENCE.md)): bank import is offered and a "being parsed" status was seen; the parsed result was not.
-   Also say which two files were selected. The brief asks for at least 30 minutes of app use.
-2. **Team name and any second member** (slide 1); rename `TeamName_Tech.pdf` and remove the DRAFT mark.
-3. **Your individual contribution**: confirm it, then add it to the Q&A notes.
-4. Rebuild the deck (`python submission/deck/build_deck.py`), re-check the PDF, upload on Unstop yourself.
+1. **Register on Unstop** (the listing shows a registration deadline of 06 Dec 26, 12:00 AM IST).
+2. Team name, any second member, remove the DRAFT mark, rename the PDF, rebuild (`python submission/deck/build_deck.py`).
+3. Your individual contribution (Q&A notes). Rewrite deck text in your own words where needed.
+4. Push the commits, check the public link and CI, upload on Unstop.
+5. Optional but valuable: the one app capture at the end of [`docs/audit/AUDIT_EVIDENCE.md`](docs/audit/AUDIT_EVIDENCE.md).
 
-Public repo: [github.com/Amaan-Khan-09/WealthNest](https://github.com/Amaan-Khan-09/WealthNest). Push local commits before submitting, so the repo matches the deck.
+Public repo: [github.com/Amaan-Khan-09/WealthNest](https://github.com/Amaan-Khan-09/WealthNest).
 
 ## Known limitations
 
-Synthetic layouts only; text-layer PDFs only (no OCR); single-account bank statements; descriptions and in-order dates are not verified by arithmetic; in-process parsing of
-untrusted PDFs is not sandboxed. See [`docs/RESULTS.md`](docs/RESULTS.md) and [`docs/SCOPE_DECISION.md`](docs/SCOPE_DECISION.md).
+Synthetic layouts only; bank transactions only (no mutual-fund or demat holdings); text-layer PDFs only (no OCR); single account; descriptions and in-order dates
+are not verified; a user who confirms the wrong explanation can pass a wrong file; no user study; in-process parsing of untrusted PDFs is not sandboxed.
+See [`docs/RESULTS.md`](docs/RESULTS.md) and [`docs/SCOPE_DECISION.md`](docs/SCOPE_DECISION.md).

@@ -18,6 +18,8 @@
   ul, ol { margin: 4px 0 0; padding-left: 22px; }
   a { color: #1d5fb0; text-decoration: underline; }
   .foot { position: absolute; left: 56px; right: 56px; bottom: 15px; font-size: 12.5px; color: #77766f; display: flex; justify-content: space-between; gap: 18px; }
+  .num td.n { font-variant-numeric: tabular-nums; }
+  .shot { border: 1px solid #d6d5d0; border-radius: 8px; }
   .pending { background: #fff1b8; color: #6b4a00; border: 1px dashed #c98500; padding: 1px 7px; border-radius: 5px; font-weight: 600; font-size: 0.9em; white-space: nowrap; }
   .cols { display: flex; gap: 28px; }
   .col { flex: 1; min-width: 0; }
@@ -45,76 +47,32 @@
 <body>
 
 <!-- 1 COVER -->
-<section class="slide" style="padding-top:62px">
+<section class="slide" style="padding-top:50px">
   <div class="draft">DRAFT: PENDING ITEMS HIGHLIGHTED</div>
-  <div class="kicker">WealthNest National Case Study Challenge 2026 · Product Engineering &amp; AI · Artificial Intelligence: statement parsing</div>
-  <h1 style="font-size:54px; margin-bottom:10px">Statement Guard</h1>
-  <p style="font-size:25px; max-width:1050px">A statement reader can be <b>confidently wrong</b>. We make it prove every number against the statement itself before it reaches a family's net worth.</p>
-  <div class="cols" style="margin-top:26px">
-    <div class="card blue col"><div class="big" style="color:#1d5fb0">68/68 → 0</div><div class="lbl">wrong readings marked ready, when our checks are added to the same simple parser</div></div>
-    <div class="card green col"><div class="big" style="color:#1b7a57">32 → 87</div><div class="lbl">of 100 statements read correctly: simple parser vs our full pipeline</div></div>
-    <div class="card amber col"><div class="big" style="color:#8a5a00">100 held-out</div><div class="lbl">synthetic statements, hash-locked before the run. Not real bank files.</div></div>
+  <div class="kicker">WealthNest National Case Study Challenge 2026</div>
+  <h1 style="font-size:50px; margin-bottom:8px">Statement Guard</h1>
+  <p style="font-size:23px; max-width:1130px"><b>Balancing is not the same as being right.</b> We read a bank-statement PDF, hold it when its own numbers disagree, show the line, and never pick the answer for the user.</p>
+  <div class="cols" style="margin-top:18px">
+    <div class="card blue col"><div class="big" style="color:#1d5fb0">68/68 &rarr; 0</div><div class="lbl">wrong readings marked ready, once checks are added to the same simple parser (100 locked statements)</div></div>
+    <div class="card green col"><div class="big" style="color:#1b7a57">15 &rarr; 0</div><div class="lbl">of 56 held files made &ldquo;ready&rdquo; but wrong by accepting the review suggestion: our earlier card vs the new one (scripted user, 104 new files)</div></div>
+    <div class="card amber col"><div class="big" style="color:#8a5a00">18 of 21</div><div class="lbl">missing-line files still go wrong if a user types the balancing figure under the wrong explanation. Arithmetic cannot stop that.</div></div>
   </div>
-  <div style="margin-top:30px; display:grid; grid-template-columns:150px 1fr; row-gap:7px; font-size:18px; max-width:1000px">
+  <div style="margin-top:24px; display:grid; grid-template-columns:150px 1fr; row-gap:6px; font-size:18px; max-width:1100px">
     <div style="color:#52514e">Team name</div><div><span class="pending">PENDING: team name</span></div>
-    <div style="color:#52514e">Member</div><div><b>Mohammed Amaan Khan</b> <span class="pending">PENDING: add 2nd member if any</span></div>
+    <div style="color:#52514e">Members</div><div><b>Mohammed Amaan Khan</b> <span class="pending">PENDING: add 2nd member, or delete this tag</span></div>
     <div style="color:#52514e">College</div><div>CMR Institute of Technology, Hyderabad (B.Tech CSE, final year)</div>
+    <div style="color:#52514e">Track</div><div>Product Engineering &amp; AI</div>
+    <div style="color:#52514e">Sub-track</div><div>Artificial Intelligence &middot; Problem 1: statement parsing</div>
     <div style="color:#52514e">Code / PoC</div><div><a href="https://github.com/Amaan-Khan-09/WealthNest">github.com/Amaan-Khan-09/WealthNest</a></div>
   </div>
-  <div class="foot"><span>All statements shown are synthetic. No real financial data appears in this deck.</span><span>1</span></div>
-  <aside class="notes">One sentence: "A reader can be confidently wrong; we make it prove its numbers." Then the three figures. 20 seconds.</aside>
+  <div class="foot"><span>Every statement in the prototype and tests is synthetic. No real financial data appears in this deck.</span><span>1</span></div>
+  <aside class="notes">"Balancing is not the same as being right." Then the three figures, including the one that still fails. 25 seconds.</aside>
 </section>
 
-<!-- 2 PROBLEM + EVIDENCE -->
-<section class="slide">
-  <div class="kicker">The user problem</div>
-  <h1>The app takes bank statements. A parser can be confidently wrong.</h1>
-  <div class="cols">
-    <div class="col" style="flex:0.82">
-      <h2><span class="tag obs">OBSERVED</span> in the app</h2>
-      <img src="../../docs/audit/img/obs4b_import_bank_statement.png" style="width:86%; border:1px solid #e3e2dd; border-radius:8px">
-      <img src="../../docs/audit/img/obs5_parsing_status.png" style="width:86%; margin-top:8px; border-radius:8px">
-      <p style="font-size:15.5px; margin-top:8px">Under Bank Accounts the app offers <b>Import Bank statement</b>, and the Investment tab later showed <b>"2 Statements are being parsed"</b>. The parsed result was not observed.</p>
-    </div>
-    <div class="col" style="flex:1.18">
-      <h2><span class="tag proto">PROTOTYPE · synthetic</span> a correct statement, read by a simple parser</h2>
-      <table style="font-size:17px">
-        <tr><th></th><th class="n">Parser says</th><th class="n">Statement says</th></tr>
-        <tr><td>Status</td><td class="n bad">READY</td><td class="n">&nbsp;</td></tr>
-        <tr><td>Payment on 1 Nov</td><td class="n bad">₹35,593.58 received</td><td class="n">₹35,593.58 paid</td></tr>
-        <tr><td>Money in</td><td class="n bad">₹5,05,372.51</td><td class="n">₹13,06,760.05</td></tr>
-        <tr><td>Money out</td><td class="n bad">₹0.00</td><td class="n">₹5,05,372.51</td></tr>
-      </table>
-      <p style="font-size:14.5px; color:#52514e; margin-top:6px">61-row statement in a layout the parser was not built on, chosen to illustrate the failure. The parser is our own, not WealthNest's.</p>
-      <div class="card red" style="margin-top:10px"><p style="margin:0; font-size:18px"><b>For someone managing a parent's money:</b> spending disappears and looks like income. Each line is plausible. <span class="tag hyp">HYPOTHESIS</span> it would flow into family net worth and insights with no warning.</p></div>
-      <div class="card green" style="margin-top:9px"><p style="margin:0; font-size:18px"><b>With our checks on the same reading:</b> held. On that row the printed balance went <i>down</i>, but the reading says money came in.</p></div>
-    </div>
-  </div>
-  <div class="foot"><span>Sample: fixtures/samples/6_plausible_but_wrong.pdf</span><span>2</span></div>
-  <aside class="notes">Point at "money out ₹0". Say it is our own simple parser. The app evidence is the invitation to upload, nothing more.</aside>
-</section>
-
-<!-- 3 RESULT -->
-<section class="slide">
-  <div class="kicker">The result: same 100 held-out statements, one component added at a time</div>
-  <h1>Checks stop the wrong readings. Better reading makes review affordable.</h1>
-  <div class="cols">
-    <div class="col" style="flex:1.2"><img src="../../docs/img/decomposition.png" style="width:100%"></div>
-    <div class="col" style="flex:0.9">
-      <div class="card blue" style="margin-bottom:9px"><p style="margin:0"><b>Catching errors (A→B):</b> wrong readings marked ready fall from <span class="bad">68/68</span> to <span class="good">0/68</span>. Same parser, only checks added.</p></div>
-      <div class="card green" style="margin-bottom:9px"><p style="margin:0"><b>Reading better (A→C, D→E):</b> correct readings 32 → 67 (columns learned from the page) → <b>87</b> (repairs the balances confirm).</p></div>
-      <div class="card amber" style="margin-bottom:9px"><p style="margin:0"><b>Cost, review of good files:</b> 52% (12/23) for the simple parser + checks → <b>22% (16/72)</b> in the full pipeline. All 16 print no opening/closing balance; typing both clears <b>16/16</b> <span style="font-size:14px">(simulated user)</span>.</p></div>
-      <p style="font-size:15px; color:#52514e">Full pipeline: 0/13 wrong readings and 0/15 defective statements marked ready. With samples this small that means "none observed", not "never" (upper bounds 23% and 20%).</p>
-    </div>
-  </div>
-  <div class="foot"><span>python -m bench.decompose · 13 files in the repair gain were direction repairs that covered a parser bug (slide 10)</span><span>3</span></div>
-  <aside class="notes">Read the chart top to bottom. Say "held for review is not success; it is safety with a cost, and here is the cost".</aside>
-</section>
-
-<!-- 4 LIVE APP AUDIT -->
+<!-- 2 LIVE APP AUDIT -->
 <section class="slide">
   <div class="kicker">Live-app audit · our Android walkthrough, 26 Nov 2026 (v3.0.2) and a follow-up session</div>
-  <h1>A statement goes in; the screen we saw next gives only a count</h1>
+  <h1>The app asks for statements. While parsing, we saw only a count</h1>
   <div class="cols" style="gap:26px; margin-top:4px">
     <div class="col">
       <img src="../../docs/audit/img/obs1_dashboard_copy.png" style="width:82%; margin:0 auto 6px; border-radius:8px">
@@ -126,7 +84,9 @@
     <div class="col">
       <img src="../../docs/audit/img/obs5_parsing_status.png" style="width:100%; border-radius:8px">
       <p style="font-size:17.5px; margin-top:12px"><span class="tag obs">OBSERVED 2</span> The Investment tab showed "<b>2 Statements are being parsed</b>" with a refresh icon. That screen shows no file name, account or progress.</p>
-      <div class="card blue" style="margin-top:8px"><p style="font-size:16px; margin:0"><b>Change we propose:</b> when parsing ends, show each file as ready or held, with the row and the reason (next slide).</p></div>
+      <div class="card blue" style="margin-top:8px"><p style="font-size:16px; margin:0"><b>Change we propose:</b> when parsing ends, show each file as ready or held, with the row and the reason (slide 5).</p></div>
+      <p style="font-size:15px; margin-top:12px"><span class="tag obs">ALSO OBSERVED</span> PAN can be skipped ("I'll do it later"). Other add-account screens list document imports: EPF passbook, life and general insurance.</p>
+      <p style="font-size:14.5px; color:#52514e"><span class="tag hyp">INFERENCE</span> someone who defers PAN depends on document import, so its result has to be trustworthy.</p>
     </div>
     <div class="col">
       <img src="../../docs/audit/img/obs3_institutions_down.png" style="width:62%; margin:0 auto; border-radius:8px">
@@ -134,54 +94,156 @@
       <p style="font-size:14.5px; color:#52514e"><span class="tag hyp">INFERENCE</span> when linking is unavailable, a dependable document import is the other way in.</p>
     </div>
   </div>
-  <div class="foot"><span>Cropped to remove personal details. <b>Not observed:</b> the file picker, accepted formats, the parsed result, errors, review or retry. No claim is made about them.</span><span>4</span></div>
+  <div class="foot"><span>Cropped to remove personal details. <b>Not observed:</b> choosing a file, accepted formats, the parsed result, errors, review or retry. No claim is made about them.</span><span>2</span></div>
   <aside class="notes">Quote the status line. Say clearly that you did not see what came after it.</aside>
 </section>
 
-<!-- 5 REVIEW EXPERIENCE -->
+<!-- 3 PROBLEM + STRONGEST RESULT -->
 <section class="slide">
-  <div class="kicker">Proposed improvement · our prototype on synthetic statements</div>
-  <h1>When parsing ends: which file is held, which line, and what to do</h1>
+  <div class="kicker">The problem, and our strongest measured result</div>
+  <h1>A parser can be confidently wrong. Checking the statement's own arithmetic stops it.</h1>
   <div class="cols">
-    <div class="col" style="flex:1.35">
-      <img src="../../docs/img/app_batch.png" style="width:100%; border:1px solid #d6d5d0; border-radius:10px; max-height:215px; object-fit:contain; object-position:top left">
-      <img src="../../docs/img/app_review.png" style="width:100%; margin-top:8px; border:1px solid #d6d5d0; border-radius:10px; max-height:345px; object-fit:contain; object-position:top left">
+    <div class="col">
+      <h2><span class="tag proto">PROTOTYPE &middot; synthetic</span> a correct statement, read by a simple parser</h2>
+      <table style="font-size:18px">
+        <tr><th></th><th class="n">Parser says</th><th class="n">Statement says</th></tr>
+        <tr><td>Status</td><td class="n bad">READY</td><td class="n">&nbsp;</td></tr>
+        <tr><td>Payment on 1 Nov</td><td class="n bad">&#8377;35,593.58 received</td><td class="n">&#8377;35,593.58 paid</td></tr>
+        <tr><td>Money in</td><td class="n bad">&#8377;5,05,372.51</td><td class="n">&#8377;13,06,760.05</td></tr>
+        <tr><td>Money out</td><td class="n bad">&#8377;0.00</td><td class="n">&#8377;5,05,372.51</td></tr>
+      </table>
+      <p style="font-size:14px; color:#52514e; margin-top:6px">61 rows, in a layout the parser was not built on; chosen to illustrate. The parser is our own, not WealthNest's.</p>
+      <div class="card red" style="margin-top:10px"><p style="margin:0; font-size:17.5px"><b>For someone managing a parent's money:</b> spending disappears and income is misstated. <span class="tag hyp">HYPOTHESIS</span> it would flow into family net worth and insights with no warning.</p></div>
     </div>
-    <div class="col" style="flex:0.75">
-      <ol style="font-size:17.5px">
-        <li><b>Per file:</b> ready, or held with one plain reason.</li>
-        <li><b>The source line</b>, cut from the PDF, with the row boxed.</li>
-        <li><b>The gap:</b> read ₹76,036.78; the printed balances imply ₹77,036.78.</li>
-        <li><b>The next step:</b> the user checks the bank's record, confirms, and the same checks run again. Or the file stays held.</li>
-      </ol>
-      <div class="card amber" style="margin-top:12px"><p style="margin:0; font-size:16.5px">Here the <i>statement</i> is inconsistent, so no parser can know the truth. The software must not pick a number silently.</p></div>
-      <div class="card" style="margin-top:10px"><p style="margin:0; font-size:16.5px">Every human edit is logged, and only a clean re-check unlocks export.</p></div>
+    <div class="col">
+      <h2>Same parser, same 100 held-out files, checks added</h2>
+      <table style="font-size:18px">
+        <tr><th></th><th class="n">No checks</th><th class="n">With checks</th></tr>
+        <tr><td><b>Wrong readings marked ready</b></td><td class="n bad">68 / 68</td><td class="n good">0 / 68</td></tr>
+        <tr><td>Correctly read files with a planted defect, marked ready</td><td class="n bad">9 / 9</td><td class="n good">0 / 9</td></tr>
+        <tr><td>Good files sent to review</td><td class="n">0 / 23</td><td class="n bad">12 / 23</td></tr>
+        <tr><td>Files read correctly</td><td class="n">32 / 100</td><td class="n">32 / 100</td></tr>
+      </table>
+      <div class="card green" style="margin-top:14px"><p style="margin:0; font-size:17.5px">Checks do not read better; they stop bad readings. Better reading then lifts correct files from 32 to <b>87</b> and cuts good files held to <b>16 / 72</b> (slide 8).</p></div>
+      <p style="font-size:14.5px; color:#52514e; margin-top:10px">0 of 68 means "none observed"; the 95% upper bound is about 5%. Synthetic statements only.</p>
     </div>
   </div>
-  <div class="foot"><span>Screenshots of our running demo. What the live app shows after parsing was not observed.</span><span>5</span></div>
-  <aside class="notes">Start the live demo here: "Two statements at once".</aside>
+  <div class="foot"><span>fixtures/samples/6_plausible_but_wrong.pdf &middot; python -m bench.decompose</span><span>3</span></div>
+  <aside class="notes">Point at "money out &#8377;0". Then 68 of 68 to zero, and say at once that holding a file is not success: slide 4 is about what happens next.</aside>
 </section>
 
-<!-- 6 HOW + MORE THAN A BALANCE CHECK -->
+<!-- 4 THE TRAP -->
+<section class="slide">
+  <div class="kicker">Found in our own previous version, on a synthetic statement</div>
+  <h1>A held statement could be "fixed" into a wrong one, with a tick and a click</h1>
+  <div class="cols" style="gap:24px">
+    <div class="col">
+      <h2>1. The balance breaks at row 6. The card offers one repair</h2>
+      <img class="shot" src="../../docs/img/deck/before_button.png" style="width:100%">
+    </div>
+    <div class="col">
+      <h2>2. Accept it, and the file is "ready to import"</h2>
+      <img class="shot" src="../../docs/img/deck/before_ready.png" style="width:100%">
+    </div>
+  </div>
+  <div class="cols" style="margin-top:16px; gap:14px">
+    <div class="col card red" style="flex:1.35"><p style="margin:0; font-size:17px"><b>What really happened:</b> a <b>&#8377;1,43,554.84 salary line is missing</b>. The repair turned the next line, a &#8377;1,172.93 streaming payment, into a <b>&#8377;1,42,381.91 receipt</b>. Every check passes and the closing balance is right, yet money in and money out are each short by &#8377;1,172.93 and the salary is gone.</p></div>
+    <div class="col card amber"><p style="margin:0; font-size:17px"><b>Why arithmetic cannot catch it:</b> a wrong amount and a missing line can break the running balance in exactly the same way.</p></div>
+    <div class="col card"><p style="margin:0; font-size:17px"><b>How often:</b> on 104 new files, accepting the suggestion made <b>15 of 56</b> held files ready and wrong. All 15 had a missing line.</p></div>
+  </div>
+  <div class="foot"><span>Real screenshots of our app at commit 0e820ec &middot; fixtures/samples/3_missing_row_caught.pdf, a file chosen to illustrate</span><span>4</span></div>
+  <aside class="notes">Say "this was our bug; we found it and measured it". This is the moment the panel should remember.</aside>
+</section>
+
+<!-- 5 NEW REVIEW -->
+<section class="slide">
+  <div class="kicker">Proposed improvement &middot; running prototype, synthetic statements</div>
+  <h1>Now: the line, every explanation that fits, and nothing filled in for you</h1>
+  <div class="cols" style="gap:22px">
+    <div class="col" style="flex:0 0 600px">
+      <img class="shot" src="../../docs/img/deck/card_evidence.png" style="width:585px">
+    </div>
+    <div class="col">
+      <ol style="font-size:16.5px; margin-top:0">
+        <li><b>Evidence:</b> the line cut from the PDF, what was read from it, and the gap.</li>
+        <li><b>Explanations:</b> each is tried and re-checked. Here two would pass.</li>
+        <li><b>Record:</b> the user picks one and types the values from the bank's record, or leaves the file held (the default).</li>
+        <li><b>Re-check:</b> same checks; the edit is logged and the change shown.</li>
+      </ol>
+      <img class="shot" src="../../docs/img/deck/what_changed.png" style="width:100%; margin-top:6px">
+      <p style="font-size:14px; color:#52514e; margin-top:6px">After adding the missing salary line from the record: 27 rows, ready, marked "human-reviewed".</p>
+    </div>
+  </div>
+  <div class="foot"><span>With two files, each shows ready or held with one reason. What the live app shows after parsing was not observed.</span><span>5</span></div>
+  <aside class="notes">Run it live: "Two statements at once", open the held one, choose "missing", type the values.</aside>
+</section>
+
+<!-- 6 RESOLUTION RESULT -->
+<section class="slide">
+  <div class="kicker">104 new synthetic files, generated after the code was committed &middot; same files, same reading</div>
+  <h1>Better when the user has the record, slower without it, and one failure remains</h1>
+  <p style="font-size:16px">The <b>56</b> held files whose running balance breaks (21 amount altered, 14 line repeated, 21 line missing). Cells: ready and correct / <b class="bad">ready and wrong</b> / still held. <b>Users are scripts, not people.</b></p>
+  <table class="num" style="font-size:18px">
+    <tr><th>Scripted user</th><th class="n">Previous card</th><th class="n">New card</th></tr>
+    <tr><td>No bank record; accepts whatever the card offers</td><td class="n">18 / <span class="bad">15</span> / 23</td><td class="n">0 / <span class="good">0</span> / 56</td></tr>
+    <tr><td>Has the record and uses the card correctly</td><td class="n">21 / <span class="good">0</span> / 35</td><td class="n">56 / <span class="good">0</span> / 0</td></tr>
+    <tr><td>Mistypes one digit of the amount</td><td class="n">cannot type</td><td class="n">14* / <span class="good">0</span> / 42</td></tr>
+    <tr><td>Enters the balancing figure under the wrong explanation</td><td class="n">21 / <span class="bad">18</span> / 17</td><td class="n">35 / <span class="bad">18</span> / 3</td></tr>
+  </table>
+  <div class="cols" style="margin-top:16px; gap:14px">
+    <div class="col card green"><p style="margin:0; font-size:16.5px"><b>One success</b> (file A_900005, a &#8377;65,853.60 salary line missing): accepting the old suggestion &rarr; ready and wrong. New card with the record &rarr; line added, correct.</p></div>
+    <div class="col card red"><p style="margin:0; font-size:16.5px"><b>One miss, same file:</b> type &#8377;70,722.36 as "this line's amount" &rarr; every check passes, ready and wrong. Printed totals stopped only 3 of 21 such cases.</p></div>
+    <div class="col card amber"><p style="margin:0; font-size:16.5px"><b>The price:</b> the old suggestion also fixed 18 files correctly without a record. Those now wait. 56/0/0 shows the card <i>can express</i> each fix, not that people will make it.</p></div>
+  </div>
+  <p style="font-size:14.5px; color:#52514e; margin-top:12px">Extraction on the same 104 files (unchanged by this work): 0 of 66 wrong or defective files marked ready; 5 of 38 good files held; amounts correct on 4,251 of 4,256 rows. The card pointed at the defective row in 56 of 56. *Line removals; nothing is typed.</p>
+  <div class="foot"><span>challenge/RESOLUTION_SPEC.md (written first) &middot; docs/RESOLUTION_RESULTS.md &middot; python -m bench.resolution_eval --set reserved</span><span>6</span></div>
+  <aside class="notes">Read the last row yourself before anyone asks. The change removes the easy path to wrong data; it does not make a user right.</aside>
+</section>
+
+<!-- 7 HOW -->
 <section class="slide">
   <div class="kicker">Approach</div>
-  <h1>Why this is more than a balance check</h1>
-  <img src="../../docs/img/architecture.png" style="width:930px; margin:0 auto 12px">
-  <div class="cols" style="gap:14px">
-    <div class="col card"><p style="font-size:15.5px; margin:0"><b>1. Reading.</b> Columns are learned from where numbers sit; footers, watermarks and wrapped text handled. <b>+35</b> statements read correctly. Checks on a bad reading only create review work.</p></div>
-    <div class="col card"><p style="font-size:15.5px; margin:0"><b>2. Locating.</b> The running-balance chain names the row; page, box and source text travel with every value. A flagged row was within ±1 of the culprit in 21/21 cases.</p></div>
-    <div class="col card"><p style="font-size:15.5px; margin:0"><b>3. Repairing, only on proof.</b> A damaged token is fixed only if balances on both sides confirm one answer, and it is logged. Clean printed numbers are never overridden.</p></div>
-    <div class="col card"><p style="font-size:15.5px; margin:0"><b>4. Refusing.</b> No anchor, scan, corrupt or encrypted file, date outside the printed period: held with a reason, never guessed.</p></div>
-  </div>
-  <div class="foot"><span>Product path: document-layout analysis plus deterministic validation. No trained model. Slide 7 tests one.</span><span>6</span></div>
-  <aside class="notes">Be blunt: no model in the product path. The next slide is why.</aside>
+  <h1>Read, check, repair, review: what each step can and cannot see</h1>
+  <div style="display:flex; gap:8px; margin:6px 0 20px"><div class="card " style="flex:1; text-align:center; padding:10px 8px"><b style="font-size:18px">PDF</b><div style="font-size:14.5px; color:#3f3e3a; margin-top:3px">untrusted input; size and page limits</div></div><div style="align-self:center; font-size:24px; color:#77766f">&rarr;</div><div class="card blue" style="flex:1; text-align:center; padding:10px 8px"><b style="font-size:18px">Read</b><div style="font-size:14.5px; color:#3f3e3a; margin-top:3px">rows with page and position</div></div><div style="align-self:center; font-size:24px; color:#77766f">&rarr;</div><div class="card blue" style="flex:1; text-align:center; padding:10px 8px"><b style="font-size:18px">Check</b><div style="font-size:14.5px; color:#3f3e3a; margin-top:3px">do the printed numbers agree?</div></div><div style="align-self:center; font-size:24px; color:#77766f">&rarr;</div><div class="card blue" style="flex:1; text-align:center; padding:10px 8px"><b style="font-size:18px">Repair</b><div style="font-size:14.5px; color:#3f3e3a; margin-top:3px">only if balances confirm it</div></div><div style="align-self:center; font-size:24px; color:#77766f">&rarr;</div><div class="card green" style="flex:1; text-align:center; padding:10px 8px"><b style="font-size:18px">Ready or held</b><div style="font-size:14.5px; color:#3f3e3a; margin-top:3px">export only when ready</div></div><div style="align-self:center; font-size:24px; color:#77766f">&rarr;</div><div class="card amber" style="flex:1; text-align:center; padding:10px 8px"><b style="font-size:18px">Review</b><div style="font-size:14.5px; color:#3f3e3a; margin-top:3px">held files; then Check again</div></div></div>
+  <table style="font-size:15.5px">
+    <tr><th style="width:110px">Step</th><th>What it does</th><th style="width:400px">What it misses</th></tr>
+    <tr><td><b>Read</b></td><td>PyMuPDF word positions; columns learned from where numbers sit; wrapped text, footers, watermarks, Indian digit grouping. No trained model.</td><td>Scans (held; no OCR); it can misread a line</td></tr>
+    <tr><td><b>Check</b></td><td>Arithmetic across separately printed fields: each running balance, opening + in &minus; out = closing, totals; date order and printed period. Names the line that breaks.</td><td>Descriptions; a wrong date in order and inside the period; changes that still agree; two cancelling errors with no running balance</td></tr>
+    <tr><td><b>Repair</b></td><td>Only a damaged value that the balances on both sides confirm; logged. Cleanly printed numbers are not overridden.</td><td>Anything with more than one consistent answer (left for review)</td></tr>
+    <tr><td><b>Review</b></td><td>Supplies what arithmetic cannot: which explanation is true, from the bank's record.</td><td>A user who confirms the wrong one</td></tr>
+  </table>
+  <div class="foot"><span>docs/ARCHITECTURE.md &middot; statement_guard/extract.py, validate.py, recover.py, resolve.py</span><span>7</span></div>
+  <aside class="notes">The checks use extracted numbers compared with other printed fields. That is why a consistent error can survive.</aside>
 </section>
 
-<!-- 7 AI -->
+<!-- 8 BENCHMARK -->
+<section class="slide">
+  <div class="kicker">Evaluation method, and what each part contributes</div>
+  <h1>Checks stop the wrong readings. Better reading makes review affordable.</h1>
+  <div class="cols">
+    <div class="col" style="flex:1.12"><img src="../../docs/img/decomposition.png" style="width:100%">
+      <p style="font-size:14.5px; color:#52514e; margin-top:6px">"Ready and correct" in A is 23, not 32: nine correctly read files had a defect planted in the file itself.</p></div>
+    <div class="col" style="flex:0.88">
+      <table style="font-size:15.5px">
+        <tr><th style="width:96px">Choice</th><th>What we did</th></tr>
+        <tr><td>Truth</td><td>Exact-decimal ledger built first, then drawn with a different library from the parser's</td></tr>
+        <tr><td>Held-out</td><td>100 PDFs, 3,931 rows: 4 layouts never used in development, plus new seeds of 2 development layouts</td></tr>
+        <tr><td>Cases</td><td>clean, watermark, blank dates, large amounts, overdraft, damaged text, line missing / repeated / altered, image-only</td></tr>
+        <tr><td>Lock</td><td>Truth and code hashes saved before the run; later changes listed in <span class="mono">bench/LOCK.json</span></td></tr>
+      </table>
+      <div class="card green" style="margin-top:10px"><p style="margin:0; font-size:16px">Correct readings: 32 &rarr; 67 (columns learned) &rarr; <b>87</b> (confirmed repairs). Good files held: 12/23 &rarr; <b>16/72</b>.</p></div>
+      <div class="card" style="margin-top:8px"><p style="margin:0; font-size:14.5px">All 16 print no opening or closing balance; typing both cleared 16/16 (scripted, true values). 13 repaired files had covered a parser bug. After two later fixes the score is 93, tuned on this set, so <b>87</b> is the headline.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>python -m bench.run_eval --split holdout &middot; docs/RESULTS.md</span><span>8</span></div>
+  <aside class="notes">Offer to rerun it live. Development layouts scored 95%, held-out 87%.</aside>
+</section>
+
+<!-- 9 AI -->
 <!--AI_SLIDE_START-->
 <section class="slide">
   <div class="kicker">Where does AI add value? We measured a local language model on held-out statements</div>
-  <h1>The model's rows looked plausible. 6 of 7 files were wrong, and the checks held all six.</h1>
+  <h1>We tried a local language model. 6 of 7 files came out wrong; the checks held all six.</h1>
   <div class="cols">
     <div class="col" style="flex:1.2">
       <table style="font-size:17.5px">
@@ -200,137 +262,90 @@
       <div class="card amber"><p style="margin:0; font-size:16px"><b>Do not over-read it:</b> one 4B model, one prompt, 7 files (95% interval for 1/7: 3–51%). Larger or hosted models may do much better. We have no trained model in the product.</p></div>
     </div>
   </div>
-  <div class="foot"><span>llm/PROTOCOL.md (written before the run; stopped at 7 of 12 files for time) · python -m llm.run_llm --score</span><span>7</span></div>
+  <div class="foot"><span>llm/PROTOCOL.md (written before the run; stopped at 7 of 12 files for time) · python -m llm.run_llm --score</span><span>9</span></div>
   <aside class="notes">Answer the AI question directly: "We tried it and measured it. Here it hurt. The part that transfers is the check."</aside>
 </section>
 <!--AI_SLIDE_END-->
 
-<!-- 8 CAN / CANNOT SEE -->
-<section class="slide">
-  <div class="kicker">Errors a balance check cannot see · supplemental challenge set, defined before it was run</div>
-  <h1>Wrong dates look plausible. We now catch the ones the statement can disprove.</h1>
-  <div class="cols">
-    <div class="col" style="flex:1.35">
-      <table style="font-size:17px">
-        <tr><th>Case (15 statements each unless stated)</th><th class="n">Held before</th><th class="n">Held now</th></tr>
-        <tr><td>First row dated before the printed period</td><td class="n bad">0/15</td><td class="n good">15/15</td></tr>
-        <tr><td>Last row dated after the printed period</td><td class="n bad">0/15</td><td class="n good">15/15</td></tr>
-        <tr><td>Year typo on the first row</td><td class="n bad">0/15</td><td class="n good">15/15</td></tr>
-        <tr><td>Row out of date order · day/month swapped</td><td class="n">30/30</td><td class="n">30/30</td></tr>
-        <tr><td>Two accounts merged · last page missing · pages swapped</td><td class="n">45/45</td><td class="n">45/45</td></tr>
-        <tr><td><b>Wrong date, in order and inside the period</b></td><td class="n bad">0/15</td><td class="n bad">0/15</td></tr>
-        <tr><td><b>Narration altered</b></td><td class="n bad">0/15</td><td class="n bad">0/15</td></tr>
-        <tr><td>Controls: unaltered statements held by mistake</td><td class="n good">0/30</td><td class="n good">0/30</td></tr>
-      </table>
-    </div>
-    <div class="col" style="flex:0.8">
-      <div class="card blue" style="margin-bottom:10px"><p style="margin:0">The new check compares each row's date with the <b>statement period printed on the file</b>. It changed no result on the locked benchmark.</p></div>
-      <div class="card red" style="margin-bottom:10px"><p style="margin:0"><b>Cannot be verified from the file:</b> a wrong but plausible date inside the period, and narration text. They need the bank's own data, for example via Account Aggregator.</p></div>
-      <p style="font-size:15px; color:#52514e">Separately, 300 injected errors per type: with a running balance every amount, direction, missing-row and duplicate-row error was held; in-order date and narration errors 0%. Without one, two cancelling errors pass.</p>
-    </div>
-  </div>
-  <div class="foot"><span>challenge/SPEC.md (predictions written first) · python -m challenge.run · synthetic, reported apart from the benchmark</span><span>8</span></div>
-  <aside class="notes">Name the two zero rows yourself. The set was designed around known blind spots, so a perfect score on the rest is not a generalisation claim.</aside>
-</section>
-
-<!-- 9 BENCHMARK DESIGN -->
-<section class="slide">
-  <div class="kicker">How the evidence was built</div>
-  <h1>Independent ground truth, unseen layouts, a lock before the run</h1>
-  <div class="cols">
-    <div class="col" style="flex:1.15">
-      <table style="font-size:17px">
-        <tr><th>Choice</th><th>What we did</th></tr>
-        <tr><td>Scope</td><td>Bank-statement transactions: the app offers "Import Bank statement", and the type has strong built-in checks</td></tr>
-        <tr><td>Truth</td><td>The generator builds an exact-decimal ledger first, then renders it with a different library from the parser's</td></tr>
-        <tr><td>Held-out</td><td><b>100 PDFs, 3,931 rows</b>: 4 layouts never used in development, plus fresh seeds of 2 development layouts</td></tr>
-        <tr><td>Cases</td><td>clean, watermark, blank dates, very large amounts, overdraft, damaged text, source row missing / duplicated / altered, image-only</td></tr>
-        <tr><td>Lock</td><td>Truth and code hashes saved before the run; every later change is listed in <span class="mono">bench/LOCK.json</span></td></tr>
-      </table>
-    </div>
-    <div class="col" style="flex:0.85">
-      <img src="../../docs/img/layouts.png" style="width:100%">
-      <p style="font-size:14.5px; color:#52514e">Statements fully correct by layout: simple parser vs full pipeline. A and C were seen in development; E to H were not.</p>
-      <div class="card"><p style="font-size:16px; margin:0">Development score 95%, held-out 87%: the gap is what tuning on your own layouts costs.</p></div>
-    </div>
-  </div>
-  <div class="foot"><span>python -m bench.run_eval --split holdout · docs/RESULTS.md</span><span>9</span></div>
-  <aside class="notes">Offer to rerun it live: it takes a few minutes.</aside>
-</section>
-
 <!-- 10 LIMITS -->
 <section class="slide">
-  <div class="kicker">Limits</div>
-  <h1>What this does not prove</h1>
+  <div class="kicker">Limits &middot; includes a challenge set written down before it was run</div>
+  <h1>What we cannot catch, and what we have not built</h1>
   <div class="cols">
-    <div class="col">
-      <ul style="font-size:19px">
-        <li><b>Seven invented layouts are not real banks.</b> Real-world accuracy is unmeasured. The most useful next test is consented real statements, in shadow mode.</li>
-        <li><b>No OCR.</b> Image-only files (4/100) are held, not read. Password-protected files are held too.</li>
-        <li><b>Review burden:</b> a statement with no printed opening/closing balance is always held (all 16 good files held).</li>
-        <li><b>Blind spots:</b> narration text; a wrong date inside the period and in order; cancelling errors when there is no running balance.</li>
-      </ul>
+    <div class="col" style="flex:1.1">
+      <table style="font-size:16.5px">
+        <tr><th>Wrong but plausible (synthetic)</th><th class="n">Held</th></tr>
+        <tr><td>Date before or after the printed period, or year typo (new check)</td><td class="n good">45/45</td></tr>
+        <tr><td>Date out of order, or day and month swapped</td><td class="n good">30/30</td></tr>
+        <tr><td>Merged accounts, last page missing, pages swapped</td><td class="n good">45/45</td></tr>
+        <tr><td><b>Wrong date, in order and inside the period</b></td><td class="n bad">0/15</td></tr>
+        <tr><td><b>Description altered</b></td><td class="n bad">0/15</td></tr>
+        <tr><td>Unaltered controls held by mistake</td><td class="n good">0/30</td></tr>
+      </table>
+      <p style="font-size:14.5px; color:#52514e; margin-top:8px">The period check was added after the set showed 0/45 without it. The set targets known blind spots, so the full scores are not a generalisation claim.</p>
     </div>
     <div class="col">
-      <ul style="font-size:19px">
-        <li><b>The held-out run found two bugs in our reader.</b> Fixed afterwards: 93/100, but that figure is tuned on the held-out set, so 87 is the headline.</li>
-        <li><b>Repair hid one of them:</b> 13 of 17 auto-corrected files were direction repairs covering it.</li>
-        <li><b>Our first comparison parser was too weak</b> (9/100). We replaced it and disclose both; the replacement was written after seeing that score.</li>
-        <li>Parsing runs in-process: production needs a sandboxed worker with time and memory limits.</li>
+      <ul style="font-size:17.5px">
+        <li><b>Seven invented layouts are not real banks.</b> Real-world accuracy is unmeasured.</li>
+        <li><b>Bank transactions only.</b> Mutual-fund and demat holdings are not built. <span class="tag hyp">HYPOTHESIS</span> units &times; price = value, and section totals, could check them; untested.</li>
+        <li><b>No OCR.</b> Image-only and password-protected files are held.</li>
+        <li><b>No user study.</b> Review results come from scripts.</li>
+        <li><b>Review burden:</b> a statement without printed opening and closing balances is always held.</li>
+        <li>Parsing runs in-process; production needs a sandboxed worker with time and memory limits.</li>
       </ul>
     </div>
   </div>
-  <div class="foot"><span>docs/RESULTS.md · docs/REVIEW_NOTES.md · bench/LOCK.json</span><span>10</span></div>
-  <aside class="notes">Volunteer these. A judge trusts the headline more after hearing the limits from you.</aside>
+  <div class="foot"><span>challenge/SPEC.md &middot; python -m challenge.run &middot; docs/REVIEW_NOTES.md</span><span>10</span></div>
+  <aside class="notes">Name the two zero rows and the missing holdings yourself.</aside>
 </section>
 
 <!-- 11 PILOT -->
 <section class="slide">
-  <div class="kicker">Feasibility and impact</div>
-  <h1>A four-week shadow pilot with two numbers to watch</h1>
+  <div class="kicker">Feasibility and impact &middot; everything on this slide is a proposal to test</div>
+  <h1>Four weeks in shadow mode: one success measure, one guardrail</h1>
   <div class="cols">
-    <div class="col card blue"><h2>1. Wrong imports reaching the dashboard</h2><p>Per 1,000 statement imports, from a human audit of a random sample of files marked ready, against the source PDF.</p><p><span class="tag hyp">TARGET to agree first</span> at most 5 per 1,000, reported with its upper confidence bound.</p></div>
-    <div class="col card green"><h2>2. Review or retry burden</h2><p>Share of imports held for review, split by reason; how many users finish the fix, and how long it takes.</p><p><span class="tag hyp">TARGET to agree first</span> at most 20% held; most fixes under a minute.</p></div>
-    <div class="col card"><h2>How a startup ships it</h2><ol style="font-size:16.5px"><li><b>Week 1:</b> run beside the current importer on consented uploads; users see nothing new.</li><li><b>Weeks 2–3:</b> audit samples; add the bank layouts that fail most.</li><li><b>Week 4:</b> decide against thresholds set in week 0; then A/B the review card.</li></ol></div>
+    <div class="col card blue"><h2>Success: wrong imports marked ready</h2><p style="font-size:16.5px">Per 1,000 imports, from a human audit against the source PDF of random ready files, <b>including human-reviewed ones</b>.</p><p style="font-size:16.5px"><span class="tag hyp">TARGET</span> at most 5 per 1,000. To show that with 95% confidence takes about <b>600 audited files with no error</b>.</p></div>
+    <div class="col card amber"><h2>Guardrail: review burden</h2><p style="font-size:16.5px">Share of imports held, by reason; share of held files finished or abandoned; median time to finish.</p><p style="font-size:16.5px"><span class="tag hyp">TARGET</span> at most 20% held and most fixes under a minute. Stop and revisit if either is missed.</p></div>
+    <div class="col card"><h2>Plan</h2><ol style="font-size:16px"><li><b>Week 0:</b> agree thresholds and consent.</li><li><b>Week 1:</b> run beside the current importer on consented uploads; users see nothing new.</li><li><b>Weeks 2&ndash;3:</b> audit samples; add the layouts that fail most.</li><li><b>Week 4:</b> go or stop; if go, test the review card with real users.</li></ol></div>
   </div>
-  <div class="cols" style="margin-top:18px">
-    <div class="col"><p style="font-size:17.5px"><b>Cost to run:</b> Python and PyMuPDF on a CPU, 10–40 ms median per file across our laptop runs, no API key or GPU. One endpoint returns status, transactions and reasons; output can be shaped like Account Aggregator deposit data (field names are our assumption).</p></div>
-    <div class="col"><p style="font-size:17.5px"><span class="tag hyp">HYPOTHESIS</span> fewer wrong balances in family net worth, fewer "my numbers are wrong" tickets, more users reaching a first verified account. <b>None of this is measured yet</b>, and effort depends on WealthNest's stack, which we have not seen.</p></div>
+  <div class="cols" style="margin-top:16px">
+    <div class="col"><p style="font-size:17px"><b>Could a small team ship it?</b> Python and PyMuPDF on a CPU, no API key or GPU, 10&ndash;40 ms median per file on our laptop. One call returns status, transactions and reasons. Still to build: a sandboxed worker, the app's review screen, support for real layouts.</p></div>
+    <div class="col"><p style="font-size:17px"><span class="tag hyp">HYPOTHESIS</span> <b>What it would move:</b> wrong statements avoided per 1,000 = 1,000 &times; share read wrongly today &times; share of those the checks stop. Both shares are unknown on real files; shadow mode measures them. <i>Illustration with assumed inputs, not an estimate:</i> 5% read wrongly and 90% of those stopped would mean 45 per 1,000.</p></div>
   </div>
-  <div class="foot"><span>docs/PILOT_PLAN.md</span><span>11</span></div>
-  <aside class="notes">Two metrics, thresholds agreed before looking. Do not promise an uplift.</aside>
+  <div class="foot"><span>docs/PILOT_PLAN.md &middot; effort depends on WealthNest's systems, which we have not seen</span><span>11</span></div>
+  <aside class="notes">Success measure, guardrail, stop rule. Do not promise a number.</aside>
 </section>
 
 <!-- 12 REPRODUCE -->
 <section class="slide">
-  <div class="kicker">Reproduce and verify</div>
+  <div class="kicker">Run it and challenge it</div>
   <h1>Everything runs from a clean checkout, without keys</h1>
   <div class="cols">
     <div class="col" style="flex:1.5">
 <pre>git clone https://github.com/Amaan-Khan-09/WealthNest.git
 cd WealthNest
 pip install -r requirements.txt
-streamlit run app/streamlit_app.py          # 90-second demo
+streamlit run app/streamlit_app.py              # 90-second demo
 
-python -m pytest -q                         # tests
-python -m bench.make_fixtures --check       # fixtures match the lock
-python -m bench.run_eval --split holdout    # locked benchmark
-python -m bench.decompose                   # contribution of each part
-python -m challenge.run --label after       # dates, merged, truncated</pre>
+python -m pytest -q                             # tests
+python -m bench.make_fixtures --check           # fixtures match the lock
+python -m bench.run_eval --split holdout        # locked benchmark
+python -m bench.decompose                       # contribution of each part
+python -m bench.resolution_eval --set reserved  # review card, old vs new
+python -m challenge.run --label after           # dates, merged, truncated</pre>
       <p style="margin-top:14px">Repository: <a href="https://github.com/Amaan-Khan-09/WealthNest">github.com/Amaan-Khan-09/WealthNest</a></p>
     </div>
     <div class="col">
       <h2>How to read our claims</h2>
       <ul style="font-size:17px">
-        <li><span class="tag obs">OBSERVED</span> screens from our walkthrough (slides 2 and 4).</li>
-        <li><span class="tag proto">PROTOTYPE</span> every number: synthetic statements only.</li>
+        <li><span class="tag obs">OBSERVED</span> screens from our app walkthrough (slide 2).</li>
+        <li><span class="tag proto">PROTOTYPE</span> every measured number: synthetic statements only.</li>
         <li><span class="tag hyp">HYPOTHESIS</span> family impact, pilot targets, WealthNest internals.</li>
-        <li>Prototype and benchmark use synthetic data only; no real financial data appears here. No parsed result was seen in the app.</li>
       </ul>
-      <div class="card blue" style="margin-top:14px"><p style="margin:0; font-size:19px"><b>Remember us for this:</b> before a statement touches a family's net worth it has to add up, and when it does not, the user sees exactly which line.</p></div>
+      <div class="card blue" style="margin-top:14px"><p style="margin:0; font-size:20px"><b>Remember this:</b> balancing is not the same as being right. Show the user the line, and never pick the answer for them.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Statement Guard · CMR Institute of Technology, Hyderabad</span><span>12</span></div>
+  <div class="foot"><span>Statement Guard &middot; CMR Institute of Technology, Hyderabad</span><span>12</span></div>
   <aside class="notes">End on the blue sentence. Stop talking.</aside>
 </section>
 

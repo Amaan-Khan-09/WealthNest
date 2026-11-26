@@ -4,6 +4,10 @@ Every number below comes from `python -m bench.run_eval` → `python -m bench.re
 (full tables: [`results/RESULTS_TABLES.md`](../results/RESULTS_TABLES.md), per-document outputs:
 `results/per_case_holdout.csv`, `results/eval_holdout.json`). All data is synthetic.
 
+## Review step: separate, later measurement
+The review card was changed after this benchmark. Extraction and checks are unchanged, and the comparison of the old and new card on
+104 files generated after that code was committed is in [`RESOLUTION_RESULTS.md`](RESOLUTION_RESULTS.md).
+
 ## What was measured
 
 | Item | Value |

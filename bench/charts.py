@@ -148,7 +148,7 @@ def architecture() -> None:
     box(xs[3], y1, "3 Validate", "open + cr - dr = close\nrunning-balance chain\ndeclared totals\ndate order, layout bleed")
     box(xs[4], y1, "4 Recover", "bounded, evidence-gated:\nOCR confusables, implied\namount/balance, direction\nevery repair is logged")
     box(xs[5], y1, "5 Route", "READY\nREADY_AUTOFIXED\nNEEDS_REVIEW\nUNSUPPORTED", "#fff6e5", "#eda100")
-    box(xs[4], y2, "6 Reviewer UI", "suspect row + PDF crop\nwhy it was flagged\nedit, then re-validate\nonly a clean result unlocks", "#fdeeee", RED)
+    box(xs[4], y2, "6 Reviewer UI", "line cut from the PDF\nexplanations that fit\nuser types from record,\nor the file stays held", "#fdeeee", RED)
     box(xs[5], y2, "7 Export", "import-ready JSON / CSV\n(AA-shaped) only if READY*\notherwise diagnostics only", "#eaf6f0", "#1baf7a")
     for i in range(5):
         arrow(xs[i] + W + 0.4, y1 + 9, xs[i + 1] - 0.4, y1 + 9)

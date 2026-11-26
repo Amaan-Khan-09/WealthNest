@@ -42,3 +42,13 @@ because the fixtures contain no such edge cases; they are covered by unit tests 
 - No OCR; no sandboxing of the in-process PDF parser; no per-file timeout (worst observed 0.11 s, but a pathological PDF could be slower).
 - Right-hand "balance suffix" forms like `5,000.00-` and multi-line header cells are not parsed (they fail safe into review).
 - Benchmark is synthetic; real bank layouts remain unmeasured.
+
+## Third review round (27 Nov 2026): can the review step produce wrong data?
+
+| Finding | Change | Measured |
+|---|---|---|
+| The review card offered "set this line to the amount the balances imply". With a line missing, accepting it made the file ready and wrong | `resolve.py` and a new card: every passing explanation listed, nothing pre-filled, values typed from the record, "keep held" by default | 104 new files, 56 held with a broken balance: accepting the offer without a record gave 15 ready-and-wrong before, 0 after; with a record 21 correct before, 56 after (scripted) |
+| The new card is slower when no record is available | Kept; reported | 18 files the old suggestion fixed correctly now stay held |
+| A confirmed wrong explanation still passes | Not fixable by arithmetic; reported; pilot audits reviewed imports | 18 of 21 missing-line cases |
+| Messages used Western digit grouping beside Indian grouping | Plain sentences with Indian grouping | browser screenshots |
+

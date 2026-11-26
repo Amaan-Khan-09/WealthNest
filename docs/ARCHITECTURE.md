@@ -12,8 +12,9 @@ flowchart LR
   E --> D2[re-validate]
   D2 --> R{5 Route}
   R -->|READY / READY_AUTOFIXED| X[7 Export]
-  R -->|NEEDS_REVIEW / UNSUPPORTED| U[6 Reviewer UI]
-  U -->|edit| D2
+  R -->|NEEDS_REVIEW / UNSUPPORTED| U[6 Review<br/>evidence, explanations]
+  U -->|typed from the bank record| D2
+  U -->|cannot confirm| H[stays held]
 ```
 
 ## Modules
@@ -27,8 +28,9 @@ flowchart LR
 | `statement_guard/validate.py` | Document- and row-level checks; sets the status |
 | `statement_guard/recover.py` | Bounded repairs; each needs independent evidence and is logged in `Statement.repairs` |
 | `statement_guard/review.py` | Apply a human's edits and re-run the *same* validation |
+| `statement_guard/resolve.py` | For a broken running balance: list every explanation that would pass, apply only what the user chooses and types |
 | `statement_guard/pipeline.py`, `cli.py`, `export.py` | Orchestration, CLI, JSON/CSV/AA-shaped export |
-| `bench/` | Seeded generator, scoring, three-arm evaluation, injection benchmark, lock, report, charts |
+| `bench/` | Seeded generator, scoring, benchmark arms, injection benchmark, lock, review-card comparison, report, charts |
 | `app/streamlit_app.py` | Demo and review UI |
 
 ## Which checks need what
@@ -57,3 +59,13 @@ overridden: that is a source defect and goes to a human. Every repair is listed 
 - **Pure geometry, no model.** Everything is deterministic and explainable in Q&A. An LLM/constrained-model fallback was considered and
   not built: it could not be benchmarked reproducibly without API keys, and the brief's question is about *catching* errors.
 - **Evidence-gated repair vs. recall.** Repairs are conservative: some fixable documents go to review instead.
+
+## Resolving a broken running balance
+
+A wrong amount, a missing line, a wrong printed balance and a repeated line can all appear as the same break. So `resolve.explain()`
+tries each explanation on a copy, reports which would pass every check, and **applies nothing**. The user picks one, types the values from
+their bank record and confirms; `review.apply_table_edits()` then re-runs the same validation and logs the edit. "Keep it held" is the default.
+
+Limit: a user who confirms the wrong explanation with the balancing figure gets a passing, wrong statement. Measured in
+[`RESOLUTION_RESULTS.md`](RESOLUTION_RESULTS.md).
+

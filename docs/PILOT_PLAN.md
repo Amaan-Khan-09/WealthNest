@@ -17,8 +17,19 @@ The benchmark does **not** say how large any of these effects are on real statem
 
 | Metric | Definition | How measured | Suggested threshold (agree before looking) |
 |---|---|---|---|
-| **1. Wrong imports reaching the dashboard** | Imports marked ready whose date, amount or balance differs from the source PDF, per 1,000 statement imports | Human audit of a random, bank-stratified sample of ready imports; report the upper 95% bound | at most 5 per 1,000 |
-| **2. Review or retry burden** | Share of imports held, split by reason; share of held imports the user completes; median time to complete | Product analytics on the review screen (no statement content logged) | at most 20% held; most fixes under a minute |
+| **Success: wrong imports marked ready** | Imports marked ready (including **human-reviewed** ones) whose date, amount or balance differs from the source PDF, per 1,000 statement imports | Human audit of a random, bank-stratified sample of ready imports; report the upper 95% bound | at most 5 per 1,000 |
+| **Guardrail: review burden** | Share of imports held, split by reason; share of held imports finished or abandoned; median time to finish | Product analytics on the review screen (no statement content logged) | at most 20% held; most fixes under a minute |
+
+**Sample size.** If no error is found in `n` audited files, the 95% upper bound on the error rate is about `3 / n`. Showing "at most
+5 per 1,000" therefore needs about **600 audited files with no error**.
+
+**Why human-reviewed imports are audited separately.** In our scripted test, a user who types the balancing figure under the wrong
+explanation still gets a ready, wrong file in 18 of 21 missing-row cases ([`RESOLUTION_RESULTS.md`](RESOLUTION_RESULTS.md)). Only an audit
+of real reviewed imports can say how often people do that. Stop rule: if reviewed imports are wrong more often than the target, remove
+self-correction and keep held files held (or require a second source such as Account Aggregator data).
+
+**What it would move** `[HYPOTHESIS]`: wrong statements avoided per 1,000 = 1,000 × share read wrongly today × share of those the checks stop.
+Both shares are unknown on real statements; shadow mode measures them.
 
 Both are **hypotheses to test**; nothing here estimates their value on real statements.
 

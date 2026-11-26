@@ -10,44 +10,57 @@ pip install -r requirements.txt
 streamlit run app/streamlit_app.py
 ```
 
-Open `http://localhost:8501`. Leave **Pipeline = full_fixed**. All files are synthetic. Rehearse once so the browser is warm.
+Open `http://localhost:8501`. Leave **Pipeline = full_fixed**. All files are synthetic. Rehearse twice so the browser is warm and the typing is quick.
+
+**Keep this beside you** (the "bank record" you will type for the missing line):
+
+| Field | Value |
+|---|---|
+| Money in or out | money in (credit) |
+| Amount | `1,43,554.84` |
+| Date | `2025/05/21` (press Enter) |
+| Description | `NEFT salary` |
 
 ## Script (90 seconds)
 
 | Time | Do | Say |
 |---|---|---|
-| 0:00 | Click **Two statements at once** | "In the app, Bank Accounts offers Import Bank statement, and then shows '2 Statements are being parsed'. Here is what we propose it says when parsing ends: one ready, one held, with the row and the reason." |
-| 0:15 | **Open** the held statement | "Source line, what we read, what the printed balances imply, a ₹1,000 gap." |
-| 0:30 | Tick **I checked this row against the bank's record**, click **Set credit to ₹77,036.78 and run the checks again** | "Software will not choose a number on its own. The user confirms, the same checks run again, the edit is logged." |
-| 0:40 | Click **6 · Plausible but wrong**, set **Pipeline → baseline** | "Why hold anything? This statement is correct, but a simple parser with no checks reads it wrongly and imports it: money out, zero." |
-| 1:00 | **Pipeline → validated** | "Same parser with our checks: held. The balance went down, the reading says money came in." |
-| 1:15 | **Pipeline → full_fixed** | "Our reader gets it right and every row verifies." |
-| 1:25 | Stop | "Before a statement touches a family's net worth it has to add up, and when it does not, you see exactly which line." |
+| 0:00 | Click **1 · Clean statement** | "A normal statement. Every running balance and the totals add up, so it is ready." |
+| 0:10 | Click **Two statements at once** | "The app showed '2 Statements are being parsed'. This is what we propose it says when parsing ends: one ready, one held, with the row and the reason." |
+| 0:18 | **Open** the held file | "Here is the line, cut from the PDF. It says ₹1,172.93 went out, but the balance went up by ₹1.42 lakh." |
+| 0:30 | Point at the yellow box and the two bullets | "Two explanations would each make this add up. Arithmetic cannot choose. Our earlier version offered the first one as a button, and it would have turned this payment into a receipt." |
+| 0:45 | Choose **A transaction is missing just above this line**, then **money in**, type amount, date, description | "The bank record shows a salary on the 21st. I type it; nothing was filled in for me." |
+| 1:05 | Tick **I checked this against the bank's record**, click **Apply and run the checks again** | "Same checks again." |
+| 1:12 | Point at **What changed after your correction** | "26 rows to 27, money in corrected, failed checks 2 to 0, marked human-reviewed, edit logged." |
+| 1:22 | Stop | "If I had typed the other figure under the other explanation, it would also have passed. We measured that: 18 of 21. Balancing is not the same as being right." |
 
-**Say if asked:** sample 6 was chosen to illustrate the failure; the measured rates are on slide 3. The simple parser is ours, not WealthNest's.
+## Fallback if typing fails
+Leave the choice on **I can't confirm it yet: keep it held** and say: "Without the record it stays held. That is the correct outcome."
 
-## Framing sentence about the real app
-"We saw bank-statement import offered and the app's 'being parsed' status. We did not see a parsed result, so everything after that point is our proposal, on synthetic statements."
-
-## Optional extras (only if there is time)
+## Optional extras (Q&A time only)
+- **Why hold anything:** click **6 · Plausible but wrong**, set **Pipeline → baseline** (imported without checks, money out ₹0.00), then **validated** (held), then **full_fixed** (correct). Sample 6 was chosen to illustrate; the simple parser is ours.
+- **2 · Amount does not add up:** the case where the amount explanation is the true one.
 - **4 · Damaged text, repaired:** repairs listed with their evidence.
 - **5 · Scanned image:** `UNSUPPORTED`; no OCR, so no guessing.
-- A statement with no printed opening/closing balance shows a two-field card; wrong typed balances are rejected by the checks.
-- Toggle **Compare with a parser that has no checks** for a side-by-side.
+- **Compare with a parser that has no checks** toggle for a side-by-side.
+
+## Framing sentence about the real app
+"We saw bank-statement import offered and a 'being parsed' status. We did not see a file being chosen or any parsed result, so everything after that point is our proposal, on synthetic statements."
 
 ## Fallback if the live demo fails (30 seconds, screenshots)
-Open these in order (captured from this app in Edge):
-0. `docs/img/demo/00_two_statements.png`: one ready, one held with the reason.
-1. `docs/img/demo/01_clean_ready.png`: clean statement, ready.
-2. `docs/img/demo/02_simple_parser_ready_but_wrong.png`: imported without checks, money out ₹0.00.
-3. `docs/img/demo/03_same_parser_with_checks_held.png`: held, with the source line.
-4. `docs/img/demo/05b_review_card_crop.png`: the ₹1,000 gap and the next step.
-5. `docs/img/demo/06_reviewed_ready.png`: ready after human review.
+Real screenshots of this app, in `docs/img/demo/`, in this order:
+
+1. `01_clean_ready.png`: clean statement, ready.
+2. `02_two_statements.png`: one ready, one held with the reason.
+3. `03_break_card.png`: the line, the gap, two explanations.
+4. `04_record_form.png`: the user types the record.
+5. `05_what_changed.png`: before and after.
+6. `before_1_previous_card.png` and `before_2_previous_ready_wrong.png`: the earlier version making the same file "ready" and wrong.
 
 Command-line fallback:
 ```
+python -m statement_guard.cli fixtures/samples/1_clean_statement.pdf
+python -m statement_guard.cli fixtures/samples/3_missing_row_caught.pdf
 python -m statement_guard.cli fixtures/samples/6_plausible_but_wrong.pdf --mode baseline
-python -m statement_guard.cli fixtures/samples/6_plausible_but_wrong.pdf --mode validated
-python -m statement_guard.cli fixtures/samples/2_amount_mismatch_caught.pdf
 ```
 (Exit code 0 = importable, 2 = held.)

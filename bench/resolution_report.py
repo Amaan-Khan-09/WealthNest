@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ROWS = [("hurried", "Takes whatever the card offers in one action; has no bank record"),
+ROWS = [("hurried", "Has no bank record and accepts whatever the card offers"),
         ("informed", "Has the bank record and uses the card correctly"),
         ("typo", "As above, but one digit of the typed amount is wrong"),
         ("wrong_explanation", "When a row is missing, enters the balancing figure as “this amount is different”")]
@@ -39,7 +39,7 @@ def render(res: dict) -> str:
         f"running balance** ({mix}).",
         "",
         "**Users are scripts, not people.** “Bank record” is the generator's ledger. Both versions get the same files and read them "
-        "with the same extraction code; only the review card differs.",
+        "with the same extraction code; only the review card differs. The demo file (sample 3) was chosen to illustrate and is not counted here.",
         "",
         "Each cell: ready and correct / **ready and wrong** / still held.",
         "",
@@ -73,12 +73,12 @@ def render(res: dict) -> str:
         "## What got better, what got worse, what did not change",
         "",
         f"- **Better:** without a bank record, the previous card could turn {prev_h.get('ready_wrong', 0)} held files into ready "
-        f"files with wrong data in one click. The new card has no one-click action, so it turned {guided_h.get('ready_wrong', 0)}. "
+        f"files with wrong data by accepting the suggestion (one tick, one button). The new card pre-fills nothing and has no accept button, so it turned {guided_h.get('ready_wrong', 0)}. "
         "That follows from the design; it is not evidence about how people behave.",
         f"- **Better:** with the record, correct resolutions went from {o['previous/informed']['balance_break'].get('ready_correct', 0)} "
         f"to {o['guided/informed']['balance_break'].get('ready_correct', 0)} of {n}, because a missing or repeated row can now be "
         "expressed on the card. (Previously it needed the separate table editor, which these scripts do not use.)",
-        f"- **Worse:** the previous one-click action also resolved {prev_h.get('ready_correct', 0)} files **correctly** without a "
+        f"- **Worse:** accepting the previous suggestion also resolved {prev_h.get('ready_correct', 0)} files **correctly** without a "
         f"record. Those now stay held ({guided_h.get('held', 0)} of {n} held for a user with no record). More work in review is the price.",
         f"- **Unchanged limit:** arithmetic cannot tell the explanations apart. A user who types the balancing figure under the wrong "
         f"one still gets a ready, wrong file in {o['guided/wrong_explanation'][miss].get('ready_wrong', 0)} of "
