@@ -191,7 +191,7 @@
     <tr><td>Enters the balancing figure under the wrong explanation</td><td class="n">21 / <span class="bad">18</span> / 17</td><td class="n">35 / <span class="bad">18</span> / 3</td></tr>
   </table>
   <div class="cols" style="margin-top:16px; gap:14px">
-    <div class="col card green"><p style="margin:0; font-size:16.5px"><b>One success</b> (file A_900005, a &#8377;65,853.60 salary line missing): accepting the old suggestion &rarr; ready and wrong. New card with the record &rarr; line added, correct.</p></div>
+    <div class="col card green"><p style="margin:0; font-size:16.5px"><b>One success</b> (file A_src_missing_row_900005, a &#8377;65,853.60 salary): accepting the old suggestion &rarr; ready and wrong. New card with the record &rarr; line added, correct.</p></div>
     <div class="col card red"><p style="margin:0; font-size:16.5px"><b>One miss, same file:</b> type &#8377;70,722.36 as "this line's amount" &rarr; every check passes, ready and wrong. Printed totals stopped only 3 of 21 such cases.</p></div>
     <div class="col card amber"><p style="margin:0; font-size:16.5px"><b>The price:</b> the old suggestion also fixed 18 files correctly without a record. Those now wait. 56/0/0 shows the card <i>can express</i> each fix, not that people will make it.</p></div>
   </div>
@@ -309,7 +309,7 @@
     <div class="col card"><h2>Plan</h2><ol style="font-size:16px"><li><b>Week 0:</b> agree thresholds and consent.</li><li><b>Week 1:</b> run beside the current importer on consented uploads; users see nothing new.</li><li><b>Weeks 2&ndash;3:</b> audit samples; add the layouts that fail most.</li><li><b>Week 4:</b> go or stop; if go, test the review card with real users.</li></ol></div>
   </div>
   <div class="cols" style="margin-top:16px">
-    <div class="col"><p style="font-size:17px"><b>Could a small team ship it?</b> Python and PyMuPDF on a CPU, no API key or GPU, 10&ndash;40 ms median per file on our laptop. One call returns status, transactions and reasons. Still to build: a sandboxed worker, the app's review screen, support for real layouts.</p></div>
+    <div class="col"><p style="font-size:17px"><b>Could a small team ship it?</b> Python and PyMuPDF on a CPU, no API key or GPU, under 50 ms median per file in our laptop runs. One call returns status, transactions and reasons. Still to build: a sandboxed worker, the app's review screen, support for real layouts.</p></div>
     <div class="col"><p style="font-size:17px"><span class="tag hyp">HYPOTHESIS</span> <b>What it would move:</b> wrong statements avoided per 1,000 = 1,000 &times; share read wrongly today &times; share of those the checks stop. Both shares are unknown on real files; shadow mode measures them. <i>Illustration with assumed inputs, not an estimate:</i> 5% read wrongly and 90% of those stopped would mean 45 per 1,000.</p></div>
   </div>
   <div class="foot"><span>docs/PILOT_PLAN.md &middot; effort depends on WealthNest's systems, which we have not seen</span><span>11</span></div>

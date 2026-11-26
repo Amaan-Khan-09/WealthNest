@@ -54,7 +54,7 @@ Both are **hypotheses to test**; nothing here estimates their value on real stat
   **fallback path** for what AA does not deliver. `export.to_aa_like()` emits an illustrative record in that shape so downstream
   de-duplication and net-worth code would not care where a row came from. Field names and the DEBIT/CREDIT enum are **our assumption**;
   verify against ReBIT v2.0.0, and against WealthNest's internal schema, which this project has not seen.
-- Cheap fit: a synchronous function call (10–40 ms median in our runs) behind the upload endpoint, returning `{status, statement, flags}`.
+- Cheap fit: a synchronous function call (median under 50 ms per file in our laptop runs) behind the upload endpoint, returning `{status, statement, flags}`.
   The review screen is the part that needs product design; `app/streamlit_app.py` is a working sketch of it.
 - Security note: the parser runs in-process on untrusted PDFs with size/page/word caps. In production it should run in a sandboxed worker
   with a timeout and memory limit; this prototype does not provide that isolation.

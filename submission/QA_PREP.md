@@ -29,6 +29,8 @@
 
 **What got worse?** Accepting the old suggestion also fixed 18 altered-amount files correctly without any record. Those now stay held. We traded some convenience for not writing guessed numbers into a family's accounts.
 
+**Why 15 wrong for the old card in one row and 18 in another?** The last scripted user also types the two balances for statements that print none, which lets three more files finish. Both rows are the old suggestion being accepted.
+
 **Can your new card still produce wrong data?** Yes. If a line is missing and the user types the balancing figure as "this line's amount", it passes: 18 of 21 cases. Printed totals stopped the other 3. The card shows that figure, so a careless user can copy it, and the confirmation tick is self-declared.
 
 **Why show the figure at all?** It is what the user searches their bank record for. Hiding it is an option worth testing with real users; we have not.
@@ -77,7 +79,7 @@
 **Supported layouts?** Text-layer bank statements with a table of dated rows: separate debit/credit columns, single amount with Dr/Cr or an indicator, with or without a running balance, summary boxes, wrapped descriptions, repeated headers, carry-forward lines, blank repeated dates, watermarks, Indian digit grouping, overdrafts. **Not supported:** scans, password-protected files, multi-account files (held), trailing-minus amounts, multi-line headers (these fail into review).
 
 ## Deployment
-**How would we deploy it?** A function behind the upload endpoint, 10–40 ms median per file across runs on a laptop CPU, no GPU or key. Run it in a sandboxed worker with time and memory limits; the prototype does not isolate parsing. Output can be shaped like Account Aggregator deposit data; field names are our assumption.
+**How would we deploy it?** A function behind the upload endpoint, median under 50 ms per file in all our laptop CPU runs (11–42 ms), no GPU or key. Run it in a sandboxed worker with time and memory limits; the prototype does not isolate parsing. Output can be shaped like Account Aggregator deposit data; field names are our assumption.
 
 **What would it move?** Unknown until measured. Wrong statements avoided per 1,000 = 1,000 × share read wrongly today × share of those the checks stop. Shadow mode measures both shares.
 
