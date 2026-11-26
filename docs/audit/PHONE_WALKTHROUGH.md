@@ -1,5 +1,7 @@
 # Phone audit walkthrough (short)
 
+> **Update 26 Nov 2026:** partial audit done from screenshots (see [`AUDIT_EVIDENCE.md`](AUDIT_EVIDENCE.md)). What remains is the Bank Accounts import check at the end of that file.
+
 Full run sheet: [`AUDIT_HANDOFF.md`](AUDIT_HANDOFF.md). Synthetic files only. Never link a real bank account or upload a real statement.
 
 ## 0. Install

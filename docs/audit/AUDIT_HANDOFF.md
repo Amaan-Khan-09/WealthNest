@@ -1,5 +1,7 @@
 # Live-app audit: handoff (exactly what only you can do)
 
+> **Update 26 Nov 2026:** partial audit done from screenshots (see [`AUDIT_EVIDENCE.md`](AUDIT_EVIDENCE.md)). What remains is the Bank Accounts import check at the end of that file.
+
 **Status (2026-11-25, second attempt): STILL NOT PERFORMED. 0 of 3 in-app observations verified.**
 The assistant has no browser, device or computer-use tool, so it cannot open or operate the mobile app. What it *could* do, and did:
 resolve the official link, confirm the publisher, and read the **public store listings** (labelled `[STORE LISTING]` below: marketing text, **not** in-app observations).

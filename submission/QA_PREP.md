@@ -76,13 +76,16 @@ digit) is itself a signal.
 **13. Mutual-fund/demat statements?**
 Out of scope: they lack the built-in redundancy to self-check. A CAS has per-folio unit/NAV/amount relationships that could carry a similar gate; that is the natural next step.
 
-**14. What did you see in the live app?** `PENDING: answer from your audit.` Do not answer from assumption: say "I observed X; I infer Y" and label which is which.
+**14. What did you see in the live app?** On v3.0.2 on 26 Nov: (1) the Investment tab says "upload your bank statements to get started" while the only link there is Add PAN;
+(2) the "Add account" sheet names no category, offers either Account Aggregator plus statement import or import only, and the investment import submenu I captured listed only the EPF passbook;
+(3) at the mobile-number step NPS and KFintech mutual funds were reported as currently down. I did **not** select a file, so I cannot speak to extraction or review.
+Say "I infer" before any reason. If you complete the 5-minute check in `AUDIT_EVIDENCE.md`, update this answer.
 The only thing verified so far is the *public store listing*, which says users can link accounts or import a CAS, and upload PDFs for PPF/NPS/Sukanya/post-office statements (password-protected ones work), and that
 "statement import shows clearer status messages". Say that this is the listing's claim, not something you tested.
 
-**14b. The app's PDF import seems to be about CAS and scheme statements. Why build for bank statements?**
+**14b. You only saw an EPF passbook option, and the store listing mentions CAS and schemes. Why build for bank statements?**
 Because the case brief's AI sub-track names bank, mutual-fund and demat PDFs, and because bank statements are the type with the strongest built-in checks, which makes the self-check measurable. The approach (reconcile against the
-document's own arithmetic, route doubt to a reviewer with evidence) extends to CAS with different invariants. I would not claim WealthNest accepts bank-statement PDFs until my audit step B shows it.
+document's own arithmetic, route doubt to a reviewer with evidence) extends to CAS with different invariants. The app's own Investment tab asks users to upload bank statements, but I did not see the picker, so I do not claim which bank PDFs it accepts.
 
 **14c. The app supports password-protected PDFs and yours doesn't.**
 Correct, a known gap: encrypted files return `UNSUPPORTED`. A password prompt in the review UI is a small next step; I kept the prototype to files it can read without credentials.

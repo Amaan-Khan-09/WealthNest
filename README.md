@@ -63,15 +63,14 @@ submission/        deck/slides.html (editable)  TeamName_Tech.pdf  unstop_form_d
 
 Things only the team can supply. The package is **not ready to upload** until these are done:
 
-1. **Live-app audit evidence** (30% of the score): **not performed yet, 0 of 3 observations verified.** The assistant cannot operate a mobile app. The official link
-   (`wealthnest.sng.link/D7wl6/n0lh6` → Play `com.wealthnest.app` / App Store `id6757753223`, Tatvartha WealthNest AI Pvt Ltd) is verified. Follow
-   [`docs/audit/PHONE_WALKTHROUGH.md`](docs/audit/PHONE_WALKTHROUGH.md) (short, phone-first) and [`docs/audit/AUDIT_HANDOFF.md`](docs/audit/AUDIT_HANDOFF.md) (exact run sheet and the synthetic files in `fixtures/samples/` and `fixtures/audit/`),
-   then fill [`docs/audit/AUDIT_EVIDENCE.md`](docs/audit/AUDIT_EVIDENCE.md), slide 2 and the form's 100-word observations.
+1. **Finish the live-app audit** (30% of the score): 3 observations are recorded from the 26 Nov screenshots
+   ([`docs/audit/AUDIT_EVIDENCE.md`](docs/audit/AUDIT_EVIDENCE.md)). Still unobserved: bank-statement file selection, extraction and review
+   (5-minute check at the end of that file). The captured session is about 16 minutes; the brief asks for at least 30. Confirm the three observations are accurate.
 2. **Team name and any second member** (slide 1); rename `TeamName_Tech.pdf` accordingly.
 3. **Your individual contribution**: confirm it, then add it to the Q&A notes.
 4. Rebuild the deck (`python submission/deck/build_deck.py`), re-check the PDF, upload on Unstop yourself.
 
-Done: public repo [github.com/Amaan-Khan-09/WealthNest](https://github.com/Amaan-Khan-09/WealthNest); GitHub Actions passed on `a36d0ca`.
+Done: public repo [github.com/Amaan-Khan-09/WealthNest](https://github.com/Amaan-Khan-09/WealthNest); GitHub Actions passed on `661c4d3`.
 
 ## Known limitations
 

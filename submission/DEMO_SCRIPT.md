@@ -1,9 +1,11 @@
 # Demo script (about 4 minutes) and speaker notes
 
-**Framing (say this first).** "This is a *proposed improvement*, shown on synthetic statements. I am not claiming how the live WealthNest
-importer behaves." Once your audit observations exist, replace this with: "In the app I saw X; here is what a self-checking import would do instead."
+**Framing (say this first).** "In the app (v3.0.2) the Investment tab asks users to upload their bank statements, but the only link at that spot is
+Add PAN, and statement import sits inside Add account sheets. I did not get as far as choosing a file, so what follows is a *proposed*
+improvement on synthetic statements. I am not claiming how the live importer behaves after that point."
 
-**Why sample 2 is the demo case (until you have audit evidence):** it is the cleanest picture of the failure that matters for a family importing
+**Why sample 2 stays the demo case after the audit:** the strongest observation shows the app invites bank statements; nothing captured shows how a file is read.
+Sample 2 is it is the cleanest picture of the failure that matters for a family importing
 someone else's statement, a *silently wrong number*, and it shows detection (row 4, 1,000.00 off), evidence (red box on the source page),
 and recovery (edit, re-validate) in one minute. If the audit shows the app rejects PDFs with a generic error, keep sample 2 but lead with
 "say which row"; if it shows no review step, lead with the review card. See the mapping table in `docs/audit/AUDIT_HANDOFF.md`.

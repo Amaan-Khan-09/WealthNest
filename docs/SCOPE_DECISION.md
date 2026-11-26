@@ -3,16 +3,14 @@
 **Decision:** Indian bank-statement PDFs (text layer), extracting opening balance, closing balance and
 transaction rows (date, description, debit, credit, running balance), then reconciling them.
 
-**Status of the evidence behind this choice: PROVISIONAL.** No real WealthNest app observations have been
-supplied yet (see `docs/audit/AUDIT_EVIDENCE.md`). The default scope below is justified from the case brief
-and public facts only. If the live-app audit shows a stronger failure on another statement type (mutual-fund
-CAS, demat holdings), revisit this file *before* building more.
+**Status: kept after a partial app audit (26 Nov 2026, v3.0.2).**
 
-> **Scope risk found on 2026-11-25 (public store listing, not an in-app check):** WealthNest's listing advertises PDF import for **CAS and PPF/NPS/Sukanya/post-office
-> scheme statements**, and *linking* for bank accounts. It never says bank-statement PDFs are accepted. The case brief itself lists "bank, mutual fund, demat" PDFs,
-> so bank statements remain a valid scope for the challenge, but the live-app audit (step B of `docs/audit/AUDIT_HANDOFF.md`) must show whether the app takes them.
-> If it does not, the deck keeps the bank-statement prototype as a *proposed* self-check and states that the same reconciliation idea would need per-type checks for CAS
-> (units × NAV style relationships) and scheme passbooks.
+- **[OBSERVED]** The Investment tab says "upload your bank statements to get started" (`docs/audit/AUDIT_EVIDENCE.md`, observation 1). This supports keeping bank statements.
+- **[OBSERVED]** The one investment "statement import" submenu captured listed only "Import EPF Passbook". The Bank Accounts import path was **not** captured.
+- **[STORE LISTING]** The public listing mentions CAS and PPF/NPS/scheme statement PDFs and does not mention bank-statement PDFs.
+
+**Open risk:** if the Bank Accounts import turns out not to accept bank PDFs, the prototype stays a *proposed* self-check, and a separate, separately measured
+check would be needed for a supported type (see `docs/audit/PHONE_WALKTHROUGH.md`). The locked benchmark is bank-only and stays unchanged.
 
 ## Why bank statements (default)
 

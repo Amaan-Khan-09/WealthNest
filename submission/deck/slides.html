@@ -77,23 +77,52 @@
       <div class="card amber" style="margin-top:12px"><p style="margin:0; font-size:16.5px"><b>Not claimed:</b> how the live WealthNest importer behaves. The "baseline" later in this deck is our own reproduction of a straightforward parser.</p></div>
     </div>
     <div class="col">
-      <h2>What I saw in the live app <span class="pending">PENDING: audit not yet done</span></h2>
-      <div class="card" style="margin-bottom:10px"><span class="tag obs">OBSERVED</span> Observation 1: <span class="pending">screen / step · what I saw · consequence</span></div>
-      <div class="card" style="margin-bottom:10px"><span class="tag obs">OBSERVED</span> Observation 2: <span class="pending">screen / step · what I saw · consequence</span></div>
-      <div class="card"><span class="tag obs">OBSERVED</span> Observation 3: <span class="pending">screen / step · what I saw · consequence</span></div>
-      <div class="card blue" style="margin-top:10px; padding:10px 14px"><p style="font-size:14.5px; margin:0"><span class="tag proto">STORE LISTING</span> Public App Store text, <b>not</b> an in-app observation: "Link your accounts securely, <b>or import your CAS</b>"; "upload the PDF [PPF, NPS, Sukanya, post-office statements]; password-protected ones work too"; "Statement import shows clearer status messages."</p></div>
-      <p style="font-size:15px; color:#6a6962; margin-top:8px">Slots stay empty until filled from a real 30-minute walkthrough with synthetic files. Nothing in this deck claims how the live app behaves. Internal behaviour will be labelled as hypothesis.</p>
+      <h2>Why this matters in WealthNest <span class="tag obs">OBSERVED</span></h2>
+      <div class="card" style="margin-bottom:10px"><p style="font-size:18px; margin:0">Investment tab: "Auto-sync your investments by linking PAN through Account Aggregator, <b>or upload your bank statements</b> to get started."</p></div>
+      <div class="card" style="margin-bottom:10px"><p style="font-size:18px; margin:0">Insurance tab: "<b>Upload your policy documents and we'll pull out the details</b> - cover, premiums, renewals..."</p></div>
+      <p style="font-size:17px">So reading documents is part of what the app offers its users. <span class="tag hyp">HYPOTHESIS</span> a wrong or partial read would carry into family net worth and insights.</p>
+      <p style="font-size:15px; color:#6a6962">What happens after a file is chosen was not observed.</p>
     </div>
   </div>
   <div class="foot"><span>Statement Guard · Product Engineering &amp; AI · Sub-track C</span><span>2</span></div>
   <aside class="notes">Be explicit that observations are pending. When filled: lead with the strongest, quote visible text, say what a family would experience.</aside>
 </section>
 
+
+<!-- LIVE APP AUDIT -->
+<section class="slide">
+  <div class="kicker">Live-app audit · v3.0.2 · phone screenshots, 26 Nov 2026</div>
+  <h1>The app invites a statement upload; the route to it is indirect</h1>
+  <div class="cols" style="gap:26px; margin-top:14px">
+    <div class="col">
+      <img src="../../docs/audit/img/obs1_dashboard_copy.png" style="width:100%; border-radius:8px">
+      <p style="font-size:17px; margin-top:12px"><span class="tag obs">OBSERVED 1</span> The Investment tab says "upload your bank statements to get started". The only link under that message is <b>Add PAN</b>.</p>
+      <p style="font-size:15.5px; color:#52514e"><b>Why it matters:</b> someone holding a parent's PDF statement is told to upload it but is offered no upload action at that spot.</p>
+    </div>
+    <div class="col">
+      <div style="width:76%; margin:0 auto">
+        <img src="../../docs/audit/img/obs2a_sheet_two_options.png" style="width:100%; border:1px solid #e3e2dd; border-radius:8px; margin-bottom:6px">
+        <img src="../../docs/audit/img/obs2b_sheet_import_only.png" style="width:100%; border:1px solid #e3e2dd; border-radius:8px; margin-bottom:6px">
+        <img src="../../docs/audit/img/obs2c_epf_only.png" style="width:100%; border:1px solid #e3e2dd; border-radius:8px">
+      </div>
+      <p style="font-size:17px; margin-top:10px"><span class="tag obs">OBSERVED 2</span> "Add account" names no category and its options differ. Documents appear one tap later; the investment submenu captured listed only <b>Import EPF Passbook</b>.</p>
+      <p style="font-size:15.5px; color:#52514e"><b>Why it matters:</b> the user cannot tell, before tapping on, which family document will be accepted.</p>
+    </div>
+    <div class="col">
+      <img src="../../docs/audit/img/obs3_institutions_down.png" style="width:66%; margin:0 auto; border-radius:8px">
+      <p style="font-size:17px; margin-top:10px"><span class="tag obs">OBSERVED 3</span> At the mobile-number step: three NPS sources and KFintech mutual funds are "<b>currently down</b>".</p>
+      <p style="font-size:15.5px; color:#52514e"><b>Why it matters</b> <span class="tag hyp">INFERENCE</span> when linking is unavailable, a dependable document import is the other way in.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Cropped to remove personal details. <b>Not captured:</b> choosing a file, the extraction result, review or correction. No claim is made about them.</span><span>3</span></div>
+  <aside class="notes">Quote the screen text. Say what was not seen before anyone asks.</aside>
+</section>
+
 <!-- 3 SCOPE -->
 <section class="slide">
   <div class="kicker">Scope: one problem, solved in depth</div>
   <h1>Bank-statement transactions: because they can be checked</h1>
-  <p class="sub">Provisional choice, justified from the brief; to be revisited if the app audit points elsewhere.</p>
+  <p class="sub">Kept after the app audit, because the app asks users to upload bank statements. The bank import screen itself is still to be checked.</p>
   <div class="cols">
     <div class="col">
       <h2>Why this statement type</h2>
@@ -113,7 +142,7 @@
       <p style="font-size:16px; margin-top:10px">Also out: encrypted or &gt;15 MB / &gt;40-page files, multi-account PDFs, MF/demat statements, real bank layouts (all layouts here are invented).</p>
     </div>
   </div>
-  <div class="foot"><span>docs/SCOPE_DECISION.md</span><span>3</span></div>
+  <div class="foot"><span>docs/SCOPE_DECISION.md</span><span>4</span></div>
   <aside class="notes">Pre-empt: why not OCR? Reproducibility and honesty about the failure mode. Why not holdings? Nothing to reconcile against.</aside>
 </section>
 
@@ -127,7 +156,7 @@
     <div class="col"><p style="font-size:16.5px"><b>Recovery is evidence-gated.</b> A repair must be confirmed by the printed balances on both sides, and is logged. A clean-text amount that disagrees is never overridden.</p></div>
     <div class="col"><p style="font-size:16.5px"><b>Unresolved never means ready.</b> A reviewer edit re-runs the same checks; only a clean result unlocks import.</p></div>
   </div>
-  <div class="foot"><span>docs/ARCHITECTURE.md</span><span>4</span></div>
+  <div class="foot"><span>docs/ARCHITECTURE.md</span><span>5</span></div>
   <aside class="notes">Walk left to right in 40 seconds. Stress: status is one of four; nothing is imported unless READY / AUTOFIXED / REVIEWED.</aside>
 </section>
 
@@ -154,7 +183,7 @@
       </div>
     </div>
   </div>
-  <div class="foot"><span>Synthetic scenario; not an observation of the live app. Reproduce: <span class="mono">python -m statement_guard.cli fixtures/samples/2_amount_mismatch_caught.pdf</span></span><span>5</span></div>
+  <div class="foot"><span>Proposed step after statement import. Synthetic scenario; the app's own post-import behaviour was not observed. File: <span class="mono">fixtures/samples/2_amount_mismatch_caught.pdf</span></span><span>6</span></div>
   <aside class="notes">Demo order: sample 1 (clean, READY) → sample 2 (this one) → show red box → fix → READY (human-reviewed). Mention the defect is in the printed statement, so a smarter parser could not have recovered it; only a human can.</aside>
 </section>
 
@@ -177,7 +206,7 @@
       <div class="card amber"><p style="font-size:17.5px; margin:0">Statements that print neither opening nor closing balance are <b>never</b> marked ready: the first row cannot be verified. This costs false alarms (next slides).</p></div>
     </div>
   </div>
-  <div class="foot"><span>python -m bench.injection_eval</span><span>6</span></div>
+  <div class="foot"><span>python -m bench.injection_eval</span><span>7</span></div>
   <aside class="notes">Say the two 0% rows out loud before a judge does. That is the credibility move.</aside>
 </section>
 
@@ -204,8 +233,8 @@
       <p style="font-size:17px; margin-top:12px; color:#52514e"><b>Problem document</b> = wrong extraction, <i>or</i> defective source, <i>or</i> unreadable. Metrics report denominators and Wilson 95% intervals.</p>
     </div>
   </div>
-  <div class="foot"><span>bench/generator.py · bench/make_fixtures.py · bench/lock.py</span><span>7</span></div>
-  <aside class="notes">Say how the baseline was weakened and then replaced (slide 9). Own it before they ask.</aside>
+  <div class="foot"><span>bench/generator.py · bench/make_fixtures.py · bench/lock.py</span><span>8</span></div>
+  <aside class="notes">Say how the baseline was weakened and then replaced (slide 10). Own it before they ask.</aside>
 </section>
 
 <!-- 8 RESULTS -->
@@ -236,7 +265,7 @@
     <div class="card blue col"><div class="big" style="color:#1d5fb0">23 → 56</div><div class="lbl">statements imported straight through <i>and</i> correct, per 100</div></div>
     <div class="card amber col"><div class="big" style="color:#8a5a00">89% → 44%</div><div class="lbl">review rate: checks on the baseline vs the full pipeline</div></div>
   </div>
-  <div class="foot"><span>Generated by bench/report.py · results/RESULTS_TABLES.md</span><span>8</span></div>
+  <div class="foot"><span>Generated by bench/report.py · results/RESULTS_TABLES.md</span><span>9</span></div>
   <aside class="notes">Headline: 0 silent wrong imports out of 28 problem docs; the upper confidence bound is still 12%, so say "no misses observed", not "never".</aside>
 </section>
 
@@ -261,7 +290,7 @@
     </div>
   </div>
   <div class="card green" style="margin-top:10px"><p style="font-size:16.5px; margin:0"><b>After an end-to-end code review</b> (fail-safe on corrupt PDFs, CSV-injection guard, two <span class="mono">full_fixed</span> parser fixes) the benchmark was re-run: <b>0 differences across 780 case-and-arm results</b>. The two parser fixes are covered by unit tests because the locked benchmark contains no such cases.</p></div>
-  <div class="foot"><span>docs/RESULTS.md · docs/REVIEW_NOTES.md · bench/LOCK.json (post_lock_changes)</span><span>9</span></div>
+  <div class="foot"><span>docs/RESULTS.md · docs/REVIEW_NOTES.md · bench/LOCK.json (post_lock_changes)</span><span>10</span></div>
   <aside class="notes">Likely follow-up: "isn't 3b cheating?" Answer: yes it is tuned on the holdout, which is why headline = locked; 3b only shows the bugs were real.</aside>
 </section>
 
@@ -298,7 +327,7 @@
       </ol>
     </div>
   </div>
-  <div class="foot"><span>docs/PILOT_PLAN.md</span><span>10</span></div>
+  <div class="foot"><span>docs/PILOT_PLAN.md</span><span>11</span></div>
   <aside class="notes">Be ready for: "what would you build next?" → OCR with the same validation gate; per-bank layout learning; sandboxing.</aside>
 </section>
 
@@ -316,19 +345,19 @@ python -m bench.injection_eval            # validator-only benchmark
 python -m bench.report                    # tables from the run
 streamlit run app/streamlit_app.py        # demo and review flow
 python -m statement_guard.cli fixtures/samples/2_amount_mismatch_caught.pdf</pre>
-      <p style="margin-top:14px">Repository: <a href="https://github.com/Amaan-Khan-09/WealthNest">github.com/Amaan-Khan-09/WealthNest</a> (public) · CI: GitHub Actions <b>passed</b> on commit <span class="mono">a36d0ca</span> (61 tests + fixture-lock check) · Demo script and Q&amp;A prep are in <span class="mono">submission/</span>.</p>
+      <p style="margin-top:14px">Repository: <a href="https://github.com/Amaan-Khan-09/WealthNest">github.com/Amaan-Khan-09/WealthNest</a> (public) · CI: GitHub Actions <b>passed</b> on commit <span class="mono">661c4d3</span> (tests and fixture-lock steps) · Demo script and Q&amp;A prep are in <span class="mono">submission/</span>.</p>
     </div>
     <div class="col" style="flex:1">
       <h2>What was and was not claimed</h2>
       <ul style="font-size:16.5px">
         <li><span class="tag proto">PROTOTYPE</span> every number here: synthetic fixtures only.</li>
-        <li><span class="tag obs">OBSERVED</span> live-app findings: <span class="pending">PENDING</span></li>
+        <li><span class="tag obs">OBSERVED</span> three app findings (slide 3). Not observed: file selection, extraction, review.</li>
         <li><span class="tag hyp">HYPOTHESIS</span> product impact; WealthNest internals.</li>
         <li>No real statement, account or WealthNest data was used or uploaded.</li>
       </ul>
     </div>
   </div>
-  <div class="foot"><span>Statement Guard · CMR Institute of Technology, Hyderabad</span><span>11</span></div>
+  <div class="foot"><span>Statement Guard · CMR Institute of Technology, Hyderabad</span><span>12</span></div>
   <aside class="notes">Close on: the prototype's value is the stop-and-show-why behaviour, plus an honest benchmark.</aside>
 </section>
 

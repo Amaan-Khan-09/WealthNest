@@ -1,51 +1,68 @@
-# App audit evidence: PENDING (needs Mohammed Amaan Khan)
+# App audit evidence
 
-> **Attempt log.** 2026-11-25 (attempt 2): official link `wealthnest.sng.link/D7wl6/n0lh6` resolved and verified (Play: com.wealthnest.app; App Store: id6757753223; publisher Tatvartha WealthNest AI Pvt Ltd, SEBI INA000022464). Still **no in-app observations**: the assistant cannot operate a mobile app. Public store-listing text is recorded below as `[STORE LISTING]`, never as an observation.
->
-> Attempt 1: audit requested; **not performed**. Blockers: the assistant had no browser/device/computer-use tool, and no verified
-> official app link was available (brief placeholder `{{App link}}`; web search found only a Product Hunt page for WealthNest.ai and unrelated
-> apps with similar names). **Zero observations verified.** See [`AUDIT_HANDOFF.md`](AUDIT_HANDOFF.md) for the exact run sheet and files.
+**Status: 3 observations recorded from the team member's own use of the app. File selection, extraction, and review were NOT observed.**
 
-> Nothing in this file is evidence yet. Every row below is an empty slot. The deck and the Unstop form must
-> not claim anything about the live app until these are filled with things you actually saw.
-> Label each: **[OBSERVED]** (you saw it), **[HYPOTHESIS]** (you infer how it works internally),
-> **[PROTOTYPE]** (measured by this repo on synthetic data).
+Source: 50 phone screenshots captured by Mohammed Amaan Khan and shared on 26 Nov 2026 as a single PDF. The raw PDF contains personal
+details (including a phone number) and is **deliberately not in this repository**. Only the sanitized crops in `img/` are included.
+The assistant did not operate the app; it read the screenshots. "Page N" refers to the page in that private PDF.
 
-## [STORE LISTING] public claims to check in the app (not observations, not usable in the 100-word form)
-- "Link your accounts securely, or import your CAS." (App Store, get started in 3 steps)
-- v3.0.2, 17 Nov: "Import your PPF, NPS, Sukanya, Senior Citizen and post office scheme statements. Just upload the PDF; password-protected ones work too."
-- v2.0.38, 18 Oct: "Statement import shows clearer status messages."; v2.0.35: "Statement import fixes, plus clearer import status messages."
-- v2.0.26, 1 Sept: CAS import lets you "pick exactly which asset types to bring in."
-- Inference (hypothesis): PDF import targets CAS and scheme statements; bank accounts are *linked*. Whether a bank-statement PDF is accepted is **unverified**: see step B in `AUDIT_HANDOFF.md`.
+## Metadata
+| Item | Value |
+|---|---|
+| Date / time on screen | 26 Nov 2026, about 8:34 to 8:50 (about 16 minutes captured; the brief asks for at least 30 minutes of use) |
+| App version | v3.0.2 (side menu, page 17) |
+| Sign-in | Google; PAN step skipped ("I'll do it later"); money-personality questionnaire completed |
+| Files imported | none |
+| Accounts linked | none observed |
 
-## Audit metadata (fill in)
-- Date of audit: `PENDING`
-- App version / platform: `PENDING`
-- Demo mode available? `PENDING (the brief marks this "to confirm")`
-- Files used for import (synthetic only): `PENDING`
-- Time spent in app (brief asks ≥ 30 min): `PENDING`
+## [OBSERVED] Observations used in the deck and form
 
-## Observations
+### 1. The app asks for bank statements; the message has no upload action
+- **Path:** Investment tab, header (pages 10-13, 42).
+- **On screen:** "Auto-sync your investments by linking PAN through Account Aggregator, or upload your bank statements to get started." The only link under it is "Add PAN".
+- **Where import appears instead:** an "Add account" sheet with "Add via statement import" (pages 30-40).
+- **Why it matters:** someone holding a family member's PDF statement is told to upload it but gets no upload action at that spot.
+- **Crop:** `img/obs1_dashboard_copy.png`
 
-| # | Screen / step | What you saw (verbatim) | Consequence for a family with several accounts | Evidence (screenshot file, blurred) | Label |
-|---|---|---|---|---|---|
-| 1 | `PENDING` | `PENDING` | `PENDING` | `PENDING` | `PENDING` |
-| 2 | `PENDING` | `PENDING` | `PENDING` | `PENDING` | `PENDING` |
-| 3 | `PENDING` | `PENDING` | `PENDING` | `PENDING` | `PENDING` |
+### 2. "Add account" names no category and offers different options
+- **Path:** Investment tab, "Add account" sheet (pages 30-40).
+- **On screen:** title "Add account" only. Some captures show "Add via account aggregator" and "Add via statement import" (pages 30, 33, 35, 37); others only "Add via statement import" (pages 31, 39, 40). One "Add via statement import" submenu was captured: it listed only "Import EPF Passbook" (page 34). On the Insurance tab, the "Import insurance policy" sheet lists "Import general insurance" or "Import life insurance" (pages 43-45).
+- **Why it matters:** the sheet does not say which documents will be accepted until a further tap.
+- **Not known:** which category row opened which sheet (the taps are not shown). **Do not state it.**
+- **Crops:** `img/obs2a_sheet_two_options.png`, `img/obs2b_sheet_import_only.png`, `img/obs2c_epf_only.png`
 
-## Provisional problem statement (to be confirmed or replaced by the audit)
+### 3. Some sources are reported down at the linking step
+- **Path:** onboarding, "Enter mobile number" (page 8).
+- **On screen:** "Some financial institutions and accounts aren't supported currently." and "Following Financial Institutions are currently down and will be operational shortly: Nps - CAMS, Mutual Funds - KFintech, Nps - KFintech, Nps - Protean".
+- **Why it matters (inference):** when linking is unavailable, document import is the other way in. The outage was a snapshot in time.
+- **Crop:** `img/obs3_institutions_down.png`
 
-> A family imports several statements. If one import silently contains a wrong or missing transaction, the
-> family-level net worth and every insight built on it is wrong, and nothing tells the user. The prototype asks:
-> *can a statement be checked against itself, so that doubtful extractions are stopped and shown to a reviewer
-> with evidence, instead of being imported quietly?*
+## [OBSERVED] Supporting text
+- Insurance tab: "Upload your policy documents and we'll pull out the details - cover, premiums, renewals, so you can spot the gaps and get Smart Insights" (page 14).
+- Skipping PAN: "We need your PAN to fetch your financial details ... you can always link your PAN later from the dashboard." (page 7).
+- Linking flow states PAN, date of birth and mobile number, then Account Aggregator consent (pages 6, 38).
 
-Claims that **need your evidence** before they go in the deck:
-1. That WealthNest's import flow accepts statement PDFs at all (vs. only AA / other imports).
-2. What the app shows when an import is partial or wrong.
-3. Whether users can inspect or correct extracted rows.
-4. Anything about which statement types users actually import.
+## [OBSERVED] Other things seen, outside this sub-track (not used in the deck)
+- "Refer a friend: Rs 50 each, Diwali offer, till 15 Nov" was still shown on 26 Nov (pages 17, 50).
+- "Add Vehicle" says to "choose the family member it belongs to", but no member selector is visible (page 41). [HYPOTHESIS] it may be hidden because only one member exists.
+- The PAN field's example text is barely legible on the white field (pages 6, 38).
+- On "Insurance Services", the capture after "Claim your free consultation" shows "Thank you for your interest! Our expert will contact you soon." (pages 46-47). No confirmation step appears between the two captures.
 
-## What the deck says while this is pending
-Slide 2 shows `[PENDING: app evidence]` markers, and the prototype is framed as "tested on our own reproduction of
-a straightforward parser; live-app behaviour not claimed".
+## NOT observed (no claim may be made about these)
+- Whether bank statement PDFs can actually be selected, or which formats or banks are accepted
+- File picker, upload progress, success or error messages
+- Whether extracted rows can be seen, whether doubtful values are flagged, correction or retry
+- Duplicate re-import behaviour, effect on family net worth
+
+## [HYPOTHESIS]
+- The bank-statement option probably sits behind the "Bank Accounts" row. Unverified.
+- A wrong or partial read of a document would carry into family net worth and Smart Insights.
+
+## [STORE LISTING] public claims, kept separate (not observations, never in the form)
+- "Link your accounts securely, or import your CAS."
+- v3.0.2 notes: "Import your PPF, NPS, Sukanya, Senior Citizen and post office scheme statements. Just upload the PDF; password-protected ones work too."
+- "Statement import shows clearer status messages."
+
+## One check that would settle the scope (about 5 minutes)
+1. Investment tab → **+** beside **Bank Accounts** → **Add via statement import** → screenshot the list of document types.
+2. If a bank statement is offered, select `2_amount_mismatch_caught.pdf` (link in `PHONE_WALKTHROUGH.md`) and screenshot every screen to the result, including any review or error message.
