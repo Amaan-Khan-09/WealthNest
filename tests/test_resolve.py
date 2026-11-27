@@ -8,7 +8,7 @@ from bench.generator import make_fixture
 from statement_guard.models import Status, Statement, Txn
 from statement_guard.pipeline import process
 from statement_guard.resolve import (AMOUNT, BALANCE, DUPLICATE, MISSING, apply_amount, apply_balance, apply_missing_row,
-                                     apply_remove, explain, read_break)
+                                     apply_remove, confirm_previous, explain, read_break)
 from statement_guard.validate import validate
 
 D = Decimal
@@ -101,3 +101,24 @@ def test_non_balance_flags_have_no_break_explanations():
     _, st, _, _ = held("A", 120217, "src_missing_row")
     other = next(f for f in st.errors() if f.code != "balance_break")
     assert explain(st, other) == [] and read_break(st, other) is None
+
+
+def test_previous_line_from_the_record_rejects_the_wrong_explanation_and_accepts_the_true_one():
+    fx, st, flag, ex = held("A", 120217, "src_missing_row")
+    gone = fx.truth["source_defect"]["removed"]
+    i = flag.row_idx
+    wrong = apply_amount(st, i, ex[AMOUNT].direction, ex[AMOUNT].amount)
+    with pytest.raises(ValueError) as err:
+        confirm_previous(wrong, i, D(gone["credit"]))        # the record shows the salary just before the payment
+    assert "142" not in str(err.value) and "143" not in str(err.value)
+    right = apply_missing_row(st, i, date.fromisoformat(gone["date"]), "x", "credit", D(gone["credit"]))
+    confirm_previous(right, i + 1, D(gone["credit"]))
+
+
+def test_copying_the_previous_line_from_the_statement_defeats_the_check():
+    """Stated limit: the fact has to come from the record."""
+    _, st, flag, ex = held("A", 120217, "src_missing_row")
+    i = flag.row_idx
+    above = st.txns[i - 1]
+    wrong = apply_amount(st, i, ex[AMOUNT].direction, ex[AMOUNT].amount)
+    confirm_previous(wrong, i, above.debit if above.debit is not None else above.credit)

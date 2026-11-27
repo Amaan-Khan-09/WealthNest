@@ -19,7 +19,7 @@ from statement_guard.models import Status  # noqa: E402
 from statement_guard.money import fmt_indian  # noqa: E402
 from statement_guard.pipeline import MODES, process  # noqa: E402
 from statement_guard.resolve import (AMOUNT, BALANCE, DUPLICATE, MISSING, apply_amount, apply_balance,  # noqa: E402
-                                     apply_missing_row, apply_remove, explain, read_break)
+                                     apply_missing_row, apply_remove, confirm_previous, explain, read_break)
 from statement_guard.review import apply_table_edits, table_rows  # noqa: E402
 
 SAMPLES = ROOT / "fixtures" / "samples"
@@ -174,6 +174,15 @@ def break_card(stmt, flag) -> None:
             description = st.text_input("Description", value="", key=f"desc_{rev}")
         if choice == BALANCE:
             text = money_input("Correct balance on this line", f"bal_{rev}")
+        before_text, nothing_before = "", False
+        if choice in (AMOUNT, MISSING):
+            st.markdown("**One more fact, from your bank record (not from the picture above)**")
+            what = f"{t.date:%d %b} · {t.description[:40]}" if t.date else t.description[:40]
+            st.text(f"Find this transaction in your record: {what}")
+            if i == 0:
+                nothing_before = st.checkbox("My record shows no earlier transaction in this period", key=f"none_{rev}")
+            if not nothing_before:
+                before_text = money_input("Amount of the transaction just before it", f"prev_{rev}")
         ok = st.checkbox("I checked this against the bank's record", key=f"ok_{rev}")
         if st.button("Apply and run the checks again", type="primary", disabled=not ok, key="apply_fix"):
             try:
@@ -183,8 +192,10 @@ def break_card(stmt, flag) -> None:
                     raise ValueError("enter the date of the missing transaction")
                 if choice == AMOUNT:
                     new = apply_amount(stmt, i, side, parse_money(text))
+                    confirm_previous(new, i, None if nothing_before else parse_money(before_text))
                 elif choice == MISSING:
                     new = apply_missing_row(stmt, i, when, description or "(added by reviewer)", side, parse_money(text))
+                    confirm_previous(new, i + 1, None if nothing_before else parse_money(before_text))
                 elif choice == BALANCE:
                     new = apply_balance(stmt, i, parse_money(text))
                 else:

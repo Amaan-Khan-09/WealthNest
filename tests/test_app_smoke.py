@@ -78,6 +78,9 @@ def test_ninety_second_demo_path():
     assert any(m.label == "Money out (as read)" and m.value == "\u20b95,05,372.51" for m in at.metric)
 
 
+BEFORE = "Amount of the transaction just before it"
+
+
 def choose(at, label, value):
     next(r for r in at.radio if r.label == label).set_value(value).run()
 
@@ -94,6 +97,8 @@ def test_review_card_prefills_nothing_and_needs_confirmation():
     assert next(b for b in at.button if b.key == "apply_fix").disabled
     choose(at, "Money in or out?", "credit")
     next(t for t in at.text_input if t.label == "Amount").input("77,036.78").run()
+    prev = at.session_state["stmt"].txns[2]
+    next(t for t in at.text_input if t.label == BEFORE).input(str(prev.debit or prev.credit)).run()
     next(c for c in at.checkbox if "bank" in c.label).check().run()
     next(b for b in at.button if b.key == "apply_fix").click().run()
     assert not at.exception
@@ -111,11 +116,25 @@ def test_review_card_offers_both_explanations_for_the_missing_salary_and_applies
     choose(at, "Money in or out?", "credit")
     next(t for t in at.text_input if t.label == "Amount").input("1,43,554.84").run()
     at.date_input[0].set_value(date(2025, 5, 21)).run()
+    next(t for t in at.text_input if t.label == BEFORE).input("1,43,554.84").run()
     next(c for c in at.checkbox if "bank" in c.label).check().run()
     next(b for b in at.button if b.key == "apply_fix").click().run()
     assert not at.exception
     assert "human-reviewed" in banner_text(at)
     assert any("What changed" in m.value for m in at.markdown)
+
+
+def test_wrong_explanation_is_refused_when_the_record_shows_another_line_before():
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    at.sidebar.button[3].click().run()
+    choose(at, "What the record shows", "amount")
+    choose(at, "Money in or out?", "credit")
+    next(t for t in at.text_input if t.label == "Amount").input("1,42,381.91").run()
+    next(t for t in at.text_input if t.label == BEFORE).input("1,43,554.84").run()
+    next(c for c in at.checkbox if "bank" in c.label).check().run()
+    next(b for b in at.button if b.key == "apply_fix").click().run()
+    assert not at.exception and "NEEDS REVIEW" in banner_text(at)
+    assert any("does not fit this explanation" in e.value for e in at.error)
 
 
 def test_incomplete_correction_shows_an_error_and_stays_held():

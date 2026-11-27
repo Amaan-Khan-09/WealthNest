@@ -112,6 +112,18 @@ def _check(direction: str, amount: Decimal) -> None:
         raise ValueError("amount must be a positive number")
 
 
+# ----------------------------------------------------------------------------- one independent fact from the record
+def confirm_previous(corrected: Statement, line: int, amount: Decimal | None) -> None:
+    """`line` is where the highlighted transaction sits after the correction. `amount` is what the user's bank record
+    shows immediately before it (None: the record shows nothing before it). Raises if the correction implies something
+    else. The message never reveals the expected value. Copying the value from the statement defeats this check."""
+    before = corrected.txns[line - 1] if line > 0 else None
+    implied = None if before is None else (before.debit if before.debit is not None else before.credit)
+    if amount != implied:
+        raise ValueError("the transaction your record shows just before this one does not fit this explanation; "
+                         "check which explanation is true, or keep the file held")
+
+
 # ----------------------------------------------------------------------------- listing explanations
 def explain(stmt: Statement, flag: Flag) -> list[Explanation]:
     b = read_break(stmt, flag)
