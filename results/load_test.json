@@ -1,0 +1,22 @@
+{
+ "machine": "Windows 11, Intel64 Family 6 Model 186 Stepping 3, GenuineIntel, Python 3.14.6",
+ "in_process": {
+  "runs": 468,
+  "files_per_second_one_core": 20.9,
+  "ms_median": 48.0,
+  "ms_p95": 73.8,
+  "ms_max": 150.9
+ },
+ "isolated_new_process_per_file": {
+  "runs": 20,
+  "ms_median": 1479,
+  "ms_max": 1689
+ },
+ "long_statement": {
+  "rows": 1200,
+  "pages": 34,
+  "status": "READY",
+  "ms": 1238
+ },
+ "peak_memory_mb_parent_process": 90
+}

@@ -6,3 +6,4 @@ __pycache__/
 *.log
 results/run_*.log
 submission/deck/preview/
+user_test/
