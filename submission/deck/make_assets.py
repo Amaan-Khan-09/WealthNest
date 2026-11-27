@@ -11,7 +11,7 @@ CROPS = {  # name: (source, (left, top, right, bottom))
     "before_button": ("before_1_previous_card", (8, 262, 832, 616)),
     "before_ready": ("before_2_previous_ready_wrong", (78, 196, 920, 552)),
     "card_evidence": ("03_break_card", (8, 12, 832, 700)),
-    "record_form": ("04_record_form", (8, 4, 832, 560)),
+    "record_question": ("04_record_form", (8, 468, 832, 668)),
     "what_changed": ("05_what_changed", (0, 250, 840, 565)),
 }
 

@@ -52,3 +52,12 @@ because the fixtures contain no such edge cases; they are covered by unit tests 
 | A confirmed wrong explanation still passes | Not fixable by arithmetic; reported; pilot audits reviewed imports | 18 of 21 missing-line cases |
 | Messages used Western digit grouping beside Indian grouping | Plain sentences with Indian grouping | browser screenshots |
 
+## Fourth round (27 Nov 2026): the three largest gaps
+
+| Gap | Change | Measured / status |
+|---|---|---|
+| A confirmed wrong explanation passed | Card asks what the record shows just before the line (pre-registered) | second reserved set: 20 wrong → 0 if read from the record; still 20 if copied from the screen |
+| Feasibility claims rested on small-file timings | `isolated.py` (time limit), `bench/load_test.py` | `results/load_test.json`; a first version of the worker re-ran the host program and was replaced after the test suite caught it |
+| No evidence from people | `submission/USER_TEST.md` and task generator | **not run** |
+| App audit stops before file selection | `docs/audit/PHONE_RUN_SHEET.md` | **not run**: needs the phone |
+

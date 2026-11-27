@@ -66,6 +66,12 @@ A wrong amount, a missing line, a wrong printed balance and a repeated line can 
 tries each explanation on a copy, reports which would pass every check, and **applies nothing**. The user picks one, types the values from
 their bank record and confirms; `review.apply_table_edits()` then re-runs the same validation and logs the edit. "Keep it held" is the default.
 
-Limit: a user who confirms the wrong explanation with the balancing figure gets a passing, wrong statement. Measured in
-[`RESOLUTION_RESULTS.md`](RESOLUTION_RESULTS.md).
+For an altered amount or a missing line, `resolve.confirm_previous()` also requires the amount the bank record shows just before the
+highlighted transaction. Limit: a user who picks the wrong explanation and copies that answer from the screen still gets a passing,
+wrong statement. Measured in [`RESOLUTION_V2_RESULTS.md`](RESOLUTION_V2_RESULTS.md).
+
+## Isolated parsing
+
+`isolated.process_isolated()` runs the pipeline in a fresh interpreter with a time limit (memory cap on Linux only). A hang or crash
+comes back `UNSUPPORTED`. It is not a security sandbox, and the demo app does not use it. Cost on one laptop: about 1.5 s per file.
 

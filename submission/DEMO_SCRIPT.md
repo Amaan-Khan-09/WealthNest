@@ -20,6 +20,7 @@ Open `http://localhost:8501`. Leave **Pipeline = full_fixed**. All files are syn
 | Amount | `1,43,554.84` |
 | Date | `2025/05/21` (press Enter) |
 | Description | `NEFT salary` |
+| Amount of the transaction just before the red line | `1,43,554.84` |
 
 ## Script (90 seconds)
 
@@ -29,10 +30,10 @@ Open `http://localhost:8501`. Leave **Pipeline = full_fixed**. All files are syn
 | 0:10 | Click **Two statements at once** | "The app showed '2 Statements are being parsed'. This is what we propose it says when parsing ends: one ready, one held, with the row and the reason." |
 | 0:18 | **Open** the held file | "Here is the line, cut from the PDF. It says ₹1,172.93 went out, but the balance went up by ₹1.42 lakh." |
 | 0:30 | Point at the yellow box and the two bullets | "Two explanations would each make this add up. Arithmetic cannot choose. Our earlier version offered the first one as a button, and it would have turned this payment into a receipt." |
-| 0:45 | Choose **A transaction is missing just above this line**, then **money in**, type amount, date, description | "The bank record shows a salary on the 21st. I type it; nothing was filled in for me." |
+| 0:45 | Choose **A transaction is missing just above this line**, then **money in**, type amount, date, description, and the **amount just before it** | "The record shows a salary on the 21st. I type it. It also asks what my record shows just before this line; if I had chosen the wrong explanation, this would not fit." |
 | 1:05 | Tick **I checked this against the bank's record**, click **Apply and run the checks again** | "Same checks again." |
 | 1:12 | Point at **What changed after your correction** | "26 rows to 27, money in corrected, failed checks 2 to 0, marked human-reviewed, edit logged." |
-| 1:22 | Stop | "If I had typed the other figure under the other explanation, it would also have passed. We measured that: 18 of 21. Balancing is not the same as being right." |
+| 1:22 | Stop | "If I copy that answer from the screen instead of my record, a wrong choice still passes: 20 of 21. Balancing is not the same as being right." |
 
 ## Fallback if typing fails
 Leave the choice on **I can't confirm it yet: keep it held** and say: "Without the record it stays held. That is the correct outcome."

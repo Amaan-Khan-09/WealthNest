@@ -54,8 +54,8 @@
   <p style="font-size:23px; max-width:1130px"><b>Balancing is not the same as being right.</b> We read a bank-statement PDF, hold it when its own numbers disagree, show the line, and never pick the answer for the user.</p>
   <div class="cols" style="margin-top:18px">
     <div class="card blue col"><div class="big" style="color:#1d5fb0">68/68 &rarr; 0</div><div class="lbl">wrong readings marked ready, once checks are added to the same simple parser (100 locked statements)</div></div>
-    <div class="card green col"><div class="big" style="color:#1b7a57">15 &rarr; 0</div><div class="lbl">of 56 held files made &ldquo;ready&rdquo; but wrong by accepting the review suggestion: our earlier card vs the new one (scripted user, 104 new files)</div></div>
-    <div class="card amber col"><div class="big" style="color:#8a5a00">18 of 21</div><div class="lbl">missing-line files still go wrong if a user types the balancing figure under the wrong explanation. Arithmetic cannot stop that.</div></div>
+    <div class="card green col"><div class="big" style="color:#1b7a57">17 &rarr; 0</div><div class="lbl">of 58 held files made &ldquo;ready&rdquo; but wrong by accepting the review suggestion: our earlier card vs the new one (scripted user, 104 new files)</div></div>
+    <div class="card amber col"><div class="big" style="color:#8a5a00">20 of 21</div><div class="lbl">missing-line files still go wrong if a user picks the wrong explanation and copies our new record question from the screen instead of the bank record.</div></div>
   </div>
   <div style="margin-top:24px; display:grid; grid-template-columns:150px 1fr; row-gap:6px; font-size:18px; max-width:1100px">
     <div style="color:#52514e">Team name</div><div><span class="pending">PENDING: team name</span></div>
@@ -149,9 +149,9 @@
   <div class="cols" style="margin-top:16px; gap:14px">
     <div class="col card red" style="flex:1.35"><p style="margin:0; font-size:17px"><b>What really happened:</b> a <b>&#8377;1,43,554.84 salary line is missing</b>. The repair turned the next line, a &#8377;1,172.93 streaming payment, into a <b>&#8377;1,42,381.91 receipt</b>. Every check passes and the closing balance is right, yet money in and money out are each short by &#8377;1,172.93 and the salary is gone.</p></div>
     <div class="col card amber"><p style="margin:0; font-size:17px"><b>Why arithmetic cannot catch it:</b> a wrong amount and a missing line can break the running balance in exactly the same way.</p></div>
-    <div class="col card"><p style="margin:0; font-size:17px"><b>How often:</b> on 104 new files, accepting the suggestion made <b>15 of 56</b> held files ready and wrong. All 15 had a missing line.</p></div>
+    <div class="col card"><p style="margin:0; font-size:17px"><b>How often:</b> on 104 new files, accepting the suggestion made <b>17 of 58</b> held files ready and wrong. All 17 had a missing line.</p></div>
   </div>
-  <div class="foot"><span>Real screenshots of our app at commit 0e820ec &middot; fixtures/samples/3_missing_row_caught.pdf, a file chosen to illustrate</span><span>4</span></div>
+  <div class="foot"><span>Real screenshots of our earlier app (commit 0e820ec) &middot; fixtures/samples/3_missing_row_caught.pdf, a file chosen to illustrate</span><span>4</span></div>
   <aside class="notes">Say "this was our bug; we found it and measured it". This is the moment the panel should remember.</aside>
 </section>
 
@@ -164,14 +164,15 @@
       <img class="shot" src="../../docs/img/deck/card_evidence.png" style="width:585px">
     </div>
     <div class="col">
-      <ol style="font-size:16.5px; margin-top:0">
+      <ol style="font-size:15.5px; margin-top:0">
         <li><b>Evidence:</b> the line cut from the PDF, what was read from it, and the gap.</li>
         <li><b>Explanations:</b> each is tried and re-checked. Here two would pass.</li>
-        <li><b>Record:</b> the user picks one and types the values from the bank's record, or leaves the file held (the default).</li>
+        <li><b>Record:</b> the user picks one and types the values, or leaves the file held (the default).</li>
+        <li><b>One more fact:</b> what the record shows just before this line. If it does not fit the explanation, nothing is applied.</li>
         <li><b>Re-check:</b> same checks; the edit is logged and the change shown.</li>
       </ol>
-      <img class="shot" src="../../docs/img/deck/what_changed.png" style="width:100%; margin-top:6px">
-      <p style="font-size:14px; color:#52514e; margin-top:6px">After adding the missing salary line from the record: 27 rows, ready, marked "human-reviewed".</p>
+      <img class="shot" src="../../docs/img/deck/record_question.png" style="width:88%; margin-top:4px">
+      <img class="shot" src="../../docs/img/deck/what_changed.png" style="width:88%; margin-top:6px">
     </div>
   </div>
   <div class="foot"><span>With two files, each shows ready or held with one reason. What the live app shows after parsing was not observed.</span><span>5</span></div>
@@ -181,23 +182,25 @@
 <!-- 6 RESOLUTION RESULT -->
 <section class="slide">
   <div class="kicker">104 new synthetic files, generated after the code was committed &middot; same files, same reading</div>
-  <h1>Better when the user has the record, slower without it, and one failure remains</h1>
-  <p style="font-size:16px">The <b>56</b> held files whose running balance breaks (21 amount altered, 14 line repeated, 21 line missing). Cells: ready and correct / <b class="bad">ready and wrong</b> / still held. <b>Users are scripts, not people.</b></p>
-  <table class="num" style="font-size:18px">
-    <tr><th>Scripted user</th><th class="n">Previous card</th><th class="n">New card</th></tr>
-    <tr><td>No bank record; accepts whatever the card offers</td><td class="n">18 / <span class="bad">15</span> / 23</td><td class="n">0 / <span class="good">0</span> / 56</td></tr>
-    <tr><td>Has the record and uses the card correctly</td><td class="n">21 / <span class="good">0</span> / 35</td><td class="n">56 / <span class="good">0</span> / 0</td></tr>
-    <tr><td>Mistypes one digit of the amount</td><td class="n">cannot type</td><td class="n">14* / <span class="good">0</span> / 42</td></tr>
-    <tr><td>Enters the balancing figure under the wrong explanation</td><td class="n">21 / <span class="bad">18</span> / 17</td><td class="n">35 / <span class="bad">18</span> / 3</td></tr>
+  <h1>One fact from the bank record stops the main failure, if it really comes from the record</h1>
+  <p style="font-size:16px">The <b>58</b> held files whose running balance breaks (21 amount altered, 21 line missing, 14 repeated, 2 damaged text). Cells: ready and correct / <b class="bad">ready and wrong</b> / still held. <b>Users are scripts, not people.</b></p>
+  <table class="num" style="font-size:16.5px">
+    <tr><th>Scripted user</th><th class="n">Earlier card</th><th class="n">Choose and type</th><th class="n">+ record question (now)</th></tr>
+    <tr><td>No bank record; accepts whatever is offered</td><td class="n">18 / <span class="bad">17</span> / 23</td><td class="n">0 / <span class="good">0</span> / 58</td><td class="n">0 / <span class="good">0</span> / 58</td></tr>
+    <tr><td>Right explanation, values from the record</td><td class="n">21 / <span class="good">0</span> / 37</td><td class="n">56 / <span class="good">0</span> / 2</td><td class="n">56 / <span class="good">0</span> / 2</td></tr>
+    <tr><td>Wrong explanation; reads the new answer from the record</td><td class="n">21 / <span class="bad">20</span> / 17</td><td class="n">35 / <span class="bad">20</span> / 3</td><td class="n">35 / <span class="good">0</span> / 23</td></tr>
+    <tr><td>Wrong explanation; copies the new answer from the screen</td><td class="n">21 / <span class="bad">20</span> / 17</td><td class="n">35 / <span class="bad">20</span> / 3</td><td class="n">35 / <span class="bad">20</span> / 3</td></tr>
+    <tr><td>Mistypes one digit of the corrected amount</td><td class="n">cannot type</td><td class="n">14* / <span class="good">0</span> / 44</td><td class="n">14* / <span class="good">0</span> / 44</td></tr>
+    <tr><td>Mistypes one digit of the new answer</td><td class="n">not asked</td><td class="n">not asked</td><td class="n">14* / <span class="good">0</span> / 44</td></tr>
   </table>
-  <div class="cols" style="margin-top:16px; gap:14px">
-    <div class="col card green"><p style="margin:0; font-size:16.5px"><b>One success</b> (file A_src_missing_row_900005, a &#8377;65,853.60 salary): accepting the old suggestion &rarr; ready and wrong. New card with the record &rarr; line added, correct.</p></div>
-    <div class="col card red"><p style="margin:0; font-size:16.5px"><b>One miss, same file:</b> type &#8377;70,722.36 as "this line's amount" &rarr; every check passes, ready and wrong. Printed totals stopped only 3 of 21 such cases.</p></div>
-    <div class="col card amber"><p style="margin:0; font-size:16.5px"><b>The price:</b> the old suggestion also fixed 18 files correctly without a record. Those now wait. 56/0/0 shows the card <i>can express</i> each fix, not that people will make it.</p></div>
+  <div class="cols" style="margin-top:12px; gap:14px">
+    <div class="col card green"><p style="margin:0; font-size:15.5px"><b>One success</b> (file A_src_missing_row_910005, a &#8377;9,733.97 debit missing): the old suggestion &rarr; ready and wrong. Now, with the record &rarr; line added, correct.</p></div>
+    <div class="col card red"><p style="margin:0; font-size:15.5px"><b>One miss, same file:</b> type &#8377;1,26,806.38 as "this line's amount" and copy the line above from the screen &rarr; every check passes, wrong.</p></div>
+    <div class="col card amber"><p style="margin:0; font-size:15.5px"><b>The price:</b> one more field to type; and the 18 files the old suggestion fixed correctly without a record now wait.</p></div>
   </div>
-  <p style="font-size:14.5px; color:#52514e; margin-top:12px">Extraction on the same 104 files (unchanged by this work): 0 of 66 wrong or defective files marked ready; 5 of 38 good files held; amounts correct on 4,251 of 4,256 rows. The card pointed at the defective row in 56 of 56. *Line removals; nothing is typed.</p>
-  <div class="foot"><span>challenge/RESOLUTION_SPEC.md (written first) &middot; docs/RESOLUTION_RESULTS.md &middot; python -m bench.resolution_eval --set reserved</span><span>6</span></div>
-  <aside class="notes">Read the last row yourself before anyone asks. The change removes the easy path to wrong data; it does not make a user right.</aside>
+  <p style="font-size:14px; color:#52514e; margin-top:9px">The 0 follows from the design; how often people read the record rather than the screen is unmeasured. *Line removals, nothing typed. Extraction on an earlier set of 104 new files: 0 of 66 wrong or defective files marked ready; amounts right on 4,251 of 4,256 rows.</p>
+  <div class="foot"><span>challenge/RESOLUTION_V2_SPEC.md (written first) &middot; docs/RESOLUTION_V2_RESULTS.md &middot; python -m bench.resolution_eval_v2</span><span>6</span></div>
+  <aside class="notes">Read the fourth row yourself before anyone asks. The check works only if the fact comes from the record.</aside>
 </section>
 
 <!-- 7 HOW -->
@@ -210,7 +213,7 @@
     <tr><td><b>Read</b></td><td>PyMuPDF word positions; columns learned from where numbers sit; wrapped text, footers, watermarks, Indian digit grouping. No trained model.</td><td>Scans (held; no OCR); it can misread a line</td></tr>
     <tr><td><b>Check</b></td><td>Arithmetic across separately printed fields: each running balance, opening + in &minus; out = closing, totals; date order and printed period. Names the line that breaks.</td><td>Descriptions; a wrong date in order and inside the period; changes that still agree; two cancelling errors with no running balance</td></tr>
     <tr><td><b>Repair</b></td><td>Only a damaged value that the balances on both sides confirm; logged. Cleanly printed numbers are not overridden.</td><td>Anything with more than one consistent answer (left for review)</td></tr>
-    <tr><td><b>Review</b></td><td>Supplies what arithmetic cannot: which explanation is true, from the bank's record.</td><td>A user who confirms the wrong one</td></tr>
+    <tr><td><b>Review</b></td><td>Supplies what arithmetic cannot: the explanation, its values, and the amount the bank record shows just before the line.</td><td>A user who copies that answer from the screen and picks the wrong explanation</td></tr>
   </table>
   <div class="foot"><span>docs/ARCHITECTURE.md &middot; statement_guard/extract.py, validate.py, recover.py, resolve.py</span><span>7</span></div>
   <aside class="notes">The checks use extracted numbers compared with other printed fields. That is why a consistent error can survive.</aside>
@@ -291,7 +294,7 @@
         <li><b>No OCR.</b> Image-only and password-protected files are held.</li>
         <li><b>No user study.</b> Review results come from scripts.</li>
         <li><b>Review burden:</b> a statement without printed opening and closing balances is always held.</li>
-        <li>Parsing runs in-process; production needs a sandboxed worker with time and memory limits.</li>
+        <li>A time-limited parser worker is built (memory cap on Linux only; the demo does not use it). It is not a security sandbox.</li>
       </ul>
     </div>
   </div>
@@ -306,10 +309,10 @@
   <div class="cols">
     <div class="col card blue"><h2>Success: wrong imports marked ready</h2><p style="font-size:16.5px">Per 1,000 imports, from a human audit against the source PDF of random ready files, <b>including human-reviewed ones</b>.</p><p style="font-size:16.5px"><span class="tag hyp">TARGET</span> at most 5 per 1,000. To show that with 95% confidence takes about <b>600 audited files with no error</b>.</p></div>
     <div class="col card amber"><h2>Guardrail: review burden</h2><p style="font-size:16.5px">Share of imports held, by reason; share of held files finished or abandoned; median time to finish.</p><p style="font-size:16.5px"><span class="tag hyp">TARGET</span> at most 20% held and most fixes under a minute. Stop and revisit if either is missed.</p></div>
-    <div class="col card"><h2>Plan</h2><ol style="font-size:16px"><li><b>Week 0:</b> agree thresholds and consent.</li><li><b>Week 1:</b> run beside the current importer on consented uploads; users see nothing new.</li><li><b>Weeks 2&ndash;3:</b> audit samples; add the layouts that fail most.</li><li><b>Week 4:</b> go or stop; if go, test the review card with real users.</li></ol></div>
+    <div class="col card"><h2>Plan</h2><ol style="font-size:16px"><li><b>Week 0:</b> agree thresholds and consent; 5-person hands-on test of the review card.</li><li><b>Week 1:</b> run beside the current importer on consented uploads; users see nothing new.</li><li><b>Weeks 2&ndash;3:</b> audit samples; add the layouts that fail most.</li><li><b>Week 4:</b> go or stop; if go, test the review card with real users.</li></ol></div>
   </div>
   <div class="cols" style="margin-top:16px">
-    <div class="col"><p style="font-size:17px"><b>Could a small team ship it?</b> Python and PyMuPDF on a CPU, no API key or GPU, under 50 ms median per file in our laptop runs. One call returns status, transactions and reasons. Still to build: a sandboxed worker, the app's review screen, support for real layouts.</p></div>
+    <div class="col"><p style="font-size:17px"><b>Could a small team ship it?</b> Python and PyMuPDF on one laptop CPU, no key or GPU: 10&ndash;70 ms median per file across runs, a 1,200-row statement in 1.2 s, about 90 MB peak. A fresh time-limited worker costs 1.5 s per file, so production needs warm workers. Still to build: sandboxing, the app's review screen, real layouts.</p></div>
     <div class="col"><p style="font-size:17px"><span class="tag hyp">HYPOTHESIS</span> <b>What it would move:</b> wrong statements avoided per 1,000 = 1,000 &times; share read wrongly today &times; share of those the checks stop. Both shares are unknown on real files; shadow mode measures them. <i>Illustration with assumed inputs, not an estimate:</i> 5% read wrongly and 90% of those stopped would mean 45 per 1,000.</p></div>
   </div>
   <div class="foot"><span>docs/PILOT_PLAN.md &middot; effort depends on WealthNest's systems, which we have not seen</span><span>11</span></div>
@@ -331,7 +334,7 @@ python -m pytest -q                             # tests
 python -m bench.make_fixtures --check           # fixtures match the lock
 python -m bench.run_eval --split holdout        # locked benchmark
 python -m bench.decompose                       # contribution of each part
-python -m bench.resolution_eval --set reserved  # review card, old vs new
+python -m bench.resolution_eval_v2              # review card, three versions
 python -m challenge.run --label after           # dates, merged, truncated</pre>
       <p style="margin-top:14px">Repository: <a href="https://github.com/Amaan-Khan-09/WealthNest">github.com/Amaan-Khan-09/WealthNest</a></p>
     </div>

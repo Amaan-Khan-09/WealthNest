@@ -13,7 +13,7 @@ Tested on Python 3.14 / Windows 11.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                                   # 84 tests
+python -m pytest -q                                   # 91 tests
 python -m statement_guard.cli fixtures/samples/3_missing_row_caught.pdf   # exit code 2 = held
 streamlit run app/streamlit_app.py                    # demo + review flow (http://localhost:8501)
 ```
@@ -26,17 +26,20 @@ streamlit run app/streamlit_app.py                    # demo + review flow (http
 | Validator-only benchmark | `python -m bench.injection_eval` |
 | Tables + per-case CSV | `python -m bench.report` → `results/RESULTS_TABLES.md`, `results/per_case_*.csv` |
 | Charts + diagram | `python -m bench.charts` → `docs/img/` |
-| Review card: old against new | `python -m bench.resolution_eval --set reserved` → `python -m bench.resolution_report` |
+| Review card: three versions | `python -m bench.resolution_eval_v2` (first set: `bench.resolution_eval` → `bench.resolution_report`) |
+| Speed and memory | `python -m bench.load_test` → `results/load_test.json` |
+| Hands-on test with people | `python -m bench.make_user_test`, see `submission/USER_TEST.md` |
 | Rebuild the deck PDF | `python submission/deck/make_assets.py && python submission/deck/build_deck.py` |
 
 Pipeline modes: `naive` (disclosed first draft), `baseline`, `validated`, `full` (code frozen at the benchmark lock), `full_fixed` (default; includes two post-lock fixes).
 
-## The review step (104 synthetic files generated after the code was committed)
+## The review step (104 synthetic files generated after the final code was committed)
 
-Of 56 held files with a broken running balance, a scripted user with no bank record who accepts what the card offers got **15 ready-and-wrong files
-with the earlier card and 0 with the new one**; with the record, correct resolutions went from 21 to 56. The new card is slower without a record
-(18 files the old one fixed correctly now wait), and a user who types the balancing figure under the wrong explanation still gets a wrong, ready file
-(18 of 21 missing-line cases). Scripts, not people. Details: [`docs/RESOLUTION_RESULTS.md`](docs/RESOLUTION_RESULTS.md).
+Of 58 held files with a broken running balance, a scripted user with no bank record who accepts what the card offers got **17 ready-and-wrong files
+with the earlier card and 0 now**; with the record, correct resolutions went from 21 to 56. The card also asks what the record shows just before the
+line: a scripted user who picked the wrong explanation but answered from the record got 0 wrong files (20 without the question). One who **copies the
+answer from the screen** still gets 20. The cost: one more typed field, and 18 files the old suggestion fixed correctly now wait. Scripts, not people.
+Details: [`docs/RESOLUTION_V2_RESULTS.md`](docs/RESOLUTION_V2_RESULTS.md); the earlier step: [`docs/RESOLUTION_RESULTS.md`](docs/RESOLUTION_RESULTS.md).
 
 ## Benchmark in one paragraph (held-out, 100 synthetic PDFs, 3,931 rows)
 
@@ -57,12 +60,12 @@ Extra evaluations: `python -m bench.decompose` · `python -m challenge.run --lab
 ## Repository map
 
 ```
-statement_guard/   money.py  models.py  extract.py  baseline.py  validate.py  recover.py  review.py  resolve.py  pipeline.py  export.py  cli.py
+statement_guard/   money.py  models.py  extract.py  baseline.py  validate.py  recover.py  review.py  resolve.py  isolated.py  pipeline.py  export.py  cli.py
 challenge/         pre-registered date/merge/truncation set
 llm/               local-model comparison (not in the product path)
 bench/             generator.py  make_fixtures.py  metrics.py  run_eval.py  injection_eval.py  lock.py  report.py  charts.py  LOCK.json
 app/               streamlit_app.py            demo + review UI
-tests/             84 tests: money, validator (record-level error injection), PDF pipeline, robustness/fuzz, exports and CLI, resolution, app smoke
+tests/             91 tests: money, validator (record-level error injection), PDF pipeline, robustness/fuzz, exports and CLI, resolution, app smoke
 fixtures/          dev/ holdout/ (generated)  samples/ (6 demo PDFs)  audit/
 results/           eval_*.json  RESULTS_TABLES.md  per_case_*.csv  injection.json  summary.json
 docs/              SCOPE_DECISION  ARCHITECTURE  RESULTS  RESOLUTION_RESULTS  REVIEW_NOTES  PILOT_PLAN  audit/ (evidence)  img/
@@ -92,5 +95,5 @@ Public repo: [github.com/Amaan-Khan-09/WealthNest](https://github.com/Amaan-Khan
 ## Known limitations
 
 Synthetic layouts only; bank transactions only (no mutual-fund or demat holdings); text-layer PDFs only (no OCR); single account; descriptions and in-order dates
-are not verified; a user who confirms the wrong explanation can pass a wrong file; no user study; in-process parsing of untrusted PDFs is not sandboxed.
+are not verified; a user who picks the wrong explanation and copies the record question from the screen can pass a wrong file; no user study; the time-limited parser worker is not a security sandbox and the demo does not use it.
 See [`docs/RESULTS.md`](docs/RESULTS.md) and [`docs/SCOPE_DECISION.md`](docs/SCOPE_DECISION.md).

@@ -19,23 +19,25 @@
 
 ## The review step
 
-**What did you change?** The earlier card read the break in the running balance and offered one repair: set that line to the amount the balances imply. When a line was actually missing, accepting it folded the missing money into the next line and every check passed. The new card lists each explanation that would balance, pre-fills nothing, and applies only what the user chooses, types and confirms.
+**What did you change?** The earlier card read the break in the running balance and offered one repair: set that line to the amount the balances imply. When a line was actually missing, accepting it folded the missing money into the next line and every check passed. The new card lists each explanation that would balance, pre-fills nothing, and applies only what the user chooses, types and confirms. For an altered amount or a missing line it also asks what the bank record shows just before that line, and refuses if that does not fit.
 
 **How did you find it?** By pressing our own button on files with a planted missing line and comparing the result with the ledger.
 
-**What improved, with numbers?** 104 synthetic files generated after the code was committed; 56 held with a broken balance. A scripted user with no record who accepts the offer: old card 15 ready and wrong, new card 0. A scripted user with the record: old card 21 of 56 correct, new card 56 of 56.
+**What improved, with numbers?** 104 synthetic files generated after the final code was committed; 58 held with a broken balance. Scripted user with no record who accepts the offer: old card 17 ready and wrong, now 0. With the record: old card 21 correct, now 56. Wrong explanation but reading the record question honestly: 20 wrong before the question, 0 with it.
 
-**Isn't 56 of 56 and 15 to 0 true by construction?** Largely, yes, and say so. The scripts show what each screen *allows*: the new card has nothing to accept, and it can express a missing or repeated line. Whether people use it correctly is untested. That is why the pilot audits human-reviewed imports separately.
+**Isn't that true by construction?** Yes, and say so. The scripts show what each screen *allows*. Whether people read the record or the screen is untested. That is why the plan starts with a five-person test and audits human-reviewed imports.
 
-**What got worse?** Accepting the old suggestion also fixed 18 altered-amount files correctly without any record. Those now stay held. We traded some convenience for not writing guessed numbers into a family's accounts.
+**What got worse?** The old suggestion also fixed 18 altered-amount files correctly without any record; those now wait. Every amount or missing-line correction needs one more typed number, and a typo there keeps the file held.
 
-**Why 15 wrong for the old card in one row and 18 in another?** The last scripted user also types the two balances for statements that print none, which lets three more files finish. Both rows are the old suggestion being accepted.
+**Can your card still produce wrong data?** Yes: pick the wrong explanation and copy the answer from the picture above. 20 of 21 missing-line files.
 
-**Can your new card still produce wrong data?** Yes. If a line is missing and the user types the balancing figure as "this line's amount", it passes: 18 of 21 cases. Printed totals stopped the other 3. The card shows that figure, so a careless user can copy it, and the confirmation tick is self-declared.
+**Why not hide the picture or the figures?** The picture is the evidence and the figure is what the user searches the record for. Hiding them is worth testing with people; we have not.
 
-**Why show the figure at all?** It is what the user searches their bank record for. Hiding it is an option worth testing with real users; we have not.
+**Why is the question about the line before?** It is the one fact that differs between "this amount is wrong" and "a line is missing": in the second case the record shows another transaction in between.
 
-**What would fix it properly?** A second source: the bank's own data through Account Aggregator, or a second statement covering the same days. Not built.
+**Two sets of numbers?** An earlier set of 104 files tested the choose-and-type card (15 → 0 of 56; 18 of 21 still passed). That failure led to the record question, which was tested on a second, new set. Both are in the repository.
+
+**What would fix it properly?** A second source read by software: the bank's own data through Account Aggregator, or an overlapping statement. Not built.
 
 **Why not just ask the user to re-download the statement?** Often the better action, and "keep it held" is the default. The card exists for when the user can check the line.
 
@@ -79,7 +81,7 @@
 **Supported layouts?** Text-layer bank statements with a table of dated rows: separate debit/credit columns, single amount with Dr/Cr or an indicator, with or without a running balance, summary boxes, wrapped descriptions, repeated headers, carry-forward lines, blank repeated dates, watermarks, Indian digit grouping, overdrafts. **Not supported:** scans, password-protected files, multi-account files (held), trailing-minus amounts, multi-line headers (these fail into review).
 
 ## Deployment
-**How would we deploy it?** A function behind the upload endpoint, median under 50 ms per file in all our laptop CPU runs (11–42 ms), no GPU or key. Run it in a sandboxed worker with time and memory limits; the prototype does not isolate parsing. Output can be shaped like Account Aggregator deposit data; field names are our assumption.
+**How would we deploy it?** A function behind the upload endpoint, 10–70 ms median per file across runs on one laptop CPU, no GPU or key. `statement_guard/isolated.py` runs it in a separate process with a time limit (memory cap on Linux only); a new process costs about 1.5 s, so use warm workers. It is not a security sandbox. Output can be shaped like Account Aggregator deposit data; field names are our assumption.
 
 **What would it move?** Unknown until measured. Wrong statements avoided per 1,000 = 1,000 × share read wrongly today × share of those the checks stop. Shadow mode measures both shares.
 

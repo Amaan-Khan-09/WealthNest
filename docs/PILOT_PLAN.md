@@ -23,8 +23,8 @@ The benchmark does **not** say how large any of these effects are on real statem
 **Sample size.** If no error is found in `n` audited files, the 95% upper bound on the error rate is about `3 / n`. Showing "at most
 5 per 1,000" therefore needs about **600 audited files with no error**.
 
-**Why human-reviewed imports are audited separately.** In our scripted test, a user who types the balancing figure under the wrong
-explanation still gets a ready, wrong file in 18 of 21 missing-row cases ([`RESOLUTION_RESULTS.md`](RESOLUTION_RESULTS.md)). Only an audit
+**Why human-reviewed imports are audited separately.** In our scripted test, a user who picks the wrong explanation and copies the
+record question from the screen still gets a ready, wrong file in 20 of 21 missing-row cases ([`RESOLUTION_V2_RESULTS.md`](RESOLUTION_V2_RESULTS.md)). Only an audit
 of real reviewed imports can say how often people do that. Stop rule: if reviewed imports are wrong more often than the target, remove
 self-correction and keep held files held (or require a second source such as Account Aggregator data).
 
@@ -54,7 +54,7 @@ Both are **hypotheses to test**; nothing here estimates their value on real stat
   **fallback path** for what AA does not deliver. `export.to_aa_like()` emits an illustrative record in that shape so downstream
   de-duplication and net-worth code would not care where a row came from. Field names and the DEBIT/CREDIT enum are **our assumption**;
   verify against ReBIT v2.0.0, and against WealthNest's internal schema, which this project has not seen.
-- Cheap fit: a synchronous function call (median under 50 ms per file in our laptop runs) behind the upload endpoint, returning `{status, statement, flags}`.
+- Cheap fit: a synchronous function call (10–70 ms median per file across our laptop runs) behind the upload endpoint, returning `{status, statement, flags}`.
   The review screen is the part that needs product design; `app/streamlit_app.py` is a working sketch of it.
 - Security note: the parser runs in-process on untrusted PDFs with size/page/word caps. In production it should run in a sandboxed worker
   with a timeout and memory limit; this prototype does not provide that isolation.
