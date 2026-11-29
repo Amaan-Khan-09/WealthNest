@@ -22,7 +22,9 @@ streamlit run app/streamlit_app.py                    # demo + review flow (http
 |---|---|
 | Extract + verify one PDF | `python -m statement_guard.cli file.pdf [--mode full_fixed] [--json out.json] [--csv out.csv]` |
 | Build fixtures (seeded) | `python -m bench.make_fixtures` (writes `fixtures/dev`, `fixtures/holdout`); `--check` verifies the lock |
+| Strict integrity lock | `python -m bench.lock --strict` (hashes PDF words/coords, samples, harness, and truth) |
 | Run the benchmark | `python -m bench.run_eval --split holdout` (and `--split dev`) |
+| Independent HTML/CSS set | `python -m bench.independent_eval` → `results/independent_eval.md` (10 blind non-ReportLab PDFs) |
 | Validator-only benchmark | `python -m bench.injection_eval` |
 | CAS / Demat holdings PoC | `python -m bench.holdings_eval` → `results/holdings_eval.md` |
 | OCR / VLM gate benchmark | `python -m bench.ocr_gate_eval` → `results/ocr_gate_eval.md` |

@@ -13,5 +13,5 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Unit, pipeline, robustness and app smoke tests
         run: python -m pytest -q
-      - name: Fixtures still match the benchmark lock
-        run: python -m bench.make_fixtures --check
+      - name: Fixtures and strict integrity still match the benchmark lock
+        run: python -m bench.make_fixtures --check && python -m bench.lock --strict

@@ -64,5 +64,17 @@
    "reason": "Dates are now checked against the statement period printed on the file (full_fixed only). Motivated by the pre-registered challenge set (challenge/SPEC.md), which showed 0/45 wrong-period dates held. Generator parameters default to the old behaviour: fixture truth hashes and rendered words unchanged.",
    "affects": "Locked benchmark re-run on dev and holdout: 0 per-case differences in all five arms. Challenge set: wrong-period dates 0/45 -> 45/45 held; unaltered controls held 0/30 before and after."
   }
- ]
+ ],
+ "integrity": {
+  "harness_sha256": "07607c6d6d4f2f1a358905cdfed543f6759cef263c57737a68930abd18403cb5",
+  "harness_files": {
+   "generator.py": "f838b6224857683ad48d2bf7d3b396e32a597af70c633928691d96d7f751a93b",
+   "metrics.py": "d3a2d8a930bfb7f9796d61aecc4bbb3c890e85c8cfeb2300aff007ef7ac99047",
+   "run_eval.py": "729f75d26d2617bb297295df71f1316122befd0226c0e4c568c1f0552844eaf9",
+   "make_fixtures.py": "eb8efdd55dd4562ff589e7e4446647cb275d1dc4a24372904613f30a775baa0b"
+  },
+  "samples_sha256": "a440097b5e8e2dc0b52cf9114ea70a4ad3336d21c115638df05107496addbba5",
+  "dev_pdf_words_sha256": "eb12f21e954742b03bee9765fa35a8b5f15dc97ad54549667c20b486d3f4c34a",
+  "holdout_pdf_words_sha256": "d3ea951a8d4ae0b0d7598d5281d143f0c6020ed34daa390c53f9907e4741f7a7"
+ }
 }

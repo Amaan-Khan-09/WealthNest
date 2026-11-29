@@ -1,0 +1,144 @@
+{
+ "layout": "ind_03_icici_drcr",
+ "category": "clean",
+ "split": "independent",
+ "has_balance": true,
+ "summary_printed": true,
+ "expected_review": false,
+ "image_only": false,
+ "source_defect": null,
+ "opening": "61250.75",
+ "closing": "100514.00",
+ "original_rows": [
+  {
+   "date": "2025-04-02",
+   "description": "NEFT/CR/ACME PAYROLL #1",
+   "ref": "REF900100",
+   "debit": null,
+   "credit": "48500.00",
+   "balance": "109750.75"
+  },
+  {
+   "date": "2025-04-04",
+   "description": "UPI/DR/BIGBASKET/OKAXIS #2",
+   "ref": "REF900101",
+   "debit": "1845.50",
+   "credit": null,
+   "balance": "107905.25"
+  },
+  {
+   "date": "2025-04-06",
+   "description": "ACH/DR/HDFC HOME LOAN EMI #3",
+   "ref": "REF900102",
+   "debit": "22400.00",
+   "credit": null,
+   "balance": "85505.25"
+  },
+  {
+   "date": "2025-04-08",
+   "description": "IMPS/CR/FREELANCE CONSULT #4",
+   "ref": "REF900103",
+   "debit": null,
+   "credit": "18500.00",
+   "balance": "104005.25"
+  },
+  {
+   "date": "2025-04-10",
+   "description": "POS/DR/APOLLO PHARMACY #5",
+   "ref": "REF900104",
+   "debit": "742.25",
+   "credit": null,
+   "balance": "103263.00"
+  },
+  {
+   "date": "2025-04-12",
+   "description": "UPI/DR/AIRTEL POSTPAID #6",
+   "ref": "REF900105",
+   "debit": "999.00",
+   "credit": null,
+   "balance": "102264.00"
+  },
+  {
+   "date": "2025-04-14",
+   "description": "NEFT/CR/DIVIDEND PAYOUT #7",
+   "ref": "REF900106",
+   "debit": null,
+   "credit": "3250.00",
+   "balance": "105514.00"
+  },
+  {
+   "date": "2025-04-16",
+   "description": "ATM/WDL/MG ROAD BRANCH #8",
+   "ref": "REF900107",
+   "debit": "5000.00",
+   "credit": null,
+   "balance": "100514.00"
+  }
+ ],
+ "printed_rows": [
+  {
+   "date": "2025-04-02",
+   "description": "NEFT/CR/ACME PAYROLL #1",
+   "ref": "REF900100",
+   "debit": null,
+   "credit": "48500.00",
+   "balance": "109750.75"
+  },
+  {
+   "date": "2025-04-04",
+   "description": "UPI/DR/BIGBASKET/OKAXIS #2",
+   "ref": "REF900101",
+   "debit": "1845.50",
+   "credit": null,
+   "balance": "107905.25"
+  },
+  {
+   "date": "2025-04-06",
+   "description": "ACH/DR/HDFC HOME LOAN EMI #3",
+   "ref": "REF900102",
+   "debit": "22400.00",
+   "credit": null,
+   "balance": "85505.25"
+  },
+  {
+   "date": "2025-04-08",
+   "description": "IMPS/CR/FREELANCE CONSULT #4",
+   "ref": "REF900103",
+   "debit": null,
+   "credit": "18500.00",
+   "balance": "104005.25"
+  },
+  {
+   "date": "2025-04-10",
+   "description": "POS/DR/APOLLO PHARMACY #5",
+   "ref": "REF900104",
+   "debit": "742.25",
+   "credit": null,
+   "balance": "103263.00"
+  },
+  {
+   "date": "2025-04-12",
+   "description": "UPI/DR/AIRTEL POSTPAID #6",
+   "ref": "REF900105",
+   "debit": "999.00",
+   "credit": null,
+   "balance": "102264.00"
+  },
+  {
+   "date": "2025-04-14",
+   "description": "NEFT/CR/DIVIDEND PAYOUT #7",
+   "ref": "REF900106",
+   "debit": null,
+   "credit": "3250.00",
+   "balance": "105514.00"
+  },
+  {
+   "date": "2025-04-16",
+   "description": "ATM/WDL/MG ROAD BRANCH #8",
+   "ref": "REF900107",
+   "debit": "5000.00",
+   "credit": null,
+   "balance": "100514.00"
+  }
+ ]
+}

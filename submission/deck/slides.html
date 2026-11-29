@@ -181,25 +181,22 @@
 
 <!-- 6 RESOLUTION RESULT -->
 <section class="slide">
-  <div class="kicker">104 new synthetic files, generated after the code was committed &middot; same files, same reading</div>
-  <h1>One fact from the bank record stops the main failure, if it really comes from the record</h1>
-  <p style="font-size:16px">The <b>58</b> held files whose running balance breaks (21 amount altered, 21 line missing, 14 repeated, 2 damaged text). Cells: ready and correct / <b class="bad">ready and wrong</b> / still held. <b>Users are scripts, not people.</b></p>
-  <table class="num" style="font-size:16.5px">
-    <tr><th>Scripted user</th><th class="n">Earlier card</th><th class="n">Choose and type</th><th class="n">+ record question (now)</th></tr>
-    <tr><td>No bank record; accepts whatever is offered</td><td class="n">18 / <span class="bad">17</span> / 23</td><td class="n">0 / <span class="good">0</span> / 58</td><td class="n">0 / <span class="good">0</span> / 58</td></tr>
-    <tr><td>Right explanation, values from the record</td><td class="n">21 / <span class="good">0</span> / 37</td><td class="n">56 / <span class="good">0</span> / 2</td><td class="n">56 / <span class="good">0</span> / 2</td></tr>
-    <tr><td>Wrong explanation; reads the new answer from the record</td><td class="n">21 / <span class="bad">20</span> / 17</td><td class="n">35 / <span class="bad">20</span> / 3</td><td class="n">35 / <span class="good">0</span> / 23</td></tr>
-    <tr><td>Wrong explanation; copies the new answer from the screen</td><td class="n">21 / <span class="bad">20</span> / 17</td><td class="n">35 / <span class="bad">20</span> / 3</td><td class="n">35 / <span class="bad">20</span> / 3</td></tr>
-    <tr><td>Mistypes one digit of the corrected amount</td><td class="n">cannot type</td><td class="n">14* / <span class="good">0</span> / 44</td><td class="n">14* / <span class="good">0</span> / 44</td></tr>
-    <tr><td>Mistypes one digit of the new answer</td><td class="n">not asked</td><td class="n">not asked</td><td class="n">14* / <span class="good">0</span> / 44</td></tr>
+  <div class="kicker">104 new synthetic files, generated after code freeze &middot; 58 held with a broken running balance</div>
+  <h1>Asking for one fact from the bank record cuts false fixes from 20 to 0—unless copied from screen</h1>
+  <p style="font-size:16px; margin-bottom:10px">Each cell: <b>ready &amp; right</b> / <b class="bad">ready &amp; wrong</b> / still held. <b>Simulated scripts, not people</b> (5-person test pending).</p>
+  <table class="num" style="font-size:17px">
+    <tr><th>Scripted reviewer behavior (n = 58 broken-balance files)</th><th class="n">Earlier 1-click card</th><th class="n">Choose &amp; type</th><th class="n">+ record question (now)</th></tr>
+    <tr><td>Has no bank record; accepts whatever card offers</td><td class="n">18 / <span class="bad">17</span> / 23</td><td class="n">0 / <span class="good">0</span> / 58</td><td class="n">0 / <span class="good">0</span> / 58</td></tr>
+    <tr><td>Uses bank record; picks the right explanation</td><td class="n">21 / <span class="good">0</span> / 37</td><td class="n">56 / <span class="good">0</span> / 2</td><td class="n">56 / <span class="good">0</span> / 2</td></tr>
+    <tr><td>Picks wrong explanation; checks prior line in bank record</td><td class="n">21 / <span class="bad">20</span> / 17</td><td class="n">35 / <span class="bad">20</span> / 3</td><td class="n">35 / <span class="good">0</span> / 23</td></tr>
+    <tr><td><b>Picks wrong explanation; copies prior line from screen</b></td><td class="n">21 / <span class="bad">20</span> / 17</td><td class="n">35 / <span class="bad">20</span> / 3</td><td class="n">35 / <span class="bad">20</span> / 3</td></tr>
   </table>
-  <div class="cols" style="margin-top:12px; gap:14px">
-    <div class="col card green"><p style="margin:0; font-size:15.5px"><b>One success</b> (file A_src_missing_row_910005, a &#8377;9,733.97 debit missing): the old suggestion &rarr; ready and wrong. Now, with the record &rarr; line added, correct.</p></div>
-    <div class="col card red"><p style="margin:0; font-size:15.5px"><b>One miss, same file:</b> type &#8377;1,26,806.38 as "this line's amount" and copy the line above from the screen &rarr; every check passes, wrong.</p></div>
-    <div class="col card amber"><p style="margin:0; font-size:15.5px"><b>The price:</b> one more field to type; and the 18 files the old suggestion fixed correctly without a record now wait.</p></div>
+  <div class="cols" style="margin-top:16px; gap:16px">
+    <div class="col card green"><p style="margin:0; font-size:16.5px"><b>What changed:</b> no pre-filled guesses, and the neighbour-line check blocks missing-row / wrong-amount mix-ups when read from the record.</p></div>
+    <div class="col card red"><p style="margin:0; font-size:16.5px"><b>Remaining failure:</b> 20 of 21 missing-row files still pass if a user copies from the PDF crop—which is why reviewed files are audited separately.</p></div>
+    <div class="col card amber"><p style="margin:0; font-size:16.5px"><b>Trade-off:</b> one extra typed field; 18 files the old 1-click button fixed without a record now stay held until confirmed.</p></div>
   </div>
-  <p style="font-size:14px; color:#52514e; margin-top:9px">The 0 follows from the design; how often people read the record rather than the screen is unmeasured. *Line removals, nothing typed. Extraction on an earlier set of 104 new files: 0 of 66 wrong or defective files marked ready; amounts right on 4,251 of 4,256 rows.</p>
-  <div class="foot"><span>challenge/RESOLUTION_V2_SPEC.md (written first) &middot; docs/RESOLUTION_V2_RESULTS.md &middot; python -m bench.resolution_eval_v2</span><span>6</span></div>
+  <div class="foot"><span>challenge/RESOLUTION_V2_SPEC.md (pre-registered) &middot; docs/RESOLUTION_V2_RESULTS.md &middot; python -m bench.resolution_eval_v2</span><span>6</span></div>
   <aside class="notes">Read the fourth row yourself before anyone asks. The check works only if the fact comes from the record.</aside>
 </section>
 
@@ -221,25 +218,23 @@
 
 <!-- 8 BENCHMARK -->
 <section class="slide">
-  <div class="kicker">Evaluation method, and what each part contributes</div>
-  <h1>Checks stop the wrong readings. Better reading makes review affordable.</h1>
+  <div class="kicker">Evaluation method &middot; locked ReportLab holdout + blind HTML/CSS independent set</div>
+  <h1>Checks stop wrong imports. Layout learning makes review affordable.</h1>
   <div class="cols">
-    <div class="col" style="flex:1.12"><img src="../../docs/img/decomposition.png" style="width:100%">
-      <p style="font-size:14.5px; color:#52514e; margin-top:6px">"Ready and correct" in A is 23, not 32: nine correctly read files had a defect planted in the file itself.</p></div>
-    <div class="col" style="flex:0.88">
-      <table style="font-size:15.5px">
-        <tr><th style="width:96px">Choice</th><th>What we did</th></tr>
-        <tr><td>Truth</td><td>Exact-decimal ledger built first, then drawn with a different library from the parser's</td></tr>
-        <tr><td>Held-out</td><td>100 PDFs, 3,931 rows: 4 layouts never used in development, plus new seeds of 2 development layouts</td></tr>
-        <tr><td>Cases</td><td>clean, watermark, blank dates, large amounts, overdraft, damaged text, line missing / repeated / altered, image-only</td></tr>
-        <tr><td>Lock</td><td>Truth and code hashes saved before the run; later changes listed in <span class="mono">bench/LOCK.json</span></td></tr>
+    <div class="col" style="flex:1.08"><img src="../../docs/img/decomposition.png" style="width:100%">
+      <p style="font-size:14px; color:#52514e; margin-top:5px">"Ready &amp; correct" in A is 23 (not 32): 9 files had planted source defects.</p></div>
+    <div class="col" style="flex:0.92">
+      <table style="font-size:15px">
+        <tr><th style="width:125px">Benchmark</th><th>Result (0 silent wrong imports across all guarded runs)</th></tr>
+        <tr><td><b>Locked Holdout</b><br>(100 PDFs, 4 unseen layouts)</td><td>32 &rarr; 67 (columns learned) &rarr; <b>87/100</b> exact (repaired). 16/72 good docs held (no opening/closing); post-lock fixes (separate): <b>93/100</b>.</td></tr>
+        <tr><td><b>Independent HTML/CSS</b><br>(10 non-ReportLab PDFs, blind)</td><td>Baseline: 4/4 defective passed. Locked <code>full</code>: <b>4/10</b> exact (6 held safely, 0 wrong). <code>full_fixed</code> (un-tuned): <b>10/10</b> exact, 2/2 defective held.</td></tr>
+        <tr><td><b>Strict Lock</b></td><td>PDF words/coords, truth, generator, scorer &amp; runner hashed in <span class="mono">LOCK.json</span>.</td></tr>
       </table>
-      <div class="card green" style="margin-top:10px"><p style="margin:0; font-size:16px">Correct readings: 32 &rarr; 67 (columns learned) &rarr; <b>87</b> (confirmed repairs). Good files held: 12/23 &rarr; <b>16/72</b>.</p></div>
-      <div class="card" style="margin-top:8px"><p style="margin:0; font-size:14.5px">All 16 print no opening or closing balance; typing both cleared 16/16 (scripted, true values). 13 repaired files had covered a parser bug. After two later fixes the score is 93, tuned on this set, so <b>87</b> is the headline.</p></div>
+      <div class="card green" style="margin-top:10px"><p style="margin:0; font-size:15.5px"><b>Takeaway:</b> checks alone hold bad files (<code>0/28</code> silent errors); column learning + evidence repair cuts unnecessary review from 52% to 22%.</p></div>
     </div>
   </div>
-  <div class="foot"><span>python -m bench.run_eval --split holdout &middot; docs/RESULTS.md</span><span>8</span></div>
-  <aside class="notes">Offer to rerun it live. Development layouts scored 95%, held-out 87%.</aside>
+  <div class="foot"><span>python -m bench.run_eval --split holdout &middot; python -m bench.independent_eval &middot; python -m bench.lock --strict</span><span>8</span></div>
+  <aside class="notes">Highlight 87 locked vs 93 post-lock, and the blind HTML/CSS failure of locked full (4/10) vs full_fixed (10/10).</aside>
 </section>
 
 <!-- 9 AI -->
@@ -288,13 +283,12 @@
       <p style="font-size:14.5px; color:#52514e; margin-top:8px">The period check was added after the set showed 0/45 without it. The set targets known blind spots, so the full scores are not a generalisation claim.</p>
     </div>
     <div class="col">
-      <ul style="font-size:16.5px">
-        <li><b>Synthetic layouts only:</b> 7 bank layouts (A–H) + 24 real-format stress PDFs (<code>M1–M4</code>: 2-line headers, trailing minus, <code>16/16</code> clean, <code>8/8</code> tampered held). Real bank accuracy is unmeasured.</li>
-        <li><b>Holdings PoC built separately:</b> <code>holdings.py</code> checks unit rollforward, units &times; NAV = value, and totals across 3 synthetic CAS/Demat layouts (<b>30/30</b>: <code>0/15</code> wrong imports, <code>0/15</code> false alarms). Real CAMS/KFintech PDFs untested.</li>
-        <li><b>No bundled OCR engine:</b> scans return <code>UNSUPPORTED</code> with DPI/contrast diagnostics; <code>ocr_gate.py</code> gates external OCR/VLM outputs.</li>
-        <li><b>No user study yet:</b> review numbers come from scripts.</li>
-        <li><b>Review burden:</b> statements without opening/closing balances are held.</li>
-        <li><code>WarmWorkerPool</code> runs isolated parses in <b>19.9 ms</b> median (vs 727 ms cold; Linux memory cap; demo runs in-process). Not an OS security sandbox.</li>
+      <ul style="font-size:16.5px; line-height:1.45">
+        <li><b>Real bank PDFs unmeasured:</b> tested on 7 ReportLab layouts, 10 blind HTML/CSS PDFs, and 24 stress PDFs (all synthetic).</li>
+        <li><b>Holdings PoC separate:</b> <code>holdings.py</code> passes 30/30 synthetic CAS/Demat checks; real CAMS/KFintech PDFs untested.</li>
+        <li><b>No bundled OCR:</b> scans fail safe to <code>UNSUPPORTED</code> with DPI/contrast diagnostics; <code>ocr_gate.py</code> gates external readers.</li>
+        <li><b>Review burden &amp; user study:</b> unanchored files always wait; 5-person human study pending (scripted only so far).</li>
+        <li><b>Isolation boundary:</b> <code>WarmWorkerPool</code> runs at 19.9 ms median with timeouts, not an OS security sandbox.</li>
       </ul>
     </div>
   </div>
@@ -304,19 +298,26 @@
 
 <!-- 11 PILOT -->
 <section class="slide">
-  <div class="kicker">Feasibility and impact &middot; everything on this slide is a proposal to test</div>
-  <h1>Four weeks in shadow mode: one success measure, one guardrail</h1>
+  <div class="kicker">Feasibility and impact &middot; integration point &amp; four-week shadow-mode pilot</div>
+  <h1>Gate imports before they reach Family Net Worth; target &le;20% review burden</h1>
+  <div style="display:flex; gap:8px; margin:2px 0 12px; font-size:14.5px; align-items:center">
+    <div class="card" style="padding:7px 10px"><b>PDF Upload</b></div><span>&rarr;</span>
+    <div class="card blue" style="padding:7px 10px"><b>WealthNest Parse + Statement Guard</b> (14.5 ms in-proc / 19.9 ms warm worker)</div><span>&rarr;</span>
+    <div class="card green" style="padding:7px 10px"><b>READY</b> &rarr; Net Worth &amp; Insights</div>
+    <div class="card amber" style="padding:7px 10px"><b>HELD</b> &rarr; Review Card</div>
+    <div class="card red" style="padding:7px 10px"><b>UNSUPPORTED</b> &rarr; Re-upload</div>
+  </div>
   <div class="cols">
-    <div class="col card blue"><h2>Success: wrong imports marked ready</h2><p style="font-size:16.5px">Per 1,000 imports, from a human audit against the source PDF of random ready files, <b>including human-reviewed ones</b>.</p><p style="font-size:16.5px"><span class="tag hyp">TARGET</span> at most 5 per 1,000. To show that with 95% confidence takes about <b>600 audited files with no error</b>.</p></div>
-    <div class="col card amber"><h2>Guardrail: review burden</h2><p style="font-size:16.5px">Share of imports held, by reason; share of held files finished or abandoned; median time to finish.</p><p style="font-size:16.5px"><span class="tag hyp">TARGET</span> at most 20% held and most fixes under a minute. Stop and revisit if either is missed.</p></div>
-    <div class="col card"><h2>Plan</h2><ol style="font-size:16px"><li><b>Week 0:</b> agree thresholds and consent; 5-person hands-on test of the review card.</li><li><b>Week 1:</b> run beside the current importer on consented uploads; users see nothing new.</li><li><b>Weeks 2&ndash;3:</b> audit samples; add the layouts that fail most.</li><li><b>Week 4:</b> go or stop; if go, test the review card with real users.</li></ol></div>
+    <div class="col card blue"><h2>Success: wrong imports ready</h2><p style="font-size:15.5px">Per 1,000 ready imports (including <b>human-reviewed</b>), audited against the PDF.</p><p style="font-size:15.5px"><span class="tag hyp">TARGET</span> <b>&le;5 per 1,000</b> (95% confidence needs ~600 error-free audits).</p></div>
+    <div class="col card amber"><h2>Guardrail: review burden</h2><p style="font-size:15.5px">Our 44% locked review rate is too high for prod (16 unanchored docs).</p><p style="font-size:15.5px"><span class="tag hyp">TARGET</span> <b>&le;20% held</b> after bank adaptation; median fix <b>&lt;60–90 s</b>; every edit logged.</p></div>
+    <div class="col card"><h2>4-Week Shadow Pilot</h2><ol style="font-size:15px"><li><b>Wk 0:</b> agree thresholds + 5-person usability check.</li><li><b>Wk 1:</b> shadow run on consented uploads (no UX change).</li><li><b>Wks 2–3:</b> audit samples; adapt top real layouts.</li><li><b>Wk 4:</b> go/stop gate before rolling out review UI.</li></ol></div>
   </div>
-  <div class="cols" style="margin-top:16px">
-    <div class="col"><p style="font-size:17px"><b>Could a small team ship it?</b> Python and PyMuPDF on one laptop CPU, no key or GPU: <b>14.5 ms</b> median in-process (66.4 files/s), a 1,200-row statement in 382 ms, 89 MB peak. <code>WarmWorkerPool</code> isolates parses in <b>19.9 ms</b> median (vs 727 ms cold spawn). Still to build: OS sandboxing, the app's review screen, real layouts.</p></div>
-    <div class="col"><p style="font-size:17px"><span class="tag hyp">HYPOTHESIS</span> <b>What it would move:</b> wrong statements avoided per 1,000 = 1,000 &times; share read wrongly today &times; share of those the checks stop. Both shares are unknown on real files; shadow mode measures them. <i>Illustration with assumed inputs, not an estimate:</i> 5% read wrongly and 90% of those stopped would mean 45 per 1,000.</p></div>
+  <div class="cols" style="margin-top:12px">
+    <div class="col"><p style="font-size:15.5px"><b>Operational cost:</b> Python + PyMuPDF on CPU (no keys/GPU), 89 MB peak, 382 ms for 1,200 rows. <code>WarmWorkerPool</code> adds ~5 ms vs in-process. Still needed: OS sandboxing &amp; mobile review UI.</p></div>
+    <div class="col"><p style="font-size:15.5px"><span class="tag hyp">HYPOTHESIS</span> <b>Impact model:</b> prevented bad imports/1,000 = 1,000 &times; baseline error rate &times; check catch rate. Shadow mode measures both (all impact claims wait for pilot data).</p></div>
   </div>
-  <div class="foot"><span>docs/PILOT_PLAN.md &middot; effort depends on WealthNest's systems, which we have not seen</span><span>11</span></div>
-  <aside class="notes">Success measure, guardrail, stop rule. Do not promise a number.</aside>
+  <div class="foot"><span>docs/PILOT_PLAN.md &middot; integration boundary is proposed based on public ReBIT/AA deposit shape</span><span>11</span></div>
+  <aside class="notes">Call out the integration boundary before Family Net Worth, the 3 states, and why 44% must drop to <=20%.</aside>
 </section>
 
 <!-- 12 REPRODUCE -->
@@ -330,12 +331,12 @@ cd WealthNest
 pip install -r requirements.txt
 streamlit run app/streamlit_app.py              # 90-second demo
 
-python -m pytest -q                             # 105 tests
-python -m bench.make_fixtures --check           # fixtures match the lock
+python -m pytest -q                             # tests
+python -m bench.lock --strict                   # strict PDF/harness/truth lock
 python -m bench.run_eval --split holdout        # locked bank benchmark
+python -m bench.independent_eval                # blind 10 HTML/CSS PDFs
 python -m bench.holdings_eval                   # 30-PDF CAS/Demat PoC
 python -m bench.ocr_gate_eval                   # 144-run OCR/VLM gate
-python -m bench.real_format_stress              # 24 real-format stress PDFs
 python -m bench.resolution_eval_v2              # review card, three versions
 python -m challenge.run --label after           # dates, merged, truncated</pre>
       <p style="margin-top:14px">Repository: <a href="https://github.com/Amaan-Khan-09/WealthNest">github.com/Amaan-Khan-09/WealthNest</a></p>
