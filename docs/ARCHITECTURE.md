@@ -29,9 +29,12 @@ flowchart LR
 | `statement_guard/recover.py` | Bounded repairs; each needs independent evidence and is logged in `Statement.repairs` |
 | `statement_guard/review.py` | Apply a human's edits and re-run the *same* validation |
 | `statement_guard/resolve.py` | For a broken running balance: list every explanation that would pass, apply only what the user chooses and types |
+| `statement_guard/holdings.py` | Mutual-fund CAS & Demat holdings PoC: unit rollforward, `units × NAV = market_value`, AMC/portfolio totals |
+| `statement_guard/ocr_gate.py` | Scan quality diagnostics (DPI, contrast/ink) + reader-agnostic verification gate (`verify_external_extraction`) |
+| `statement_guard/isolated.py` | `process_isolated` (cold) and `WarmWorkerPool` (persistent worker with per-file timeout + crash/hang respawn) |
 | `statement_guard/pipeline.py`, `cli.py`, `export.py` | Orchestration, CLI, JSON/CSV/AA-shaped export |
-| `bench/` | Seeded generator, scoring, benchmark arms, injection benchmark, lock, review-card comparison, report, charts |
-| `app/streamlit_app.py` | Demo and review UI |
+| `bench/` | Seeded generator, scoring, benchmark arms, injection/holdings/OCR-gate/real-format evals, lock, report, charts |
+| `app/streamlit_app.py` | Demo and review UI (including family batch rollup and CAS Holdings PoC tab) |
 
 ## Which checks need what
 
@@ -72,6 +75,5 @@ wrong statement. Measured in [`RESOLUTION_V2_RESULTS.md`](RESOLUTION_V2_RESULTS.
 
 ## Isolated parsing
 
-`isolated.process_isolated()` runs the pipeline in a fresh interpreter with a time limit (memory cap on Linux only). A hang or crash
-comes back `UNSUPPORTED`. It is not a security sandbox, and the demo app does not use it. Cost on one laptop: about 1.5 s per file.
+`isolated.process_isolated()` runs the pipeline in a fresh interpreter with a time limit (memory cap on Linux only), costing about 727 ms median per file. `isolated.WarmWorkerPool` keeps a persistent worker subprocess across files with the same per-request timeout and automatic kill/respawn on hangs or crashes, bringing isolated execution to **19.9 ms median** (`results/load_test.json`). Neither is an OS security sandbox, and the Streamlit demo runs in-process.
 

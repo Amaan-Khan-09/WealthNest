@@ -66,7 +66,7 @@
 
 **Isn't that an unfair test?** It is one small model, one prompt, 7 files. A larger or hosted model may do much better. The point that transfers: whatever reads the file, its numbers can be checked, and its answers should not be auto-accepted just because they balance.
 
-**Where would AI add value?** Hypotheses we have not built: a second reader for scans or unfamiliar layouts, accepted only if it passes the same checks; a second reading to help decide between explanations; categorising descriptions, which needs its own labelled test.
+**Where would AI add value?** `statement_guard/ocr_gate.py` now implements a verification gate (`verify_external_extraction`) plus scan DPI/contrast diagnostics (`diagnose_scan`): any external OCR or Vision-LLM reader goes through bounded recovery and `validate()` (tested on 144 perturbed runs: `0/120` wrong extractions accepted, `22/24` single OCR-confusable tokens safely auto-repaired). In `llm/analyze_llm.py`, running `qwen3:4b` through `recover + validate` gave `1/7` exact and `0/7` silently wrong (`51/276` wrong amount cells in raw LLM output). Hypotheses still not built: a second reading to choose between explanations, and description categorization.
 
 ## Review burden
 **22% of good files held is a lot.** All 16 print no opening or closing balance. We chose not to import silently. The app can ask for two numbers: with the true values 16 of 16 passed (scripted). The real burden is unmeasured and is the pilot's guardrail.
@@ -74,14 +74,14 @@
 **Could a user force a statement through?** Yes, by typing consistent numbers. It is logged and marked "human-reviewed" so later code can treat it differently, and the pilot audits those.
 
 ## Scope
-**The brief says holdings and transactions.** We built bank transactions only. Holdings (mutual-fund CAS, demat) need their own checks, for example units × price = value and section totals; that is a hypothesis we have not built or measured.
+**The brief says holdings and transactions.** Our locked 100-doc benchmark covers bank transactions, and we also built a separate CAS & Demat holdings PoC (`statement_guard/holdings.py`) checking unit rollforward, `units × NAV = market_value`, and AMC/portfolio totals across 3 synthetic layouts (`bench/holdings_eval.py`: 30/30 docs—15/15 problem docs held, `0/15` silent wrong, `15/15` clean docs ready). Real CAMS/KFintech PDFs remain untested.
 
 **The app showed EPF passbook and insurance imports. Why not those?** Same idea, different invariants. The bank scope is tied to the app's "upload your bank statements" text and its "Import Bank statement" option.
 
-**Supported layouts?** Text-layer bank statements with a table of dated rows: separate debit/credit columns, single amount with Dr/Cr or an indicator, with or without a running balance, summary boxes, wrapped descriptions, repeated headers, carry-forward lines, blank repeated dates, watermarks, Indian digit grouping, overdrafts. **Not supported:** scans, password-protected files, multi-account files (held), trailing-minus amounts, multi-line headers (these fail into review).
+**Supported layouts?** Text-layer bank statements with a table of dated rows: separate debit/credit columns, single amount with Dr/Cr or an indicator, with or without a running balance, summary boxes, wrapped descriptions, repeated headers, carry-forward lines, blank repeated dates, watermarks, Indian digit grouping, overdrafts; plus `full_fixed` adds 2-line wrapped headers and trailing-minus (`5,000.00-`) amounts (`bench/real_format_stress.py`: `16/16` clean, `8/8` tampered caught). **Not supported:** scans (held with DPI/contrast diagnostics), password-protected files, multi-account files (held).
 
 ## Deployment
-**How would we deploy it?** A function behind the upload endpoint, 10–70 ms median per file across runs on one laptop CPU, no GPU or key. `statement_guard/isolated.py` runs it in a separate process with a time limit (memory cap on Linux only); a new process costs about 1.5 s, so use warm workers. It is not a security sandbox. Output can be shaped like Account Aggregator deposit data; field names are our assumption.
+**How would we deploy it?** A function behind the upload endpoint, 14.5 ms median in-process (66.4 files/s on one laptop CPU), 382 ms for a 1,200-row 34-page PDF, 89 MB peak, no GPU or key. `statement_guard/isolated.py` provides both cold-spawn (`process_isolated`, 727 ms median) and persistent `WarmWorkerPool` (**19.9 ms median**, automatic kill/respawn on hang or crash; Linux memory cap). It is not an OS security sandbox. Output can be shaped like Account Aggregator deposit data; field names are our assumption.
 
 **What would it move?** Unknown until measured. Wrong statements avoided per 1,000 = 1,000 × share read wrongly today × share of those the checks stop. Shadow mode measures both shares.
 
@@ -97,4 +97,4 @@
 **So what does your work add to their flow?** A proposed end state for "being parsed": each file ready or held, with the row and the reason, and a correction step that cannot silently invent the missing number.
 
 ## Limitations to volunteer
-Synthetic only; no user study; bank transactions only; no OCR; single account; descriptions and in-order dates unverified; a confirmed wrong explanation passes; strict anchoring costs review; parsing not sandboxed.
+Synthetic only; no user study yet; real CAMS/KFintech/bank PDFs untested; no bundled OCR engine; single account per PDF; descriptions and in-order dates unverified; a confirmed wrong explanation passes if copied from screen; strict anchoring costs review; worker isolation is not an OS security sandbox.

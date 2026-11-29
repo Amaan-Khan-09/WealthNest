@@ -12,10 +12,10 @@ Status: **Met** · **Partial** (stated gap) · **Yours** (only the team can do i
 | 3 | File name `TeamName_Tech.pdf` (Listing: `TeamName_Track.pdf`) | Brief p4, Listing | placeholder name | Yours: rename |
 | 4 | First slide: team name, member names, colleges, track, sub-track | Brief p4 | slide 1 | Yours: team name, second member |
 | 5 | PoC link inside the deck and in the form link field | Brief p3–4, Listing | slides 1 and 12; `unstop_form_draft.md` | Met in files |
-| 6 | Links public or view access | Brief p4 | anonymous request returned HTTP 200 on 27 Nov 2026 | Pending push: the public branch is older than the deck |
-| 7 | Top 3 app observations, max 100 words | Brief p4 | `unstop_form_draft.md`, 65 words | Yours: confirm and paste |
+| 6 | Links public or view access | Brief p4 | anonymous request returned HTTP 200 on 27 Nov 2026; synced at `422d838` | Met (re-check after final push) |
+| 7 | Top 3 app observations, max 100 words | Brief p4 | `unstop_form_draft.md`, 65 words | Yours: confirm/update after phone audit |
 | 8 | Close: Sun 6 Dec 2026, 11:59 PM IST | Brief p4, Listing | | Yours |
-| 9 | **Registration deadline shown as 06 Dec 26, 12:00 AM IST** (start of 6 Dec) | Listing | | Yours: register now |
+| 9 | **Registration deadline shown as 06 Dec 26, 12:00 AM IST** (start of 6 Dec) | Listing | Unstop screenshot verified 29 Nov 2026 | Met |
 | 10 | Team of 1–2 | Brief p2 | | Yours |
 | 11 | Original work; unedited generic AI output will not be shortlisted | Brief p5 | built with an AI assistant | Yours: read, test, rewrite in your voice; add your contribution |
 | 12 | No real personal financial data | Brief p4–5 | synthetic fixtures; cropped screenshots only; raw capture PDF not in repository | Met |
@@ -26,7 +26,7 @@ Status: **Met** · **Partial** (stated gap) · **Yours** (only the team can do i
 | # | Requirement | Source | Evidence | Status |
 |---|---|---|---|---|
 | 14 | One real problem from the live app, solved | Brief p3 | slides 2–6 | Met for bank statements |
-| 15 | Pipeline extracts **holdings and transactions** accurately | Brief p3 | bank transactions only; holdings not built | **Partial**, stated on slide 10 |
+| 15 | Pipeline extracts **holdings and transactions** accurately | Brief p3 | Locked bank pipeline + CAS/Demat PoC (`holdings.py`, `30/30` synthetic benchmark) | **Partial (PoC)**, stated on slide 10 |
 | 16 | Catches its own extraction errors | Brief p3 | slides 3, 6, 8; `docs/RESULTS.md` | Met on synthetic files, with stated blind spots |
 | 17 | Approach | Brief p3 | slides 5, 7; `docs/ARCHITECTURE.md` | Met |
 | 18 | Evaluation: test set and metrics | Brief p3 | slides 6, 8, 10; `bench/`, `challenge/` | Met |

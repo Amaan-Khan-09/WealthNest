@@ -40,9 +40,11 @@ Leave the choice on **I can't confirm it yet: keep it held** and say: "Without t
 
 ## Optional extras (Q&A time only)
 - **Why hold anything:** click **6 · Plausible but wrong**, set **Pipeline → baseline** (imported without checks, money out ₹0.00), then **validated** (held), then **full_fixed** (correct). Sample 6 was chosen to illustrate; the simple parser is ours.
+- **Family net worth quarantine:** inside **Two statements at once**, point at the **Verified family cash balance** vs **Quarantined (held out of net worth)** metrics—showing why holding defective PDFs protects family totals.
+- **CAS & Demat Holdings (PoC):** open the **CAS Holdings (PoC)** tab and click **Sample: Valuation mismatch** or **Sample: Demat equity break** to show unit rollforward and `units × NAV = market_value` checks with red-box row crops.
 - **2 · Amount does not add up:** the case where the amount explanation is the true one.
 - **4 · Damaged text, repaired:** repairs listed with their evidence.
-- **5 · Scanned image:** `UNSUPPORTED`; no OCR, so no guessing.
+- **5 · Scanned image:** `UNSUPPORTED` with live `Scan diagnostics` (DPI and grayscale contrast); no OCR guessing.
 - **Compare with a parser that has no checks** toggle for a side-by-side.
 
 ## Framing sentence about the real app

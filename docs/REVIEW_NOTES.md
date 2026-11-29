@@ -61,3 +61,13 @@ because the fixtures contain no such edge cases; they are covered by unit tests 
 | No evidence from people | `submission/USER_TEST.md` and task generator | **not run** |
 | App audit stops before file selection | `docs/audit/PHONE_RUN_SHEET.md` | **not run**: needs the phone |
 
+## Fifth round (29 Nov 2026): holdings extension, OCR gate, WarmWorkerPool, and real-format stress
+
+| Gap addressed | Change | Measured / status |
+|---|---|---|
+| No holdings / CAS verification | `statement_guard/holdings.py` (3 synthetic CAS/Demat layouts, unit rollforward, `units × NAV = value`, AMC/portfolio totals) + `bench/holdings_eval.py` | 30 synthetic PDFs: `15/15` problem docs held (`0/15` silent wrong vs `12/15` unchecked), `15/15` clean docs ready |
+| No external OCR/VLM gate or scan quality metrics | `statement_guard/ocr_gate.py` (`diagnose_scan` DPI + contrast/ink + `verify_external_extraction` with bounded recovery) + `bench/ocr_gate_eval.py` | 144 perturbed runs across 24 held-out ledgers: `0/120` silent errors (`120/120` unchecked), `22/24` single OCR confusables auto-repaired |
+| Cold-spawn worker latency (727 ms) | `WarmWorkerPool` in `statement_guard/isolated.py` + `bench/load_test.py` | `19.9 ms` median isolated execution (36.5× speedup vs cold spawn); automatic crash/hang respawn tested |
+| Trailing-minus amounts and 2-line wrapped headers (`fixes=True` only) | Added `_find_header_multiline` and `_parse_amount_opt` in `extract.py` + `bench/real_format_stress.py` | 24 stress PDFs (M1–M4): `16/16` clean exact, `8/8` tampered held (`0` holdout regressions on `full` and `full_fixed`) |
+| LLM row-level error breakdown | `llm/analyze_llm.py` over saved `qwen3:4b` raw outputs (`results/llm_taxonomy.md`) | `51/276` wrong amount cells, `6/276` wrong dates; `LLM + recover + validate` = `1/7` exact, `0/7` silently wrong |
+
