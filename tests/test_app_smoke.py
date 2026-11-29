@@ -172,3 +172,11 @@ def test_two_statements_view_says_which_file_is_held_and_why_then_opens_it():
     next(b for b in at.button if b.key == "open_3_missing_row_caught.pdf").click().run()
     assert not at.exception
     assert "NEEDS REVIEW" in banner_text(at) and any("Check row 6" in h.value for h in at.subheader)
+
+
+def test_scan_diagnostics_shown_on_image_only_sample():
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    at.sidebar.button[5].click().run()
+    assert not at.exception
+    assert "UNSUPPORTED" in banner_text(at)
+    assert any("Scan diagnostics:" in c.value for c in at.caption)

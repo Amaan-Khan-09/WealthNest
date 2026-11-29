@@ -1,0 +1,373 @@
+{
+ "total_docs": 30,
+ "clean_docs": 15,
+ "problem_docs": 15,
+ "unchecked_false_acceptance": 12,
+ "guarded_recall": 15,
+ "guarded_false_acceptance": 0,
+ "guarded_false_alarms": 0,
+ "clean_straight_through": 15,
+ "cases": [
+  {
+   "name": "C1_clean_0",
+   "layout": "C1",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 5
+  },
+  {
+   "name": "C1_clean_1",
+   "layout": "C1",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 5
+  },
+  {
+   "name": "C1_valuation_mismatch_0",
+   "layout": "C1",
+   "category": "valuation_mismatch",
+   "is_problem": true,
+   "unchecked_importable": true,
+   "guarded_importable": false,
+   "guarded_status": "NEEDS_REVIEW",
+   "guarded_codes": [
+    "valuation_mismatch"
+   ],
+   "rows_extracted": 3
+  },
+  {
+   "name": "C1_unit_rollforward_break_0",
+   "layout": "C1",
+   "category": "unit_rollforward_break",
+   "is_problem": true,
+   "unchecked_importable": true,
+   "guarded_importable": false,
+   "guarded_status": "NEEDS_REVIEW",
+   "guarded_codes": [
+    "unit_rollforward_break"
+   ],
+   "rows_extracted": 4
+  },
+  {
+   "name": "C1_dropped_scheme_0",
+   "layout": "C1",
+   "category": "dropped_scheme",
+   "is_problem": true,
+   "unchecked_importable": true,
+   "guarded_importable": false,
+   "guarded_status": "NEEDS_REVIEW",
+   "guarded_codes": [
+    "portfolio_total_mismatch"
+   ],
+   "rows_extracted": 2
+  },
+  {
+   "name": "C1_duplicate_folio_0",
+   "layout": "C1",
+   "category": "duplicate_folio",
+   "is_problem": true,
+   "unchecked_importable": true,
+   "guarded_importable": false,
+   "guarded_status": "NEEDS_REVIEW",
+   "guarded_codes": [
+    "duplicate_holding",
+    "amc_total_mismatch"
+   ],
+   "rows_extracted": 4
+  },
+  {
+   "name": "C1_scan_only_0",
+   "layout": "C1",
+   "category": "scan_only",
+   "is_problem": true,
+   "unchecked_importable": false,
+   "guarded_importable": false,
+   "guarded_status": "UNSUPPORTED",
+   "guarded_codes": [
+    "unsupported"
+   ],
+   "rows_extracted": 0
+  },
+  {
+   "name": "C2_clean_0",
+   "layout": "C2",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 3
+  },
+  {
+   "name": "C2_clean_1",
+   "layout": "C2",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 5
+  },
+  {
+   "name": "C2_valuation_mismatch_0",
+   "layout": "C2",
+   "category": "valuation_mismatch",
+   "is_problem": true,
+   "unchecked_importable": true,
+   "guarded_importable": false,
+   "guarded_status": "NEEDS_REVIEW",
+   "guarded_codes": [
+    "valuation_mismatch"
+   ],
+   "rows_extracted": 4
+  },
+  {
+   "name": "C2_unit_rollforward_break_0",
+   "layout": "C2",
+   "category": "unit_rollforward_break",
+   "is_problem": true,
+   "unchecked_importable": true,
+   "guarded_importable": false,
+   "guarded_status": "NEEDS_REVIEW",
+   "guarded_codes": [
+    "unit_rollforward_break"
+   ],
+   "rows_extracted": 5
+  },
+  {
+   "name": "C2_dropped_scheme_0",
+   "layout": "C2",
+   "category": "dropped_scheme",
+   "is_problem": true,
+   "unchecked_importable": true,
+   "guarded_importable": false,
+   "guarded_status": "NEEDS_REVIEW",
+   "guarded_codes": [
+    "portfolio_total_mismatch"
+   ],
+   "rows_extracted": 2
+  },
+  {
+   "name": "C2_duplicate_folio_0",
+   "layout": "C2",
+   "category": "duplicate_folio",
+   "is_problem": true,
+   "unchecked_importable": true,
+   "guarded_importable": false,
+   "guarded_status": "NEEDS_REVIEW",
+   "guarded_codes": [
+    "duplicate_holding"
+   ],
+   "rows_extracted": 5
+  },
+  {
+   "name": "C2_scan_only_0",
+   "layout": "C2",
+   "category": "scan_only",
+   "is_problem": true,
+   "unchecked_importable": false,
+   "guarded_importable": false,
+   "guarded_status": "UNSUPPORTED",
+   "guarded_codes": [
+    "unsupported"
+   ],
+   "rows_extracted": 0
+  },
+  {
+   "name": "D1_clean_0",
+   "layout": "D1",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 4
+  },
+  {
+   "name": "D1_clean_1",
+   "layout": "D1",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 5
+  },
+  {
+   "name": "D1_valuation_mismatch_0",
+   "layout": "D1",
+   "category": "valuation_mismatch",
+   "is_problem": true,
+   "unchecked_importable": true,
+   "guarded_importable": false,
+   "guarded_status": "NEEDS_REVIEW",
+   "guarded_codes": [
+    "valuation_mismatch"
+   ],
+   "rows_extracted": 5
+  },
+  {
+   "name": "D1_unit_rollforward_break_0",
+   "layout": "D1",
+   "category": "unit_rollforward_break",
+   "is_problem": true,
+   "unchecked_importable": true,
+   "guarded_importable": false,
+   "guarded_status": "NEEDS_REVIEW",
+   "guarded_codes": [
+    "valuation_mismatch"
+   ],
+   "rows_extracted": 3
+  },
+  {
+   "name": "D1_dropped_scheme_0",
+   "layout": "D1",
+   "category": "dropped_scheme",
+   "is_problem": true,
+   "unchecked_importable": true,
+   "guarded_importable": false,
+   "guarded_status": "NEEDS_REVIEW",
+   "guarded_codes": [
+    "portfolio_total_mismatch"
+   ],
+   "rows_extracted": 2
+  },
+  {
+   "name": "D1_duplicate_folio_0",
+   "layout": "D1",
+   "category": "duplicate_folio",
+   "is_problem": true,
+   "unchecked_importable": true,
+   "guarded_importable": false,
+   "guarded_status": "NEEDS_REVIEW",
+   "guarded_codes": [
+    "duplicate_holding"
+   ],
+   "rows_extracted": 5
+  },
+  {
+   "name": "D1_scan_only_0",
+   "layout": "D1",
+   "category": "scan_only",
+   "is_problem": true,
+   "unchecked_importable": false,
+   "guarded_importable": false,
+   "guarded_status": "UNSUPPORTED",
+   "guarded_codes": [
+    "unsupported"
+   ],
+   "rows_extracted": 0
+  },
+  {
+   "name": "C1_extra_clean_0",
+   "layout": "C1",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 5
+  },
+  {
+   "name": "C1_extra_clean_1",
+   "layout": "C1",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 5
+  },
+  {
+   "name": "C1_extra_clean_2",
+   "layout": "C1",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 4
+  },
+  {
+   "name": "C2_extra_clean_0",
+   "layout": "C2",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 4
+  },
+  {
+   "name": "C2_extra_clean_1",
+   "layout": "C2",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 5
+  },
+  {
+   "name": "C2_extra_clean_2",
+   "layout": "C2",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 3
+  },
+  {
+   "name": "D1_extra_clean_0",
+   "layout": "D1",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 3
+  },
+  {
+   "name": "D1_extra_clean_1",
+   "layout": "D1",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 3
+  },
+  {
+   "name": "D1_extra_clean_2",
+   "layout": "D1",
+   "category": "clean",
+   "is_problem": false,
+   "unchecked_importable": true,
+   "guarded_importable": true,
+   "guarded_status": "READY",
+   "guarded_codes": [],
+   "rows_extracted": 4
+  }
+ ]
+}

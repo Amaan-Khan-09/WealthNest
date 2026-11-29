@@ -1,0 +1,11 @@
+{
+ "total_runs": 144,
+ "problem_runs": 120,
+ "unchecked_silent_wrong": 120,
+ "gated_silent_wrong": 0,
+ "recovery_silent_wrong": 0,
+ "gated_exact_ready": 24,
+ "recovery_exact_ready": 46,
+ "ocr_confusable_repaired_and_right": 22,
+ "ocr_confusable_total": 24
+}

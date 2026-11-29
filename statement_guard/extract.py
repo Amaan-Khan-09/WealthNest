@@ -186,6 +186,52 @@ def find_header(lines: list[Line]) -> tuple[int, list[HCell]] | None:
     return None
 
 
+def _find_header_multiline(lines: list[Line]) -> tuple[int, list[HCell]] | None:
+    """Two-line wrapped headers (e.g. 'Txn\\nDate', 'Withdrawal\\n(INR)'): returns (second_line_idx, cells)."""
+    for i in range(len(lines) - 1):
+        l1, l2 = lines[i], lines[i + 1]
+        if not (0 < l2.y - l1.y <= 24.0):
+            continue
+        c1, c2 = header_cells(l1), header_cells(l2)
+        if not c1 or not c2 or len(c1) > 10 or len(c2) > 10:
+            continue
+        merged: list[HCell] = []
+        used2: set[int] = set()
+        for a in c1:
+            best_j = max(
+                (j for j, b in enumerate(c2) if j not in used2 and min(a.x1, b.x1) - max(a.x0, b.x0) >= -8.0),
+                key=lambda j: min(a.x1, c2[j].x1) - max(a.x0, c2[j].x0),
+                default=None,
+            )
+            if best_j is not None:
+                used2.add(best_j)
+                b = c2[best_j]
+                txt = f"{a.text} {b.text}"
+                merged.append(HCell(classify_header(txt), txt, min(a.x0, b.x0), max(a.x1, b.x1)))
+            else:
+                merged.append(HCell(classify_header(a.text), a.text, a.x0, a.x1))
+        for j, b in enumerate(c2):
+            if j not in used2:
+                merged.append(HCell(classify_header(b.text), b.text, b.x0, b.x1))
+        merged.sort(key=lambda c: c.x0)
+        roles = [c.role for c in merged if c.role]
+        if len(set(roles)) >= 3 and "date" in roles and "narration" in roles and any(r in NUMERIC_ROLES for r in roles):
+            return i + 1, [c for c in merged if c.role]
+    return None
+
+
+def _parse_amount_opt(text: str, trailing_minus: bool = False) -> Amount | None:
+    a = parse_amount(text)
+    if a is not None or not trailing_minus:
+        return a
+    t = text.strip()
+    if t.endswith("-") and len(t) > 1 and not t.startswith("-"):
+        inner = parse_amount("-" + t[:-1].strip())
+        if inner is not None:
+            return Amount(inner.value, inner.suffix, True, inner.grouping_ok, t)
+    return None
+
+
 # ----------------------------------------------------------------------------- numeric helpers
 def _has_decimals(a: Amount) -> bool:
     return "." in a.text or a.suffix is not None
@@ -196,13 +242,14 @@ def balance_value(a: Amount) -> Decimal:
     return -a.value if (a.negative or a.suffix == "Dr") else a.value
 
 
-def looks_numericish(text: str) -> bool:
+def looks_numericish(text: str, trailing_minus: bool = False) -> bool:
     core = [c for c in text if c.isalnum() or c in ".,"]
     if not core or not any(c.isdigit() for c in core) and not any(c in "OlISBZ" for c in core):
         return False
-    if re.search(r"[/\-]", text) and not re.match(r"^[-(]?[\dOlISBZ,.]+\)?$", text):
+    pat = r"^[-(]?[\dOlISBZ,.]+\)?-?$" if trailing_minus else r"^[-(]?[\dOlISBZ,.]+\)?$"
+    if re.search(r"[/\-]", text) and not re.match(pat, text):
         return False  # dates, refs
-    allowed = set("0123456789.,OolISBZ|") | set("DrCr")
+    allowed = set("0123456789.,OolISBZ|") | set("DrCr") | ({"-"} if trailing_minus else set())
     return sum(c in allowed for c in text) / len(text) >= 0.8 and any(c.isdigit() for c in text)
 
 
@@ -457,7 +504,7 @@ def extract_robust(doc: pymupdf.Document, name: str = "", fixes: bool = False) -
         notes.append(f"ignored {dropped} oversized/rotated (watermark-like) words")
 
     # --- 1. table regions
-    headers = [find_header(lines) for lines in lines_by_page]
+    headers = [find_header(lines) or (_find_header_multiline(lines) if fixes else None) for lines in lines_by_page]
     first_h = next((h for h in headers if h), None)
     regions: list[list[Line]] = []
     for lines, h in zip(lines_by_page, headers):
@@ -478,7 +525,7 @@ def extract_robust(doc: pymupdf.Document, name: str = "", fixes: bool = False) -
                 continue
             is_label = bool(OPENING.search(low_ln) or CLOSING.search(low_ln) or FWD.search(low_ln))
             for w in ln.words:
-                a = parse_amount(w.text)
+                a = _parse_amount_opt(w.text, trailing_minus=fixes)
                 if a and _has_decimals(a) and a.grouping_ok:
                     toks.append(w)
                     if not is_label:
@@ -517,7 +564,7 @@ def extract_robust(doc: pymupdf.Document, name: str = "", fixes: bool = False) -
     ref_cell = next((c for c in (hdr_cells or []) if c.role == "ref"), None)
 
     def aligned(w: Word) -> Cluster | None:
-        if not looks_numericish(w.text):
+        if not looks_numericish(w.text, trailing_minus=fixes):
             return None
         for c in clusters:
             e = w.x1 if c.edge == "x1" else w.x0
@@ -548,12 +595,12 @@ def extract_robust(doc: pymupdf.Document, name: str = "", fixes: bool = False) -
             # amount is a transaction even if its narration says "closing balance transfer"
             label_row = not (fixes and any(r in num_words for r in ("debit", "credit", "amount")))
             if label_row and OPENING.search(low) and "balance" in num_words:
-                a = parse_amount(num_words["balance"].text)
+                a = _parse_amount_opt(num_words["balance"].text, trailing_minus=fixes)
                 if a:
                     summ["opening"] = balance_value(a)
                 continue
             if label_row and CLOSING.search(low) and "balance" in num_words:
-                a = parse_amount(num_words["balance"].text)
+                a = _parse_amount_opt(num_words["balance"].text, trailing_minus=fixes)
                 if a:
                     summ["closing"] = balance_value(a)
                 cur = None
@@ -589,7 +636,7 @@ def extract_robust(doc: pymupdf.Document, name: str = "", fixes: bool = False) -
                         desc_words.append(w)
                 t = Txn(idx=0, page=pno, date=d, date_text=dtxt, value_date=vd, description=_join(desc_words),
                         ref=_join(ref_words) or None, source_text=ln.text, bbox=ln.bbox, notes=notes_row)
-                _fill_amounts_robust(t, num_words, ind_words)
+                _fill_amounts_robust(t, num_words, ind_words, trailing_minus=fixes)
                 rows.append(t)
                 cur, cur_last_y = t, ln.y
             elif cur is not None and body and not num_words:
@@ -684,19 +731,19 @@ def _assign_roles(clusters: list[Cluster], hdr: list[HCell] | None, regions: lis
     return out
 
 
-def _fill_amounts_robust(t: Txn, nw: dict[str, Word], ind_words: list[Word]) -> None:
+def _fill_amounts_robust(t: Txn, nw: dict[str, Word], ind_words: list[Word], trailing_minus: bool = False) -> None:
     for role in ("debit", "credit", "amount", "balance"):
         w = nw.get(role)
         if w is None:
             continue
         t.raw[role] = w.text
-        a = parse_amount(w.text)
+        a = _parse_amount_opt(w.text, trailing_minus=trailing_minus)
         problem = "unparseable" if a is None else ("bad_grouping" if not a.grouping_ok else "")
         if role == "amount":
             ind = ind_words[0].text.lower() if ind_words else ""
             m = re.search(r"\b(dr|cr)\.?$", w.text.lower())
             suffix = m.group(1) if m else (a.suffix.lower() if a and a.suffix else "")
-            if suffix == "dr" or ind in DR_WORDS or w.text.strip().startswith("-"):
+            if suffix == "dr" or ind in DR_WORDS or w.text.strip().startswith("-") or (trailing_minus and w.text.strip().endswith("-")):
                 t.raw["_dir"] = "debit"
             elif suffix == "cr" or ind in CR_WORDS:
                 t.raw["_dir"] = "credit"

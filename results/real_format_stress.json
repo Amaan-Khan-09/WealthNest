@@ -1,0 +1,9 @@
+{
+ "total": 24,
+ "clean_ready": 16,
+ "clean_total": 16,
+ "tampered_caught": 8,
+ "tampered_silent_wrong": 0,
+ "tampered_total": 8,
+ "baseline_tampered_silent_wrong": 8
+}

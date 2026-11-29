@@ -15,8 +15,10 @@ import pymupdf  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from statement_guard.export import to_aa_like, to_csv, to_json  # noqa: E402
+from statement_guard.holdings import holdings_to_csv, holdings_to_json, process_holdings  # noqa: E402
 from statement_guard.models import Status  # noqa: E402
 from statement_guard.money import fmt_indian  # noqa: E402
+from statement_guard.ocr_gate import diagnose_scan  # noqa: E402
 from statement_guard.pipeline import MODES, process  # noqa: E402
 from statement_guard.resolve import (AMOUNT, BALANCE, DUPLICATE, MISSING, apply_amount, apply_balance,  # noqa: E402
                                      apply_missing_row, apply_remove, confirm_previous, explain, read_break)
@@ -60,11 +62,16 @@ def signed_inr(v: Decimal) -> str:
     return ("+" if v > 0 else "−" if v < 0 else "") + f"₹{fmt_indian(abs(v))}"
 
 
+@st.cache_data(show_spinner=False, max_entries=64)
+def process_cached(data: bytes, mode: str, name: str):
+    return process(data, mode=mode, name=name)
+
+
 def load(name: str, data: bytes) -> None:
     st.session_state.view = None
     st.session_state.pdf = data
     st.session_state.name = name
-    st.session_state.stmt = process(data, mode=st.session_state.get("mode", "full_fixed"), name=name)
+    st.session_state.stmt = process_cached(data, mode=st.session_state.get("mode", "full_fixed"), name=name)
     st.session_state.original = st.session_state.stmt
     st.session_state.rev = st.session_state.get("rev", 0) + 1
 
@@ -263,7 +270,7 @@ def anchor_card(stmt) -> None:
 
 def compare_panel(stmt) -> None:
     pdf = st.session_state.get("pdf")
-    base = process(pdf, mode="baseline")
+    base = process_cached(pdf, mode="baseline", name=stmt.source_name)
     guard = st.session_state.original
     money = lambda s, f: sum((getattr(t, f) or Decimal(0) for t in s.txns), Decimal(0))  # noqa: E731
     keys = lambda s: [(t.date, t.debit, t.credit) for t in s.txns]  # noqa: E731
@@ -303,18 +310,55 @@ def why(stmt) -> str:
 
 def batch_view() -> None:
     """Proposed result screen for several statements: which file is ready, which is held, and why."""
-    results = [(n, process((SAMPLES / n).read_bytes(), mode="full_fixed", name=n)) for n in BATCH]
-    ready = sum(s.importable for _, s in results)
-    st.subheader(f"{len(results)} statements checked: {ready} ready, {len(results) - ready} held")
+    mode = st.session_state.get("mode", "full_fixed")
+    results = [(n, (SAMPLES / n).read_bytes()) for n in BATCH]
+    checked = [(n, data, process_cached(data, mode=mode, name=n)) for n, data in results]
+    ready = sum(s.importable for _, _, s in checked)
+    st.subheader(f"{len(checked)} statements checked: {ready} ready, {len(checked) - ready} held")
     st.caption("A proposed result screen, shown with two synthetic statements. Nothing held is imported.")
-    for name, s in results:
+
+    def _family_rollup(items) -> None:
+        verified_bal = sum(((s.closing or Decimal(0)) for _, _, s in items if s.importable), Decimal(0))
+        held_bal = sum(((s.closing or Decimal(0)) for _, _, s in items if not s.importable), Decimal(0))
+        f1, f2, f3 = st.columns(3)
+        f1.metric("Verified family cash balance", inr(verified_bal))
+        f2.metric("Quarantined (held out of net worth)", inr(held_bal))
+        f3.metric("Protected accounts", f"{sum(s.importable for _, _, s in items)} / {len(items)} ready")
+
+    _family_rollup(checked)
+    for name, data, s in checked:
         with st.container(border=True):
             left, right = st.columns([5, 1])
             left.markdown(f"{'✅ **Ready**' if s.importable else '⛔ **Held**'}  ·  `{name}`")
             left.text(why(s))
             if right.button("Open", key=f"open_{name}", width="stretch"):
-                load(name, (SAMPLES / name).read_bytes())
+                load(name, data)
                 st.rerun()
+
+    st.divider()
+    st.markdown("**Check your own synthetic batch (multiple PDFs)**")
+    uploads = st.file_uploader("Upload multiple synthetic bank-statement PDFs", type=["pdf"],
+                               accept_multiple_files=True, key="batch_uploads")
+    if uploads:
+        up_results = []
+        for idx, up in enumerate(uploads):
+            if up.size > MAX_UPLOAD_MB * 1_000_000:
+                st.error(f"`{up.name}` is larger than {MAX_UPLOAD_MB} MB.")
+                continue
+            raw = up.getvalue()
+            up_results.append((idx, up.name, raw, process_cached(raw, mode=mode, name=up.name)))
+        if up_results:
+            up_ready = sum(s.importable for _, _, _, s in up_results)
+            st.caption(f"Uploaded batch: {up_ready} ready, {len(up_results) - up_ready} held.")
+            _family_rollup([(n, raw, s) for _, n, raw, s in up_results])
+            for idx, name, raw, s in up_results:
+                with st.container(border=True):
+                    left, right = st.columns([5, 1])
+                    left.markdown(f"{'✅ **Ready**' if s.importable else '⛔ **Held**'}  ·  `{name}`")
+                    left.text(why(s))
+                    if right.button("Open", key=f"open_up_{idx}_{name}", width="stretch"):
+                        load(name, raw)
+                        st.rerun()
 
 
 # ---------------------------------------------------------------------------- sidebar
@@ -391,7 +435,7 @@ if st.session_state.get("pdf") and stmt.status != Status.UNSUPPORTED and stmt.mo
     if st.toggle("Compare with a parser that has no checks", key="compare"):
         compare_panel(stmt)
 
-tab_res, tab_fix, tab_exp = st.tabs(["All checks", "Review & edit", "Export"])
+tab_res, tab_fix, tab_exp, tab_cas = st.tabs(["All checks", "Review & edit", "Export", "CAS Holdings (PoC)"])
 
 with tab_res:
     errs = stmt.errors()
@@ -426,6 +470,11 @@ with tab_res:
                                    for r in stmt.repairs]), hide_index=True, width="stretch")
     if stmt.layout_notes:
         st.caption("Layout notes: " + "; ".join(stmt.layout_notes))
+    if stmt.status == Status.UNSUPPORTED and st.session_state.get("pdf"):
+        diag = diagnose_scan(st.session_state["pdf"])
+        dpi_str = f"{diag.median_dpi:.0f} median DPI" if diag.median_dpi is not None else "no raster DPI"
+        st.caption(f"Scan diagnostics: {diag.pages} page(s), {diag.total_words} text-layer words, "
+                   f"{diag.image_count} image(s) ({dpi_str}). {diag.recommendation}")
     st.caption(f"Pipeline: {stmt.mode} · {stmt.runtime_ms:.0f} ms · {stmt.page_count} page(s)")
 
 with tab_fix:
@@ -471,3 +520,52 @@ with tab_exp:
         st.warning("Import export is disabled while the statement is unresolved.")
         st.download_button("Download diagnostics JSON (NOT import-ready)", to_json(stmt), file_name="diagnostics.json",
                            mime="application/json")
+
+with tab_cas:
+    st.caption("Mutual-fund CAS & Demat holdings verification: checks unit rollforward, "
+               "units × NAV/price = market value, and AMC/portfolio totals. Separate from the locked bank benchmark.")
+    from bench.holdings_eval import make_holdings_case
+
+    hc1, hc2, hc3 = st.columns(3)
+    if hc1.button("Sample: Clean CAS", key="cas_sample_clean", width="stretch"):
+        cas_pdf, _ = make_holdings_case("C2", "clean", 5001)
+        st.session_state["cas_pdf"] = cas_pdf
+        st.session_state["cas_stmt"] = process_holdings(cas_pdf, name="cas_multiline_clean.pdf")
+    if hc2.button("Sample: Valuation mismatch", key="cas_sample_val", width="stretch"):
+        cas_pdf, _ = make_holdings_case("C1", "valuation_mismatch", 5003)
+        st.session_state["cas_pdf"] = cas_pdf
+        st.session_state["cas_stmt"] = process_holdings(cas_pdf, name="cas_valuation_mismatch.pdf")
+    if hc3.button("Sample: Demat equity break", key="cas_sample_demat", width="stretch"):
+        cas_pdf, _ = make_holdings_case("D1", "unit_rollforward_break", 5015)
+        st.session_state["cas_pdf"] = cas_pdf
+        st.session_state["cas_stmt"] = process_holdings(cas_pdf, name="demat_break.pdf")
+
+    cas_up = st.file_uploader("Or upload a synthetic CAS/Demat PDF", type=["pdf"], key="cas_upload")
+    if cas_up is not None:
+        cas_bytes = cas_up.getvalue()
+        st.session_state["cas_pdf"] = cas_bytes
+        st.session_state["cas_stmt"] = process_holdings(cas_bytes, name=cas_up.name)
+    cas = st.session_state.get("cas_stmt")
+    if cas is not None:
+        st.info(f"Holdings status: `{cas.status.value}` · {len(cas.holdings)} holding(s) · "
+                f"declared total {inr(cas.declared_portfolio_total)} · {len(cas.errors())} error(s)")
+        first_err = next((f for f in cas.errors() if f.row_idx is not None), None)
+        if first_err is not None and first_err.row_idx < len(cas.holdings):
+            bad_h = cas.holdings[first_err.row_idx]
+            if bad_h.bbox and st.session_state.get("cas_pdf"):
+                st.image(crop_png(st.session_state["cas_pdf"], bad_h.page, bad_h.bbox),
+                         caption=f"Page {bad_h.page} · {first_err.code}: {first_err.message}")
+        if cas.holdings:
+            st.dataframe(pd.DataFrame([{
+                "amc": h.amc, "folio": h.folio, "isin": h.isin,
+                "closing_units": str(h.closing_units), "nav": str(h.nav), "market_value": str(h.market_value),
+            } for h in cas.holdings]), hide_index=True, width="stretch")
+        if cas.errors():
+            st.dataframe(pd.DataFrame([{"row": (str(f.row_idx + 1) if f.row_idx is not None else "summary"),
+                                        "check": f.code, "why": f.message} for f in cas.errors()]),
+                         hide_index=True, width="stretch")
+        if cas.importable:
+            st.download_button("Download CAS JSON (import-ready)", holdings_to_json(cas),
+                               file_name="holdings.json", mime="application/json", key="dl_cas_json")
+            st.download_button("Download CAS CSV", holdings_to_csv(cas),
+                               file_name="holdings.csv", mime="text/csv", key="dl_cas_csv")

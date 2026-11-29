@@ -13,7 +13,7 @@ import time
 from decimal import Decimal
 from pathlib import Path
 
-from statement_guard.isolated import process_isolated
+from statement_guard.isolated import WarmWorkerPool, process_isolated
 from statement_guard.pipeline import process
 
 from .generator import LAYOUTS, build_ledger, render_pdf
@@ -65,12 +65,17 @@ def main() -> None:
     ms = [timed(process, f)[0] for f in files * 3]
     wall = time.perf_counter() - t0
     iso = [timed(process_isolated, f)[0] for f in files[:20]]
+    with WarmWorkerPool() as pool:
+        pool.process(files[0])                                            # warm worker
+        warm_iso = [timed(pool.process, f)[0] for f in files[:20]]
     big_ms, big = timed(process, long_statement(1200))
     res = {
         "machine": f"{platform.system()} {platform.release()}, {platform.processor() or platform.machine()}, Python {platform.python_version()}",
         "in_process": {"runs": len(ms), "files_per_second_one_core": round(len(ms) / wall, 1),
                        "ms_median": round(statistics.median(ms), 1), "ms_p95": round(pct(ms, 0.95), 1), "ms_max": round(max(ms), 1)},
         "isolated_new_process_per_file": {"runs": len(iso), "ms_median": round(statistics.median(iso)), "ms_max": round(max(iso))},
+        "isolated_warm_worker_pool": {"runs": len(warm_iso), "ms_median": round(statistics.median(warm_iso), 1),
+                                      "ms_max": round(max(warm_iso), 1)},
         "long_statement": {"rows": len(big.txns), "pages": big.page_count, "status": big.status.value, "ms": round(big_ms)},
         "peak_memory_mb_parent_process": round(peak_memory_mb() or 0),
     }
