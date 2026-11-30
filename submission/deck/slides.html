@@ -71,31 +71,28 @@
 
 <!-- 2 LIVE APP AUDIT -->
 <section class="slide">
-  <div class="kicker">Live-app audit · our Android walkthrough, 26 Nov 2026 (v3.0.2) and a follow-up session</div>
-  <h1>The app asks for statements. While parsing, we saw only a count</h1>
-  <div class="cols" style="gap:26px; margin-top:4px">
+  <div class="kicker">Live-app audit · ~34 min Android walkthrough (26 Nov &amp; 30 Nov 2026, synthetic PDFs only)</div>
+  <h1>Clean PDFs failed silently; a broken statement reached &ldquo;Accept &amp; import&rdquo;</h1>
+  <div class="cols" style="gap:24px; margin-top:4px">
     <div class="col">
       <img src="../../docs/audit/img/obs1_dashboard_copy.png" style="width:82%; margin:0 auto 6px; border-radius:8px">
-      <img src="../../docs/audit/img/obs4a_bank_add_account.png" style="width:66%; margin:0 auto 6px; border:1px solid #e3e2dd; border-radius:8px">
-      <img src="../../docs/audit/img/obs4b_import_bank_statement.png" style="width:66%; margin:0 auto; border:1px solid #e3e2dd; border-radius:8px">
-      <p style="font-size:16px; margin-top:9px"><span class="tag obs">OBSERVED 1</span> "Upload your bank statements" links only <b>Add PAN</b>. Import sits under <b>Bank Accounts → Add via statement import → Import Bank statement</b>.</p>
-      <p style="font-size:14.5px; color:#52514e"><b>Change we propose:</b> an upload action beside the invitation.</p>
+      <img src="../../docs/audit/img/obs4b_import_bank_statement.png" style="width:72%; margin:0 auto 6px; border:1px solid #e3e2dd; border-radius:8px">
+      <p style="font-size:15.5px; margin-top:8px"><span class="tag obs">OBSERVED 1</span> Header asks to <b>upload bank statements</b> but links only <b>Add PAN</b>. Upload sits under <b>Bank Accounts &rarr; + &rarr; Statement Import</b>. At onboarding, 3 NPS sources &amp; KFintech were down.</p>
+      <p style="font-size:14.5px; color:#52514e"><span class="tag proto">PROPOSED</span> Put upload directly beside the invitation.</p>
     </div>
     <div class="col">
       <img src="../../docs/audit/img/obs5_parsing_status.png" style="width:100%; border-radius:8px">
-      <p style="font-size:17.5px; margin-top:12px"><span class="tag obs">OBSERVED 2</span> The Investment tab showed "<b>2 Statements are being parsed</b>" with a refresh icon. That screen shows no file name, account or progress.</p>
-      <div class="card blue" style="margin-top:8px"><p style="font-size:16px; margin:0"><b>Change we propose:</b> when parsing ends, show each file as ready or held, with the row and the reason (slide 5).</p></div>
-      <p style="font-size:15px; margin-top:12px"><span class="tag obs">ALSO OBSERVED</span> PAN can be skipped ("I'll do it later"). Other add-account screens list document imports: EPF passbook, life and general insurance.</p>
-      <p style="font-size:14.5px; color:#52514e"><span class="tag hyp">INFERENCE</span> someone who defers PAN depends on document import, so its result has to be trustworthy.</p>
+      <p style="font-size:16px; margin-top:10px"><span class="tag obs">OBSERVED 2</span> <code>1_clean_statement.pdf</code> showed <b>&ldquo;1 Statement is being parsed&rdquo;</b> for ~2 min, then ended with only a toast: <b>&ldquo;Parsing failed for 1 statement&rdquo;</b> (no file name, reason, or retry).</p>
+      <div class="card blue" style="margin-top:8px"><p style="margin:0; font-size:15.5px"><span class="tag proto">PROPOSED</span> Show per-file <b>Ready</b>, <b>Held</b> (with exact row &amp; gap), or <b>Unsupported</b> with actionable next steps (slide 5).</p></div>
     </div>
     <div class="col">
-      <img src="../../docs/audit/img/obs3_institutions_down.png" style="width:62%; margin:0 auto; border-radius:8px">
-      <p style="font-size:16.5px; margin-top:10px"><span class="tag obs">OBSERVED 3</span> At the mobile-number step, three NPS sources and KFintech mutual funds were "<b>currently down</b>".</p>
-      <p style="font-size:14.5px; color:#52514e"><span class="tag hyp">INFERENCE</span> when linking is unavailable, a dependable document import is the other way in.</p>
+      <div class="card red" style="margin-bottom:10px"><p style="margin:0; font-size:15.5px"><span class="tag obs">OBSERVED 3</span> <code>3_missing_row_caught.pdf</code> (missing &#8377;1.43L salary on 21 May) parsed to <b>&ldquo;1 account discovered &rarr; Review&rdquo;</b> (Northbridge Bank, &#8377;7.79L) with an active <b>Accept &amp; import</b> button and <b>zero mismatch warning</b>. Edit covers account metadata only.</p></div>
+      <div class="card" style="margin-bottom:10px"><p style="margin:0; font-size:15.5px"><span class="tag obs">OBSERVED 4</span> <code>5_scanned_image_only.pdf</code> parsed via backend OCR (Kaveri Co-op Bank, &#8377;18.74L); excluding it required manual refresh before Net Worth dropped to 0.</p></div>
+      <p style="font-size:14.5px; color:#52514e"><span class="tag hyp">INFERENCE</span> Backend parses scans/PDFs without arithmetic reconciliation before <b>Accept &amp; import</b>.</p>
     </div>
   </div>
-  <div class="foot"><span>Cropped to remove personal details. <b>Not observed:</b> choosing a file, accepted formats, the parsed result, errors, review or retry. No claim is made about them.</span><span>2</span></div>
-  <aside class="notes">Quote the status line. Say clearly that you did not see what came after it.</aside>
+  <div class="foot"><span>Cropped screenshots only; no real financial data. Sherpa (Beta) reply screens blanked on Android capture and are not claimed.</span><span>2</span></div>
+  <aside class="notes">Contrast observed 1-clean failure vs observed 3-missing-row passing straight to Accept & import with no warning.</aside>
 </section>
 
 <!-- 3 PROBLEM + STRONGEST RESULT -->

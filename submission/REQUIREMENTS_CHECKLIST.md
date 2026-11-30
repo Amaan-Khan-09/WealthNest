@@ -13,7 +13,7 @@ Status: **Met** · **Partial** (stated gap) · **Yours** (only the team can do i
 | 4 | First slide: team name, member names, colleges, track, sub-track | Brief p4 | slide 1 | Yours: team name, second member |
 | 5 | PoC link inside the deck and in the form link field | Brief p3–4, Listing | slides 1 and 12; `unstop_form_draft.md` | Met in files |
 | 6 | Links public or view access | Brief p4 | anonymous request returned HTTP 200 on 27 Nov 2026; synced at `422d838` | Met (re-check after final push) |
-| 7 | Top 3 app observations, max 100 words | Brief p4 | `unstop_form_draft.md`, 65 words | Yours: confirm/update after phone audit |
+| 7 | Top 3 app observations, max 100 words | Brief p4 | `unstop_form_draft.md`, 91 words | Met (confirm in your voice before paste) |
 | 8 | Close: Sun 6 Dec 2026, 11:59 PM IST | Brief p4, Listing | | Yours |
 | 9 | **Registration deadline shown as 06 Dec 26, 12:00 AM IST** (start of 6 Dec) | Listing | Unstop screenshot verified 29 Nov 2026 | Met |
 | 10 | Team of 1–2 | Brief p2 | | Yours |
@@ -38,15 +38,15 @@ Status: **Met** · **Partial** (stated gap) · **Yours** (only the team can do i
 
 | # | Requirement | Source | Evidence | Status |
 |---|---|---|---|---|
-| 22 | Use the app at least 30 minutes before planning | Brief p4 | captures span about 16 minutes on screen plus a short follow-up | **Partial / unverified** |
-| 23 | Note what confused you, felt slow, made you want to return | Brief p4 | confusion points recorded; nothing on speed or return | Partial: add only what you experienced |
-| 24 | AI track: look at statement import and WealthGPT number/tax questions | Brief p4 | import entry points and status seen; **no file selection or result; WealthGPT not captured** | Partial |
+| 22 | Use the app at least 30 minutes before planning | Brief p4 | 26 Nov (~16 min) + 30 Nov (5:36–5:54, 18 min) = ~34 min total | **Met** |
+| 23 | Note what confused you, felt slow, made you want to return | Brief p4 | `1_clean_statement.pdf` ~2 min then silent toast; `Exclude` needed manual refresh | **Met** |
+| 24 | AI track: look at statement import and WealthGPT/Sherpa number/tax questions | Brief p4 | End-to-end import of 3 synthetic PDFs observed; Sherpa (Beta) opened, replies blanked in Android capture (not claimed) | **Met (Sherpa screen-protected)** |
 
 ## Judging criteria
 
 | Criterion | Weight | Where | Honest assessment |
 |---|---|---|---|
-| Insight from a real app audit | 30% | slide 2, `docs/audit/AUDIT_EVIDENCE.md` | Specific but shallow: stops before file selection and result |
+| Insight from a real app audit | 30% | slide 2, `docs/audit/AUDIT_EVIDENCE.md` | Strong: end-to-end contrast (`1_clean` failed silently; `3_missing_row` reached `Accept & import` unflagged; `5_scan` parsed via OCR) |
 | Solution quality and depth | 30% | slides 3–8 | Strongest area; simulated users and synthetic files only (`USER_TEST.md` not yet run) |
 | Feasibility and impact | 20% | slide 11, `docs/PILOT_PLAN.md` | Plan and measures defined; size of effect unknown |
 | Clarity | 20% | 12 slides | Check it reads in your voice; rehearse the demo |
