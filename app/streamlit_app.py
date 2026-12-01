@@ -23,6 +23,7 @@ from statement_guard.pipeline import MODES, process  # noqa: E402
 from statement_guard.resolve import (AMOUNT, BALANCE, DUPLICATE, MISSING, apply_amount, apply_balance,  # noqa: E402
                                      apply_missing_row, apply_remove, confirm_previous, explain, read_break)
 from statement_guard.review import apply_table_edits, table_rows  # noqa: E402
+from app.ui_theme import inject_theme, render_batch_vault_header, render_landing_hero, render_stage_strip  # noqa: E402
 
 SAMPLES = ROOT / "fixtures" / "samples"
 MAX_UPLOAD_MB = 10
@@ -41,8 +42,7 @@ CARD_ORDER = ["balance_break", "date_outside_period", "date_order", "unparsed_nu
               "amount_missing", "layout_bleed"]
 
 st.set_page_config(page_title="Statement Guard", page_icon="🧾", layout="wide")
-# constant CSS only: keep full rupee amounts visible on a 1200 px screen or projector
-st.markdown("<style>[data-testid='stMetricValue']{font-size:1.6rem}</style>", unsafe_allow_html=True)
+inject_theme()
 
 BANNER = {
     Status.READY: ("success", "READY TO IMPORT", "Every check passed. Nothing was auto-changed."),
@@ -315,6 +315,7 @@ def batch_view() -> None:
     checked = [(n, data, process_cached(data, mode=mode, name=n)) for n, data in results]
     ready = sum(s.importable for _, _, s in checked)
     st.subheader(f"{len(checked)} statements checked: {ready} ready, {len(checked) - ready} held")
+    render_batch_vault_header(ready, len(checked))
     st.caption("A proposed result screen, shown with two synthetic statements. Nothing held is imported.")
 
     def _family_rollup(items) -> None:
@@ -398,6 +399,7 @@ if st.session_state.get("view") == "batch":
     batch_view()
     st.stop()
 if stmt is None:
+    render_landing_hero()
     st.info("Pick a sample on the left. For the 90-second demo start with **Two statements at once**.")
     st.stop()
 
@@ -406,6 +408,7 @@ kind, title, sub = BANNER[stmt.status]
 if stmt.mode in ("baseline", "naive") and stmt.status == Status.READY:
     kind, title, sub = UNCHECKED
 getattr(st, kind)(f"**{title}**  \n{sub}")
+render_stage_strip(stmt)
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Rows extracted", len(stmt.txns))
 c2.metric("Opening balance", inr(stmt.opening))
@@ -443,6 +446,9 @@ with tab_res:
         st.subheader(f"{len(errs)} check(s) failed")
         st.dataframe(pd.DataFrame([{"row": (str(f.row_idx + 1) if f.row_idx is not None else "whole statement"),
                                     "check": f.code, "why": f.message} for f in errs]),
+                     column_config={"row": st.column_config.TextColumn(width="small"),
+                                    "check": st.column_config.TextColumn(width="small"),
+                                    "why": st.column_config.TextColumn(width="large")},
                      hide_index=True, width="stretch")
     elif stmt.mode in ("baseline", "naive"):
         st.warning("This pipeline runs **no checks**: whatever it read would be imported.")
