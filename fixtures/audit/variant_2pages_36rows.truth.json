@@ -1,0 +1,24 @@
+{
+ "rows": 36,
+ "pages": 2,
+ "opening": "212437.16",
+ "closing": "490438.39",
+ "money_in": "560082.69",
+ "money_out": "282081.46",
+ "first": {
+  "date": "2025-06-24",
+  "description": "UPI/DR/769575022493/BOOKNEST/okpay/UPI PAYMENT REF",
+  "ref": "545972476382",
+  "debit": "3169.84",
+  "credit": null,
+  "balance": "209267.32"
+ },
+ "last": {
+  "date": "2025-08-07",
+  "description": "INT.PD 45-75-2026 QTR CREDIT",
+  "ref": "672629",
+  "debit": null,
+  "credit": "239.41",
+  "balance": "490438.39"
+ }
+}

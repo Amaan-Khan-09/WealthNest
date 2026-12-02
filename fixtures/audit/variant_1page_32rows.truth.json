@@ -1,0 +1,24 @@
+{
+ "rows": 32,
+ "pages": 1,
+ "opening": "1270987.30",
+ "closing": "1495684.03",
+ "money_in": "491287.59",
+ "money_out": "266590.86",
+ "first": {
+  "date": "2026-04-11",
+  "description": "NEFT-N534448142-ORCHARD HOUSING SOCIETY-SALARY",
+  "ref": "7261481474",
+  "debit": null,
+  "credit": "128316.61",
+  "balance": "1399303.91"
+ },
+ "last": {
+  "date": "2026-05-21",
+  "description": "POS 2716XXXXXX8170 TECHHUB ELECTRONICS",
+  "ref": "94089830",
+  "debit": "14631.30",
+  "credit": null,
+  "balance": "1495684.03"
+ }
+}

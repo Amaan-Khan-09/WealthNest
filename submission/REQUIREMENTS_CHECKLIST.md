@@ -38,7 +38,7 @@ Status: **Met** · **Partial** (stated gap) · **Yours** (only the team can do i
 
 | # | Requirement | Source | Evidence | Status |
 |---|---|---|---|---|
-| 22 | Use the app at least 30 minutes before planning | Brief p4 | 26 Nov (~16 min) + 30 Nov (5:36–5:54, 18 min) = ~34 min total | **Met** |
+| 22 | Use the app at least 30 minutes before planning | Brief p4 | 26 Nov (~16 min) + 30 Nov (18 min) + 2 Dec (~12 min) = ~46 min total | **Met** |
 | 23 | Note what confused you, felt slow, made you want to return | Brief p4 | `1_clean_statement.pdf` ~2 min then silent toast; `Exclude` needed manual refresh | **Met** |
 | 24 | AI track: look at statement import and WealthGPT/Sherpa number/tax questions | Brief p4 | End-to-end import of 3 synthetic PDFs observed; Sherpa (Beta) opened, replies blanked in Android capture (not claimed) | **Met (Sherpa screen-protected)** |
 

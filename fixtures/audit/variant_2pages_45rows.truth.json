@@ -1,0 +1,24 @@
+{
+ "rows": 45,
+ "pages": 2,
+ "opening": "518063.32",
+ "closing": "1066123.63",
+ "money_in": "789732.70",
+ "money_out": "241672.39",
+ "first": {
+  "date": "2026-03-06",
+  "description": "UPI/CR/885826570030/GURPREET SINGH/okpay/UPI",
+  "ref": "712034281273",
+  "debit": null,
+  "credit": "15067.24",
+  "balance": "533130.56"
+ },
+ "last": {
+  "date": "2026-05-07",
+  "description": "IMPS/P2A/077293537090/AMINA KHATUN",
+  "ref": "515822494271",
+  "debit": null,
+  "credit": "36128.31",
+  "balance": "1066123.63"
+ }
+}

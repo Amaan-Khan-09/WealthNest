@@ -29,6 +29,19 @@ Sources (synthetic test files only; raw PDFs contain personal email/phone detail
 `img/s3_accept_and_import.png` (observation 2), `img/s3_feed_jump_19_to_22_may.png` (the list goes 23 May, 22 May, 19 May; no 21 May credit).
 Per-line **balance is not shown** in the account feed or in `Transaction Details` (Debit/Credit, amount, Reference, Date, Description only), so a missing line leaves no visible gap in the balance.
 
+## [OBSERVED] Session 4 (2 Dec 2026, about 5:36 to 5:48 pm; 7 screenshots of the account feed and edit screen)
+
+| File | What happened | Time |
+|---|---|---|
+| `1_clean_statement.pdf` (2 pages, 45 rows) | "Parsing failed for 1 statement" on **both** attempts today (same toast as on 30 Nov) | 85 to 90 s each |
+| `3_missing_row_caught.pdf` (1 page, 26 rows) | Parsed; `Northbridge Bank`, `₹7.79L`, `Accept & import` active | 65 to 75 s |
+
+**Checked line by line against the PDF:** all 26 lines were read correctly (dates, amounts, Dr/Cr, descriptions), and the account balance equals the printed closing balance.
+What the app did **not** do: notice that the lines do not add up (they are ₹1,43,554.84 short) or show any warning. The feed has no balance column.
+The `Edit Account details` screen shows `Current balance 7,79,210` for a printed 7,79,209.90 (`img/s4_balance_rounded_edit.png`); account type and holder name are blank.
+`1_clean_statement.pdf` has therefore failed in **3 of 3** attempts (30 Nov once, 2 Dec twice). The cause is **not known**; our own pipeline reads it in about 60 ms.
+`fixtures/audit/variant_*.pdf` (1 and 2 pages, 26 to 45 rows) were made to find out whether rows or pages matter; results go below once run.
+
 ## [INFERENCE] & [PROPOSED]
 - **[INFERENCE]:** WealthNest appears to run backend parsing (including OCR/VLM on scanned PDFs such as `5_scanned_image_only.pdf`), **without** deterministic balance-chain / opening-to-closing reconciliation gating `Accept & import`.
 - **[PROPOSED]:** Gate `1 account discovered → Review` behind Statement Guard's arithmetic checks: never offer `Accept & import` on a broken balance; show the exact broken row, every consistent explanation, and require confirmation from the user's bank record.

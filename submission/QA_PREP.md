@@ -96,5 +96,10 @@
 
 **So what does your work add to their flow?** WealthNest already parses PDFs and scans (`Kaveri Co-op Bank`), which our key-free local prototype does not. What is missing—and what Statement Guard adds right before `Accept & import`—is deterministic balance/period verification so defective statements like `3_missing_row_caught.pdf` cannot reach Net Worth without explicit bank-record resolution, and failed parses show which file broke and why.
 
+## What the live app got right and wrong
+**Did WealthNest parse badly?** No, and we should say so. On our missing-salary file it read all 26 lines correctly. What it lacked was a check that the lines add up, so the file reached Accept & import with no warning. That is exactly what our layer adds.
+
+**Why did your clean file fail three times?** We do not know. Our own pipeline reads it in about 60 ms, and clean files of 26 to 45 rows on 1 or 2 pages (`fixtures/audit/variant_*.pdf`) all pass here. We report it as an observation (no file name, reason or retry after 85 s to 2 min), not as a diagnosis.
+
 ## Limitations to volunteer
 Synthetic only; no user study yet; real CAMS/KFintech/bank PDFs untested; no bundled OCR engine; single account per PDF; descriptions and in-order dates unverified; a confirmed wrong explanation passes if copied from screen; strict anchoring costs review; worker isolation is not an OS security sandbox.

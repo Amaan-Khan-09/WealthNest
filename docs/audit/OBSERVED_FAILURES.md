@@ -1,0 +1,20 @@
+# What we saw go wrong, and what our project does about each
+
+Observations are from our own uploads of synthetic files to the WealthNest Android app (see `AUDIT_EVIDENCE.md`). We report what was on screen,
+not how the app works inside. Each row below is turned into a requirement for our own project, with a test where it can be tested.
+
+| # | Observed in the live app | Our requirement | Test |
+|---|---|---|---|
+| 1 | A statement 1,43,554.84 short reached **Accept & import** with no warning, although every line was read correctly | Check that opening + in − out = closing and that every running balance follows; hold the file and name the row and the gap | `test_statement_that_does_not_add_up_is_held_and_names_the_row_and_the_gap` |
+| 2 | The line list shows no balance per line, so the gap is invisible | Show the line cut from the PDF, the balance before it and after it, and the unexplained amount | `tests/test_app_smoke.py` (review card) |
+| 3 | The edit screen covers account details only, not transactions | Let the user add, remove or correct a line, then re-run the same checks | `tests/test_resolve.py` |
+| 4 | Our clean 2-page statement failed 3 of 3 times with only "Parsing failed for 1 statement", after 85 s to 2 min | A failure names the file and gives a reason; nothing waits two minutes in silence; the user can retry or fix | `test_a_file_that_cannot_be_read_says_which_file_and_why` |
+| 5 | The edit screen showed the balance as 7,79,210 for a printed 7,79,209.90 | Money is exact to the paisa everywhere, including exports | `test_paise_are_never_rounded_in_any_export` |
+| 6 | Parsing a 1-page, 26-line file took 65 to 75 s | Reading is fast enough to answer in the same screen (about 60 ms in our pipeline; see `results/load_test.json`) | `bench/load_test.py` |
+| 7 | A scanned file parsed and, once accepted, set Net Worth to ₹18.74L | We do not read scans; they are held with a reason, and a reader that can read them must pass the same checks before import | `tests/test_ocr_gate.py` |
+| 8 | What WealthNest did right: all 26 lines were read correctly | Our reader must do at least as well, even on files we hold | `test_every_line_of_the_held_statement_is_still_read_correctly` |
+
+`tests/test_observed_cases.py` also checks that the clean 2-page statement imports with 45 rows and exact totals, and that clean statements of
+26 to 45 rows on 1 or 2 pages (`fixtures/audit/variant_*.pdf`) are all read exactly.
+
+**Limit:** these are our synthetic files. A passing test shows our pipeline handles them; it says nothing about why the live app failed on one of them.

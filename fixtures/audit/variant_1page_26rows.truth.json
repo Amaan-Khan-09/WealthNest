@@ -1,0 +1,24 @@
+{
+ "rows": 26,
+ "pages": 1,
+ "opening": "455369.26",
+ "closing": "440823.79",
+ "money_in": "210710.11",
+ "money_out": "225255.58",
+ "first": {
+  "date": "2026-04-13",
+  "description": "ATM WDL/DELHI/706173",
+  "ref": "118111",
+  "debit": "10000",
+  "credit": null,
+  "balance": "445369.26"
+ },
+ "last": {
+  "date": "2026-04-29",
+  "description": "NEFT-N293740265-NORTHSTAR INSURANCE-SALARY",
+  "ref": "5594965046",
+  "debit": null,
+  "credit": "27910.10",
+  "balance": "440823.79"
+ }
+}
