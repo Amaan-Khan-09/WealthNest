@@ -46,7 +46,7 @@ check would be needed for a supported type (see `docs/audit/PHONE_WALKTHROUGH.md
 
 ## Claims we do not make
 
-- Nothing about how the live WealthNest importer behaves or performs. The "baseline" is our own reproduction of a
-  straightforward parser.
+- Nothing about how the live WealthNest importer works internally. We report only what we saw on screen when uploading synthetic files
+  (`docs/audit/AUDIT_EVIDENCE.md`). The "baseline" is our own reproduction of a straightforward parser.
 - No claim that benchmark accuracy transfers to production statements.
 - Product-impact numbers are hypotheses (see `docs/PILOT_PLAN.md`).

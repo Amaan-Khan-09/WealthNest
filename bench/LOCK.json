@@ -63,6 +63,13 @@
    ],
    "reason": "Dates are now checked against the statement period printed on the file (full_fixed only). Motivated by the pre-registered challenge set (challenge/SPEC.md), which showed 0/45 wrong-period dates held. Generator parameters default to the old behaviour: fixture truth hashes and rendered words unchanged.",
    "affects": "Locked benchmark re-run on dev and holdout: 0 per-case differences in all five arms. Challenge set: wrong-period dates 0/45 -> 45/45 held; unaltered controls held 0/30 before and after."
+  },
+  {
+   "files": [
+    "statement_guard/extract.py (fixes=True only)"
+   ],
+   "reason": "Two-line wrapped table headers and trailing-minus amounts ('5,000.00-') are now read in full_fixed mode (commit 422d838, 29 Nov 2026). Written before the independent HTML/CSS set existed, in response to real-format layout knowledge, not to its results.",
+   "affects": "Locked arm `full` runs fixes=False, so its behaviour is unchanged: `python -m bench.run_eval --split holdout` still gives 87/100 for `full` and 93/100 for `full_fixed` (same as before). New modules (holdings.py, ocr_gate.py, isolated.py, resolve.py) are not part of the locked benchmark path."
   }
  ],
  "integrity": {

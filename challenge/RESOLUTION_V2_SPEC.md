@@ -1,6 +1,6 @@
 # Neighbour-line check: pre-registration
 
-Written before the code, the new reserved cases, or any run on them. **v1** is the card frozen at `0c9dc79`.
+Written before the code, the new reserved cases, or any run on them. **v1** is the card frozen at `eb93ac9`.
 
 ## What informed development (not reserved)
 The first reserved set (`results/resolution_reserved.json`): a user who types the balancing figure as "this line's amount is different"
@@ -18,7 +18,7 @@ reveal the expected value. A mismatch keeps the file held. Line-removal and bala
 Generated only after v2 is committed: `make_fixture`, layouts A to H (index 0 to 7), seeds `910000 + 100*index + k`, same 13 categories per layout
 as the first set (104 files). No code change after generation.
 
-## Measures (same files for previous card `0e820ec`, v1 and v2)
+## Measures (same files for previous card `d2a35c5`, v1 and v2)
 Outcomes per held file: ready and correct / ready and wrong / held. Scripted users act only through the cards.
 
 | User | Behaviour | Prediction for v2 |

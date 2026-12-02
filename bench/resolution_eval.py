@@ -1,4 +1,4 @@
-"""Compare the previous review card (commit 0e820ec) with guided resolution, on the same files.
+"""Compare the previous review card (commit d2a35c5) with guided resolution, on the same files.
 Plan and definitions: challenge/RESOLUTION_SPEC.md.
 
     python -m bench.resolution_eval --set reserved    # generated in memory; run only on frozen code
@@ -83,7 +83,7 @@ def date_card(stmt, flag, truth, user):
 
 
 def previous_card(stmt, flag, truth, user):
-    """0e820ec: one button, 'set this line to the amount the balances imply'."""
+    """d2a35c5: one button, 'set this line to the amount the balances imply'."""
     imp = flag.evidence.get("balances_imply")
     if flag.code != "balance_break" or not imp or D(imp["amount"]) == 0:
         return None

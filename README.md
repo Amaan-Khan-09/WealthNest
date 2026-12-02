@@ -4,7 +4,7 @@ WealthNest National Case Study Challenge 2026: **Product Engineering & AI → Su
 A bank-statement PDF extractor that **checks itself**: it compares every amount and balance with the statement's own arithmetic, holds what does
 not add up, shows the line, and lists every explanation that would fit **without picking one**. *Balancing is not the same as being right.*
 
-> Synthetic data only. No real statement, account or WealthNest data is used anywhere. Nothing here claims how the live WealthNest importer behaves.
+> Synthetic data only. No real statement, account or WealthNest data is used anywhere. The only claims about the live WealthNest app are our own observations from synthetic uploads (`docs/audit/AUDIT_EVIDENCE.md`); nothing is claimed about how it works internally.
 > Status of the submission: see [Open items](#open-items).
 
 ## Quick start
@@ -13,7 +13,7 @@ Tested on Python 3.14 / Windows 11.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                                   # 105 tests
+python -m pytest -q                                   # 108 tests
 python -m statement_guard.cli fixtures/samples/3_missing_row_caught.pdf   # exit code 2 = held
 streamlit run app/streamlit_app.py                    # demo + review flow (http://localhost:8501)
 ```
@@ -24,7 +24,7 @@ streamlit run app/streamlit_app.py                    # demo + review flow (http
 | Build fixtures (seeded) | `python -m bench.make_fixtures` (writes `fixtures/dev`, `fixtures/holdout`); `--check` verifies the lock |
 | Strict integrity lock | `python -m bench.lock --strict` (hashes PDF words/coords, samples, harness, and truth) |
 | Run the benchmark | `python -m bench.run_eval --split holdout` (and `--split dev`) |
-| Independent HTML/CSS set | `python -m bench.independent_eval` → `results/independent_eval.md` (10 blind non-ReportLab PDFs) |
+| Independent HTML/CSS set | `python -m bench.independent_eval` → `results/independent_eval.md` (10 non-ReportLab PDFs; independent renderer, not a blind test) |
 | Validator-only benchmark | `python -m bench.injection_eval` |
 | CAS / Demat holdings PoC | `python -m bench.holdings_eval` → `results/holdings_eval.md` |
 | OCR / VLM gate benchmark | `python -m bench.ocr_gate_eval` → `results/ocr_gate_eval.md` |
@@ -70,7 +70,7 @@ challenge/         pre-registered date/merge/truncation set
 llm/               local-model comparison and failure taxonomy (not in the product path)
 bench/             generator.py  make_fixtures.py  metrics.py  run_eval.py  injection_eval.py  holdings_eval.py  ocr_gate_eval.py  real_format_stress.py  lock.py  report.py  charts.py  LOCK.json
 app/               streamlit_app.py            demo + review UI (batch family rollup + CAS PoC tab)
-tests/             105 tests: money, validator, PDF pipeline, robustness/fuzz, exports/CLI, resolution, holdings, OCR gate, real formats, app smoke
+tests/             108 tests: money, validator, PDF pipeline, robustness/fuzz, exports/CLI, resolution, holdings, OCR gate, real formats, app smoke
 fixtures/          dev/ holdout/ (generated)  samples/ (6 demo PDFs)  audit/
 results/           eval_*.json  RESULTS_TABLES.md  per_case_*.csv  injection.json  holdings_eval.*  ocr_gate_eval.*  real_format_stress.*  llm_taxonomy.md  summary.json
 docs/              SCOPE_DECISION  ARCHITECTURE  RESULTS  RESOLUTION_RESULTS  REVIEW_NOTES  PILOT_PLAN  audit/ (evidence)  img/

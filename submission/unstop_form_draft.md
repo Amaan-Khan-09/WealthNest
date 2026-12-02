@@ -13,12 +13,12 @@
 *(Add your live Streamlit Community Cloud URL beside it once deployed.)*
 
 ## "Top 3 observations from using the app" (max 100 words)
-**Ready to paste (91 words, excluding numbering):**
+**Ready to paste (93 words, list numbers not counted). Edit into your own voice.**
 
 ```
-1. Uploading our clean 2-page synthetic statement showed "1 Statement is being parsed" for ~2 minutes, then failed with only a bottom toast ("Parsing failed for 1 statement")—no file name, error reason, or retry action.
-2. Uploading a defective synthetic statement missing a ₹1,43,554.84 salary credit (broken running balance) reached "1 account discovered → Review" and offered "Accept & import" with zero mismatch warning; edit only covered account metadata, not transactions.
-3. Importing our synthetic scan succeeded (Kaveri Co-op Bank), while excluding it required a manual refresh before Net Worth updated to zero.
+1. Uploading our clean synthetic statement showed "1 Statement is being parsed" for about 2 minutes, then only a toast: "Parsing failed for 1 statement". No file name, reason or retry.
+2. A synthetic statement missing a ₹1,43,554.84 salary credit reached "1 account discovered → Review" with an active "Accept & import". The list jumps from 22 May to 19 May, shows no balance per line, and editing covers only account details.
+3. A synthetic image-only scan parsed, and accepting it set Net Worth to ₹18.74L. After excluding it, the total stayed until a manual refresh.
 ```
 
 Source: Android walkthroughs on `26 Nov 2026` (~16 min) and `30 Nov 2026` (`5:36–5:54`, 18 min) = ~34 min total (`docs/audit/AUDIT_EVIDENCE.md`).

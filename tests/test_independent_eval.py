@@ -1,4 +1,4 @@
-"""Verify the blind independent HTML/CSS evaluation set reproduces with zero silent wrong imports."""
+"""Verify the independent-renderer HTML/CSS evaluation set reproduces with zero silent wrong imports."""
 from __future__ import annotations
 
 from bench.independent_eval import run_independent_eval

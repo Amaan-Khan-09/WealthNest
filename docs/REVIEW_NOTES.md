@@ -71,3 +71,16 @@ because the fixtures contain no such edge cases; they are covered by unit tests 
 | Trailing-minus amounts and 2-line wrapped headers (`fixes=True` only) | Added `_find_header_multiline` and `_parse_amount_opt` in `extract.py` + `bench/real_format_stress.py` | 24 stress PDFs (M1–M4): `16/16` clean exact, `8/8` tampered held (`0` holdout regressions on `full` and `full_fixed`) |
 | LLM row-level error breakdown | `llm/analyze_llm.py` over saved `qwen3:4b` raw outputs (`results/llm_taxonomy.md`) | `51/276` wrong amount cells, `6/276` wrong dates; `LLM + recover + validate` = `1/7` exact, `0/7` silently wrong |
 
+## Fifth round (2 Dec 2026): fixes from an honest scoring pass
+
+| Finding | Fix |
+|---|---|
+| Slide 5 said the live app's post-parse screens were not observed, after the 30 Nov upload test | Slide 2 rebuilt from the 30 Nov screenshots (sanitized crops `docs/audit/img/s3_*.png`); slide 5 shows the observed screen beside our mockup |
+| Commit hashes quoted in specs and results no longer existed on GitHub (history was rewritten on 29 Nov) | Updated: `0e820ec`→`d2a35c5`, `0c9dc79`→`eb93ac9`, `2a70e87`→`a2d5bfe`, `8d90bfd`→`eb79a34`, `661c4d3`→`0160e34`, `aec40ef`→`837cdcb`. Only the references were corrected; no spec text or result changed |
+| The independent set was called "blind" and "un-tuned" | Renamed "independent renderer". The simple parser read 8/10 on it, more than the locked pipeline (4/10); `ind_10` targets two features added the day before. Stated on slide 8 and in `docs/RESULTS.md` |
+| "0 silent wrong imports across all guarded runs" contradicted slide 10 | Reworded to the locked set (0/28) and pointed to the cases we cannot catch |
+| Slide 2 said "Clean PDFs failed" from one file, and called OCR an observation | One file, one try, stated; OCR marked as inference |
+| `LOCK.json` did not list the 29 Nov extractor change | Added (fixes=True only; locked arm unchanged, still 87/100) |
+| README and scope notes said nothing was claimed about the live app | Reworded: only our own observations are claimed |
+| Fallback screenshots and slide 5 showed the old app design | Re-captured from the current app; the batch screen now shows held statements kept out of Family Net Worth |
+

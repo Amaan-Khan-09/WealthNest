@@ -33,6 +33,12 @@ Both shares are unknown on real statements; shadow mode measures them.
 
 Both are **hypotheses to test**; nothing here estimates their value on real statements.
 
+## One measured example of size (synthetic, one file)
+
+In `fixtures/samples/3_missing_row_caught.pdf` the missing ₹1,43,554.84 salary understates money in by 16.4% (₹7,34,408.65 shown against ₹8,77,963.49).
+The printed closing balance still matches, so a balance-only view looks right while income and cash-flow insights are wrong.
+This is one planted defect, not a rate. The pilot measures how often real files do this.
+
 ## Pilot design (assumes WealthNest chooses to run it; not something this repo can do)
 
 1. **Shadow mode first.** Run `statement_guard` alongside the existing importer on statements users *already consented to upload*,

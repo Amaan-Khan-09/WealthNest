@@ -25,6 +25,10 @@ Sources (synthetic test files only; raw PDFs contain personal email/phone detail
 3. **Upload entry & onboarding friction:** Header copy says `"upload your bank statements to get started"` while linking only `Add PAN`; import sits under `Bank Accounts → + → Add via statement import → Import Bank statement` (other options seen at 5:46: NSDL/CDSL, Deposit, EPF Passbook, Savings Scheme). At onboarding (26 Nov), three NPS sources and KFintech mutual funds were `"currently down"`.
 4. **Slow parsing & delayed Net Worth refresh (speed / UX notes):** Clean 2-page PDF took ~2 minutes before failing silently; excluding an imported scan account (`Kaveri Co-op Bank`) took a manual refresh before the top Net Worth header updated from `₹18.74L` to `0`.
 
+**Sanitized crops (top bar with the account name removed):** `img/s3_parsing_failed_toast.png` (observation 1), `img/s3_account_discovered_review.png` and
+`img/s3_accept_and_import.png` (observation 2), `img/s3_feed_jump_19_to_22_may.png` (the list goes 23 May, 22 May, 19 May; no 21 May credit).
+Per-line **balance is not shown** in the account feed or in `Transaction Details` (Debit/Credit, amount, Reference, Date, Description only), so a missing line leaves no visible gap in the balance.
+
 ## [INFERENCE] & [PROPOSED]
 - **[INFERENCE]:** WealthNest appears to run backend parsing (including OCR/VLM on scanned PDFs such as `5_scanned_image_only.pdf`), **without** deterministic balance-chain / opening-to-closing reconciliation gating `Accept & import`.
 - **[PROPOSED]:** Gate `1 account discovered → Review` behind Statement Guard's arithmetic checks: never offer `Accept & import` on a broken balance; show the exact broken row, every consistent explanation, and require confirmation from the user's bank record.

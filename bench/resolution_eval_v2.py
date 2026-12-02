@@ -107,7 +107,7 @@ def render(r: dict) -> str:
            f"{r['files']} synthetic files generated after v2 was committed; the table covers the **{r['held_with_balance_break']} held files "
            "whose running balance breaks**. Scripted users, not people.", "",
            "Each cell: ready and correct / **ready and wrong** / still held.", "",
-           "| Scripted user | Previous (`0e820ec`) | v1 (`0c9dc79`) | v2 |", "|---|---|---|---|"]
+           "| Scripted user | Previous (`d2a35c5`) | v1 (`eb93ac9`) | v2 |", "|---|---|---|---|"]
     for u, (label, _) in USERS.items():
         out.append(f"| {label} | " + " | ".join(cell(r["outcomes"][f"{v}/{u}"]["all"]) for v in ("previous", "v1", "v2")) + " |")
     out += ["", "The older cards have no neighbour question, so the last user behaves there like the informed one, and the two "

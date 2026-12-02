@@ -1,6 +1,6 @@
 # Guided resolution: pre-registration
 
-Written before the new resolution code, the reserved cases, or any run on them. Code at commit `0e820ec` is the **current** version.
+Written before the new resolution code, the reserved cases, or any run on them. Code at commit `d2a35c5` is the **current** version.
 
 ## What informed development (not reserved)
 A probe of the current review card on the existing held-out and dev fixtures: accepting its one-click suggestion

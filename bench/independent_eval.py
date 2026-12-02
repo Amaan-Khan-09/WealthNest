@@ -8,8 +8,10 @@ Why this exists:
   Indian bank-like table structures with explicitly prepared ground-truth ledgers.
 
 Protocol:
-  Run blindly WITHOUT tuning statement_guard/extract.py on these layouts; report all passes
-  and failures honestly in results/independent_eval.md.
+  statement_guard/extract.py was not changed after this set was created (its last change, commit 422d838, is earlier).
+  Report all passes and failures in results/independent_eval.md.
+  Caveats: we wrote the set after the parser, and ind_10 targets two features (two-line headers, trailing minus) added the day
+  before. It tests a different renderer, not an unseen author, so it is not a blind test.
 """
 from __future__ import annotations
 
@@ -241,7 +243,7 @@ def run_independent_eval() -> dict:
     OUT_JSON.write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")
 
     md = [
-        f"# Independent-Format Blind Evaluation ({len(cases)} HTML/CSS PDFs via PyMuPDF Story, non-ReportLab)",
+        f"# Independent-Renderer Evaluation ({len(cases)} HTML/CSS PDFs via PyMuPDF Story, non-ReportLab)",
         "",
         "| Arm | Exact financial docs | Problem docs caught | Silently imported wrong | Review rate |",
         "|---|---|---|---|---|",

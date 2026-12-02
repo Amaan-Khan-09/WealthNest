@@ -20,6 +20,13 @@
   .foot { position: absolute; left: 56px; right: 56px; bottom: 15px; font-size: 12.5px; color: #77766f; display: flex; justify-content: space-between; gap: 18px; }
   .num td.n { font-variant-numeric: tabular-nums; }
   .shot { border: 1px solid #d6d5d0; border-radius: 8px; }
+  .crop { position: relative; overflow: hidden; border: 1px solid #d6d5d0; border-radius: 10px; background: #111; }
+  .crop img { position: absolute; left: 0; width: 100%; }
+  .mock { background: #1b100a; color: #f4e9dc; border-radius: 14px; padding: 12px 14px; border: 1px solid #5a4330; }
+  .mock .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .mock .btn { border: 1px solid #c79a5a; border-radius: 999px; padding: 6px 0; text-align: center; font-size: 14px; flex: 1; }
+  .mock .btn.off { opacity: .35; border-style: dashed; }
+  .redtag { position: absolute; background: #e34948; color: #fff; font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; line-height: 1.25; }
   .pending { background: #fff1b8; color: #6b4a00; border: 1px dashed #c98500; padding: 1px 7px; border-radius: 5px; font-weight: 600; font-size: 0.9em; white-space: nowrap; }
   .cols { display: flex; gap: 28px; }
   .col { flex: 1; min-width: 0; }
@@ -71,28 +78,26 @@
 
 <!-- 2 LIVE APP AUDIT -->
 <section class="slide">
-  <div class="kicker">Live-app audit · ~34 min Android walkthrough (26 Nov &amp; 30 Nov 2026, synthetic PDFs only)</div>
-  <h1>Clean PDFs failed silently; a broken statement reached &ldquo;Accept &amp; import&rdquo;</h1>
-  <div class="cols" style="gap:24px; margin-top:4px">
-    <div class="col">
-      <img src="../../docs/audit/img/obs1_dashboard_copy.png" style="width:82%; margin:0 auto 6px; border-radius:8px">
-      <img src="../../docs/audit/img/obs4b_import_bank_statement.png" style="width:72%; margin:0 auto 6px; border:1px solid #e3e2dd; border-radius:8px">
-      <p style="font-size:15.5px; margin-top:8px"><span class="tag obs">OBSERVED 1</span> Header asks to <b>upload bank statements</b> but links only <b>Add PAN</b>. Upload sits under <b>Bank Accounts &rarr; + &rarr; Statement Import</b>. At onboarding, 3 NPS sources &amp; KFintech were down.</p>
-      <p style="font-size:14.5px; color:#52514e"><span class="tag proto">PROPOSED</span> Put upload directly beside the invitation.</p>
+  <div class="kicker">Live-app audit &middot; about 34 minutes on Android, 26 and 30 Nov 2026 &middot; synthetic PDFs only</div>
+  <h1>A statement missing a &#8377;1.43 lakh salary reached &ldquo;Accept &amp; import&rdquo;</h1>
+  <div class="cols" style="gap:22px; margin-top:6px">
+    <div style="flex:0 0 330px">
+      <div class="crop" style="height:430px"><img src="../../docs/audit/img/s3_feed_jump_19_to_22_may.png" style="bottom:0"></div>
+      <div class="redtag" style="left:352px; top:178px; width:170px">&#9664; the 21 May credit of &#8377;1,43,554.84 should be here</div>
+      <p style="font-size:13.5px; color:#52514e; margin-top:6px">The account feed WealthNest showed after we uploaded <span class="mono">3_missing_row_caught.pdf</span>.</p>
     </div>
-    <div class="col">
-      <img src="../../docs/audit/img/obs5_parsing_status.png" style="width:100%; border-radius:8px">
-      <p style="font-size:16px; margin-top:10px"><span class="tag obs">OBSERVED 2</span> <code>1_clean_statement.pdf</code> showed <b>&ldquo;1 Statement is being parsed&rdquo;</b> for ~2 min, then ended with only a toast: <b>&ldquo;Parsing failed for 1 statement&rdquo;</b> (no file name, reason, or retry).</p>
-      <div class="card blue" style="margin-top:8px"><p style="margin:0; font-size:15.5px"><span class="tag proto">PROPOSED</span> Show per-file <b>Ready</b>, <b>Held</b> (with exact row &amp; gap), or <b>Unsupported</b> with actionable next steps (slide 5).</p></div>
-    </div>
-    <div class="col">
-      <div class="card red" style="margin-bottom:10px"><p style="margin:0; font-size:15.5px"><span class="tag obs">OBSERVED 3</span> <code>3_missing_row_caught.pdf</code> (missing &#8377;1.43L salary on 21 May) parsed to <b>&ldquo;1 account discovered &rarr; Review&rdquo;</b> (Northbridge Bank, &#8377;7.79L) with an active <b>Accept &amp; import</b> button and <b>zero mismatch warning</b>. Edit covers account metadata only.</p></div>
-      <div class="card" style="margin-bottom:10px"><p style="margin:0; font-size:15.5px"><span class="tag obs">OBSERVED 4</span> <code>5_scanned_image_only.pdf</code> parsed via backend OCR (Kaveri Co-op Bank, &#8377;18.74L); excluding it required manual refresh before Net Worth dropped to 0.</p></div>
-      <p style="font-size:14.5px; color:#52514e"><span class="tag hyp">INFERENCE</span> Backend parses scans/PDFs without arithmetic reconciliation before <b>Accept &amp; import</b>.</p>
+    <div style="flex:0 0 120px"></div>
+    <div class="col" style="margin-top:-4px">
+      <p style="font-size:16.5px; margin-bottom:7px"><span class="tag obs">OBSERVED 1</span> <b>Missing salary:</b> &ldquo;1 account discovered &rarr; Review&rdquo;, then an active <b>Accept &amp; import</b>. The list goes 22 May &rarr; 19 May, shows <b>no balance per line</b>, and the pencil edits account details only.</p>
+      <div class="crop" style="height:84px; width:300px; margin-bottom:9px"><img src="../../docs/audit/img/s3_account_discovered_review.png" style="top:-6px"></div>
+      <p style="font-size:16.5px; margin-bottom:7px"><span class="tag obs">OBSERVED 2</span> <b>Clean file:</b> &ldquo;1 Statement is being parsed&rdquo; for about 2 minutes, then only a toast: &ldquo;Parsing failed for 1 statement&rdquo;. No file name, reason or retry. <i>(One file, one try.)</i></p>
+      <div class="crop" style="height:62px; width:300px; margin-bottom:9px"><img src="../../docs/audit/img/s3_parsing_failed_toast.png" style="bottom:0"></div>
+      <p style="font-size:16.5px; margin-bottom:6px"><span class="tag obs">OBSERVED 3</span> <b>Scanned PDF:</b> it parsed, and accepting it set Net Worth to &#8377;18.74L. After excluding it, the total stayed until a manual refresh. <span class="tag hyp">INFERENCE</span> the scan is read by OCR or a vision model.</p>
+      <div class="card blue" style="margin-top:8px; padding:9px 14px"><p style="margin:0; font-size:16.5px"><b>So we propose:</b> run the arithmetic check <i>before</i> Accept &amp; import, and hold the file with the exact line (slide 5).</p></div>
     </div>
   </div>
-  <div class="foot"><span>Cropped screenshots only; no real financial data. Sherpa (Beta) reply screens blanked on Android capture and are not claimed.</span><span>2</span></div>
-  <aside class="notes">Contrast observed 1-clean failure vs observed 3-missing-row passing straight to Accept & import with no warning.</aside>
+  <div class="foot"><span>Our own screenshots, cropped (top bar with the account name removed). We have not seen inside WealthNest. Sherpa (Beta) replies were blanked in our capture and are not claimed.</span><span>2</span></div>
+  <aside class="notes">Lead with the feed picture: point at the gap between 22 May and 19 May. Say it is one file and one try, and that you only report what was on screen.</aside>
 </section>
 
 <!-- 3 PROBLEM + STRONGEST RESULT -->
@@ -148,32 +153,46 @@
     <div class="col card amber"><p style="margin:0; font-size:17px"><b>Why arithmetic cannot catch it:</b> a wrong amount and a missing line can break the running balance in exactly the same way.</p></div>
     <div class="col card"><p style="margin:0; font-size:17px"><b>How often:</b> on 104 new files, accepting the suggestion made <b>17 of 58</b> held files ready and wrong. All 17 had a missing line.</p></div>
   </div>
-  <div class="foot"><span>Real screenshots of our earlier app (commit 0e820ec) &middot; fixtures/samples/3_missing_row_caught.pdf, a file chosen to illustrate</span><span>4</span></div>
+  <div class="foot"><span>Real screenshots of our earlier app (commit d2a35c5) &middot; fixtures/samples/3_missing_row_caught.pdf, a file chosen to illustrate</span><span>4</span></div>
   <aside class="notes">Say "this was our bug; we found it and measured it". This is the moment the panel should remember.</aside>
 </section>
 
 <!-- 5 NEW REVIEW -->
 <section class="slide">
-  <div class="kicker">Proposed improvement &middot; running prototype, synthetic statements</div>
-  <h1>Now: the line, every explanation that fits, and nothing filled in for you</h1>
-  <div class="cols" style="gap:22px">
-    <div class="col" style="flex:0 0 600px">
-      <img class="shot" src="../../docs/img/deck/card_evidence.png" style="width:585px">
+  <div class="kicker">Proposed improvement &middot; our mockup and our running prototype, synthetic statements</div>
+  <h1>Check before &ldquo;Accept &amp; import&rdquo;: hold the file, show the line, ask the record</h1>
+  <div class="cols" style="gap:20px; margin-top:4px">
+    <div style="flex:0 0 330px">
+      <h2 style="font-size:16px">Today, as we saw it</h2>
+      <div class="crop" style="height:92px"><img src="../../docs/audit/img/s3_account_discovered_review.png" style="top:-4px"></div>
+      <p style="font-size:14px; color:#52514e; margin:4px 0 8px">Review &rarr; Accept &amp; import, no warning.</p>
+      <h2 style="font-size:16px">Proposed <span class="tag proto">MOCKUP, not a WealthNest screen</span></h2>
+      <div class="mock">
+        <div class="row"><b style="font-size:16px">Northbridge Bank</b><b>&#8377;7.79L</b></div>
+        <div style="font-size:12.5px; opacity:.7">Deposit A/c XX4321</div>
+        <div style="margin:8px 0; padding:7px 9px; background:#4a2a10; border:1px solid #e0a040; border-radius:8px; font-size:13.5px"><b>&#9888; Held: 1 line to check.</b> Not counted in Family Net Worth yet.</div>
+        <div style="font-size:13px; line-height:1.35">22 May: balance moved by +&#8377;1,42,381.91, but this line says &minus;&#8377;1,172.93.</div>
+        <div style="display:flex; gap:8px; margin-top:10px"><div class="btn">Check the line</div><div class="btn">Decline</div><div class="btn off">Accept</div></div>
+      </div>
+    </div>
+    <div style="flex:0 0 470px">
+      <h2 style="font-size:16px">Our prototype of &ldquo;Check the line&rdquo;</h2>
+      <img class="shot" src="../../docs/img/deck/card_evidence.png" style="width:470px">
     </div>
     <div class="col">
-      <ol style="font-size:15.5px; margin-top:0">
-        <li><b>Evidence:</b> the line cut from the PDF, what was read from it, and the gap.</li>
-        <li><b>Explanations:</b> each is tried and re-checked. Here two would pass.</li>
-        <li><b>Record:</b> the user picks one and types the values, or leaves the file held (the default).</li>
-        <li><b>One more fact:</b> what the record shows just before this line. If it does not fit the explanation, nothing is applied.</li>
-        <li><b>Re-check:</b> same checks; the edit is logged and the change shown.</li>
+      <ol style="font-size:15px; margin-top:0; padding-left:20px">
+        <li><b>Evidence:</b> the line cut from the PDF and the gap.</li>
+        <li><b>Explanations:</b> each one is tried and re-checked. Here two would pass.</li>
+        <li><b>Record:</b> the user picks one and types the values, or leaves it held (the default).</li>
+        <li><b>One more fact</b> from the bank record, for example what is just before this line.</li>
+        <li><b>Re-check:</b> same checks; the edit is logged.</li>
       </ol>
-      <img class="shot" src="../../docs/img/deck/record_question.png" style="width:88%; margin-top:4px">
-      <img class="shot" src="../../docs/img/deck/what_changed.png" style="width:88%; margin-top:6px">
+      <img class="shot" src="../../docs/img/deck/record_question.png" style="width:100%; margin-top:4px">
+      <p style="font-size:13.5px; color:#52514e; margin-top:6px">With several files, held ones are kept out of the family total until fixed.</p>
     </div>
   </div>
-  <div class="foot"><span>With two files, each shows ready or held with one reason. What the live app shows after parsing was not observed.</span><span>5</span></div>
-  <aside class="notes">Run it live: "Two statements at once", open the held one, choose "missing", type the values.</aside>
+  <div class="foot"><span>The mockup is our design, not a WealthNest screen. Prototype screenshots are from our running app, synthetic statements.</span><span>5</span></div>
+  <aside class="notes">Start the live demo here: "Two statements at once", open the held one, choose "missing", type the values.</aside>
 </section>
 
 <!-- 6 RESOLUTION RESULT -->
@@ -215,23 +234,23 @@
 
 <!-- 8 BENCHMARK -->
 <section class="slide">
-  <div class="kicker">Evaluation method &middot; locked ReportLab holdout + blind HTML/CSS independent set</div>
+  <div class="kicker">Evaluation method &middot; locked ReportLab holdout + independent-renderer HTML/CSS set (ours, not blind)</div>
   <h1>Checks stop wrong imports. Layout learning makes review affordable.</h1>
   <div class="cols">
     <div class="col" style="flex:1.08"><img src="../../docs/img/decomposition.png" style="width:100%">
       <p style="font-size:14px; color:#52514e; margin-top:5px">"Ready &amp; correct" in A is 23 (not 32): 9 files had planted source defects.</p></div>
     <div class="col" style="flex:0.92">
       <table style="font-size:15px">
-        <tr><th style="width:125px">Benchmark</th><th>Result (0 silent wrong imports across all guarded runs)</th></tr>
+        <tr><th style="width:125px">Benchmark</th><th>Result</th></tr>
         <tr><td><b>Locked Holdout</b><br>(100 PDFs, 4 unseen layouts)</td><td>32 &rarr; 67 (columns learned) &rarr; <b>87/100</b> exact (repaired). 16/72 good docs held (no opening/closing); post-lock fixes (separate): <b>93/100</b>.</td></tr>
-        <tr><td><b>Independent HTML/CSS</b><br>(10 non-ReportLab PDFs, blind)</td><td>Baseline: 4/4 defective passed. Locked <code>full</code>: <b>4/10</b> exact (6 held safely, 0 wrong). <code>full_fixed</code> (un-tuned): <b>10/10</b> exact, 2/2 defective held.</td></tr>
+        <tr><td><b>Independent renderer</b><br>(10 HTML/CSS PDFs we wrote after the parser)</td><td>Simple parser: <b>8/10</b> right, but all 4 problem files imported. Locked pipeline: <b>4/10</b> right, 6 held safely, 0 wrong. <code>full_fixed</code>: <b>10/10</b>. The parser was not changed after the set was written, but 2 of its layouts target features added a day earlier, so this is not a blind test.</td></tr>
         <tr><td><b>Strict Lock</b></td><td>PDF words/coords, truth, generator, scorer &amp; runner hashed in <span class="mono">LOCK.json</span>.</td></tr>
       </table>
-      <div class="card green" style="margin-top:10px"><p style="margin:0; font-size:15.5px"><b>Takeaway:</b> checks alone hold bad files (<code>0/28</code> silent errors); column learning + evidence repair cuts unnecessary review from 52% to 22%.</p></div>
+      <div class="card green" style="margin-top:10px"><p style="margin:0; font-size:15.5px"><b>Takeaway:</b> on the locked set the checks marked <code>0/28</code> wrong files ready, and column learning plus repair cuts unnecessary review from 52% to 22%. The wrong files we <i>cannot</i> catch are on slide 10.</p></div>
     </div>
   </div>
   <div class="foot"><span>python -m bench.run_eval --split holdout &middot; python -m bench.independent_eval &middot; python -m bench.lock --strict</span><span>8</span></div>
-  <aside class="notes">Highlight 87 locked vs 93 post-lock, and the blind HTML/CSS failure of locked full (4/10) vs full_fixed (10/10).</aside>
+  <aside class="notes">Say it plainly: on the independent set the simple parser beat the locked pipeline (8/10 vs 4/10) but imported every bad file; the locked pipeline held what it could not read. The set is ours and not blind.</aside>
 </section>
 
 <!-- 9 AI -->
@@ -252,8 +271,8 @@
       <div class="card green" style="margin-top:14px"><p style="margin:0; font-size:18.5px"><b>Our checks applied to the model's output:</b> 6/6 wrong files held, each by a balance or totals check; the 1 correct file passed.</p></div>
     </div>
     <div class="col" style="flex:0.8">
-      <div class="card" style="margin-bottom:10px"><p style="margin:0; font-size:16px"><b>Error breakdown:</b> 51/276 wrong amounts, 6/276 wrong dates, 6 missed / 5 extra rows. Adding bounded recovery + validation gave <b>0/7</b> silently wrong.</p></div>
-      <div class="card blue" style="margin-bottom:10px"><p style="margin:0; font-size:16px"><b>External OCR/VLM gate</b> <span class="tag proto">BUILT</span> <code>ocr_gate.py</code> checks DPI/contrast and forces any reader through <code>validate()</code>: across <b>144</b> noisy runs, <b>0/120</b> wrong outputs passed and <b>22/24</b> OCR confusables repaired safely.</p></div>
+      <div class="card" style="margin-bottom:10px"><p style="margin:0; font-size:16px"><b>Error breakdown:</b> 51/276 wrong amounts, 6/276 wrong dates, 6 rows unmatched (1 dropped, 5 too garbled to align). Adding bounded recovery + validation gave <b>0/7</b> silently wrong.</p></div>
+      <div class="card blue" style="margin-bottom:10px"><p style="margin:0; font-size:16px"><b>Gate for an OCR or vision reader</b> <span class="tag proto">BUILT, simulated</span> <code>ocr_gate.py</code> forces any reader's rows through the same checks. We injected errors into <b>144</b> runs (no real OCR was run): <b>0/120</b> wrong outputs passed; <b>22/24</b> single-character mix-ups repaired safely.</p></div>
       <div class="card amber"><p style="margin:0; font-size:15.5px"><b>Scope note:</b> one 4B model, one prompt, 7 files (95% CI for 1/7: 3–51%). Larger or hosted models may do much better. No trained model runs in our core path.</p></div>
     </div>
   </div>
@@ -281,10 +300,11 @@
     </div>
     <div class="col">
       <ul style="font-size:16.5px; line-height:1.45">
-        <li><b>Real bank PDFs unmeasured:</b> tested on 7 ReportLab layouts, 10 blind HTML/CSS PDFs, and 24 stress PDFs (all synthetic).</li>
+        <li><b>Real bank PDFs unmeasured:</b> tested on 7 ReportLab layouts, 10 independent-renderer PDFs and 24 stress PDFs, all made by us.</li>
         <li><b>Holdings PoC separate:</b> <code>holdings.py</code> passes 30/30 synthetic CAS/Demat checks; real CAMS/KFintech PDFs untested.</li>
         <li><b>No bundled OCR:</b> scans fail safe to <code>UNSUPPORTED</code> with DPI/contrast diagnostics; <code>ocr_gate.py</code> gates external readers.</li>
         <li><b>Review burden &amp; user study:</b> unanchored files always wait; 5-person human study pending (scripted only so far).</li>
+        <li><b>WealthNest reads scans, we hold them.</b> Our layer is meant to sit on top of their parser, not replace it.</li>
         <li><b>Isolation boundary:</b> <code>WarmWorkerPool</code> runs at 19.9 ms median with timeouts, not an OS security sandbox.</li>
       </ul>
     </div>
@@ -296,10 +316,10 @@
 <!-- 11 PILOT -->
 <section class="slide">
   <div class="kicker">Feasibility and impact &middot; integration point &amp; four-week shadow-mode pilot</div>
-  <h1>Gate imports before they reach Family Net Worth; target &le;20% review burden</h1>
+  <h1>Gate imports before Family Net Worth; keep review under 20%</h1>
   <div style="display:flex; gap:8px; margin:2px 0 12px; font-size:14.5px; align-items:center">
     <div class="card" style="padding:7px 10px"><b>PDF Upload</b></div><span>&rarr;</span>
-    <div class="card blue" style="padding:7px 10px"><b>WealthNest Parse + Statement Guard</b> (14.5 ms in-proc / 19.9 ms warm worker)</div><span>&rarr;</span>
+    <div class="card blue" style="padding:7px 10px"><b>WealthNest's parser (existing) + our check</b> (14.5 ms in-process, 19.9 ms warm worker)</div><span>&rarr;</span>
     <div class="card green" style="padding:7px 10px"><b>READY</b> &rarr; Net Worth &amp; Insights</div>
     <div class="card amber" style="padding:7px 10px"><b>HELD</b> &rarr; Review Card</div>
     <div class="card red" style="padding:7px 10px"><b>UNSUPPORTED</b> &rarr; Re-upload</div>
@@ -311,7 +331,7 @@
   </div>
   <div class="cols" style="margin-top:12px">
     <div class="col"><p style="font-size:15.5px"><b>Operational cost:</b> Python + PyMuPDF on CPU (no keys/GPU), 89 MB peak, 382 ms for 1,200 rows. <code>WarmWorkerPool</code> adds ~5 ms vs in-process. Still needed: OS sandboxing &amp; mobile review UI.</p></div>
-    <div class="col"><p style="font-size:15.5px"><span class="tag hyp">HYPOTHESIS</span> <b>Impact model:</b> prevented bad imports/1,000 = 1,000 &times; baseline error rate &times; check catch rate. Shadow mode measures both (all impact claims wait for pilot data).</p></div>
+    <div class="col"><p style="font-size:15.5px"><span class="tag hyp">HYPOTHESIS</span> <b>How much?</b> Bad imports prevented per 1,000 = 1,000 &times; share read wrongly today &times; share we stop; shadow mode measures both. <b>One synthetic file:</b> the missing salary understates money in by &#8377;1,43,554.84 (16%) while the closing balance still matches, so Net Worth looks right and cash-flow insights are wrong.</p></div>
   </div>
   <div class="foot"><span>docs/PILOT_PLAN.md &middot; integration boundary is proposed based on public ReBIT/AA deposit shape</span><span>11</span></div>
   <aside class="notes">Call out the integration boundary before Family Net Worth, the 3 states, and why 44% must drop to <=20%.</aside>
@@ -331,7 +351,7 @@ streamlit run app/streamlit_app.py              # 90-second demo
 python -m pytest -q                             # tests
 python -m bench.lock --strict                   # strict PDF/harness/truth lock
 python -m bench.run_eval --split holdout        # locked bank benchmark
-python -m bench.independent_eval                # blind 10 HTML/CSS PDFs
+python -m bench.independent_eval                # 10 independent-renderer PDFs
 python -m bench.holdings_eval                   # 30-PDF CAS/Demat PoC
 python -m bench.ocr_gate_eval                   # 144-run OCR/VLM gate
 python -m bench.resolution_eval_v2              # review card, three versions

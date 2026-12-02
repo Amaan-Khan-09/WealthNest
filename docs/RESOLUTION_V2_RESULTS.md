@@ -7,7 +7,7 @@ Plan and predictions: [`challenge/RESOLUTION_V2_SPEC.md`](../challenge/RESOLUTIO
 
 Each cell: ready and correct / **ready and wrong** / still held.
 
-| Scripted user | Previous (`0e820ec`) | v1 (`0c9dc79`) | v2 |
+| Scripted user | Previous (`d2a35c5`) | v1 (`eb93ac9`) | v2 |
 |---|---|---|---|
 | No bank record; accepts whatever the card offers | 18 / **17** / 23 | 0 / **0** / 58 | 0 / **0** / 58 |
 | Right explanation, values from the record | 21 / **0** / 37 | 56 / **0** / 2 | 56 / **0** / 2 |

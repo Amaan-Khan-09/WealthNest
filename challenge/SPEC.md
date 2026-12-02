@@ -1,6 +1,6 @@
 # Supplemental challenge set: pre-registration
 
-Written **before** the cases were generated or run, and before any code change aimed at them (26 Nov 2026, code at commit `8d90bfd`).
+Written **before** the cases were generated or run, and before any code change aimed at them (26 Nov 2026, code at commit `eb79a34`).
 The locked benchmark (`bench/LOCK.json`, `fixtures/`) is not touched. Results are reported separately and are **not** added to benchmark numbers.
 
 **Why.** The locked benchmark has no wrong-date case at all, and nothing about merged or truncated files. A wrong date is plausible-looking and

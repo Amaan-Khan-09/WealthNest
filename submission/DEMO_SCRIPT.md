@@ -48,7 +48,7 @@ Leave the choice on **I can't confirm it yet: keep it held** and say: "Without t
 - **Compare with a parser that has no checks** toggle for a side-by-side.
 
 ## Framing sentence about the real app
-"We saw bank-statement import offered and a 'being parsed' status. We did not see a file being chosen or any parsed result, so everything after that point is our proposal, on synthetic statements."
+"We uploaded synthetic statements to WealthNest. One clean file failed with only a toast. A statement with a missing salary reached Accept & import with no warning. We have not seen how it works inside, so what you are about to see is our proposal, on synthetic statements."
 
 ## Fallback if the live demo fails (30 seconds, screenshots)
 Real screenshots of this app, in `docs/img/demo/`, in this order:

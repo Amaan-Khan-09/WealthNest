@@ -46,12 +46,12 @@ Status: **Met** · **Partial** (stated gap) · **Yours** (only the team can do i
 
 | Criterion | Weight | Where | Honest assessment |
 |---|---|---|---|
-| Insight from a real app audit | 30% | slide 2, `docs/audit/AUDIT_EVIDENCE.md` | Strong: end-to-end contrast (`1_clean` failed silently; `3_missing_row` reached `Accept & import` unflagged; `5_scan` parsed via OCR) |
+| Insight from a real app audit | 30% | slide 2, `docs/audit/AUDIT_EVIDENCE.md` | Strong, now shown on slide 2 with sanitized screenshots: `3_missing_row` reached `Accept & import` unflagged; `1_clean` failed with only a toast (one file, one try); the scan parsed |
 | Solution quality and depth | 30% | slides 3–8 | Strongest area; simulated users and synthetic files only (`USER_TEST.md` not yet run) |
 | Feasibility and impact | 20% | slide 11, `docs/PILOT_PLAN.md` | Plan and measures defined; size of effect unknown |
 | Clarity | 20% | 12 slides | Check it reads in your voice; rehearse the demo |
 
-## Verification on 27 Nov 2026 (fresh clone of `aec40ef`, new virtual environment)
+## Verification on 27 Nov 2026 (fresh clone of `837cdcb`, new virtual environment)
 
 | Check | Result |
 |---|---|
@@ -71,7 +71,7 @@ Later commits added the record question, the isolated worker, the load test and 
 |---|---|---|
 | First three slides show observed workflow, problem, strongest measured result | slide 2 (workflow), slide 3 (problem and result), slide 1 headline figures | Met |
 | Pilot with success measure and review-burden guardrail; impact labelled hypothesis | slide 11 | Met |
-| Current vs proposed on the same inputs; reserved cases after freeze; development cases recorded | `challenge/RESOLUTION_SPEC.md` (`0c9dc79`), `challenge/RESOLUTION_V2_SPEC.md` (`2a70e87`), `results/resolution*.json` | Met |
+| Current vs proposed on the same inputs; reserved cases after freeze; development cases recorded | `challenge/RESOLUTION_SPEC.md` (`eb93ac9`), `challenge/RESOLUTION_V2_SPEC.md` (`a2d5bfe`), `results/resolution*.json` | Met |
 | Locked benchmark preserved | `python -m bench.make_fixtures --check`; locked arm unchanged | Met |
 | 90-second demo, fallback screenshots, finalist Q&A | `DEMO_SCRIPT.md`, `docs/img/demo/`, `QA_PREP.md` | Met; rehearsal yours |
 | GitHub publication and Unstop submission left to the team | nothing pushed or submitted in this round | Met |

@@ -1,4 +1,4 @@
-# Independent-Format Blind Evaluation (10 HTML/CSS PDFs via PyMuPDF Story, non-ReportLab)
+# Independent-Renderer Evaluation (10 HTML/CSS PDFs via PyMuPDF Story, non-ReportLab)
 
 | Arm | Exact financial docs | Problem docs caught | Silently imported wrong | Review rate |
 |---|---|---|---|---|
