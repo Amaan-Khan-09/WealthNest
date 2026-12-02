@@ -29,9 +29,14 @@ OBSERVED = {
 
 
 def ours(folder: str, name: str) -> tuple[str, str]:
-    st = process((ROOT / "fixtures" / folder / name).read_bytes(), name=name)
+    data = (ROOT / "fixtures" / folder / name).read_bytes()
+    st = process(data, name=name)
     if st.status.value == "UNSUPPORTED":
-        return "held (cannot read)", "; ".join(f.message for f in st.errors())[:90]
+        from statement_guard.ocr_reader import available
+        if available():                                   # optional OCR installed: report that reading too
+            o = process(data, name=name, ocr=True)
+            return f"OCR off: held. OCR on: {'ready' if o.importable else 'held'}", f"{len(o.txns)} rows read by OCR; " + ("every running balance confirms them" if o.importable else "; ".join(sorted({f.code for f in o.errors()})))
+        return "held (scan; OCR is optional and off)", "no text layer"
     rows = f"{len(st.txns)} rows"
     if st.importable:
         return "ready", f"{rows}; opening + in - out = closing"

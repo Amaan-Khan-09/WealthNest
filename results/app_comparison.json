@@ -36,7 +36,7 @@
  },
  "5_scanned_image_only.pdf": {
   "app": "parsed; 49 of 51 lines exact; a credit shown as a debit; Accept & import",
-  "ours": "held (cannot read)",
-  "detail": "Image-only PDF (no text layer). OCR is not implemented in this prototype, so the statement"
+  "ours": "OCR off: held. OCR on: ready",
+  "detail": "51 rows read by OCR; every running balance confirms them"
  }
 }
