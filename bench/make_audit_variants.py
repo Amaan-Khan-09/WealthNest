@@ -34,6 +34,21 @@ def build(n_rows: int, seed: int) -> tuple[bytes, dict]:
     return pdf, truth
 
 
+def diagnostics() -> dict[str, tuple[bytes, str]]:
+    """Two files built to test one idea: does the live app's result depend on whether the statement adds up?
+    `diag_3_restored_27rows` is the ledger behind 3_missing_row_caught.pdf with the missing salary put back (it adds up).
+    `diag_variant26_missing_row` is variant_1page_26rows.pdf with one printed line removed (it does not add up)."""
+    from .generator import make_fixture
+    restored = make_fixture("A", 120217, "clean")
+    opening, rows = build_ledger(random.Random(970001), 26, wide=False, overdraft=False)
+    d = sum((r.debit or Decimal(0) for r in rows), Decimal(0))
+    c = sum((r.credit or Decimal(0) for r in rows), Decimal(0))
+    printed = rows[:10] + rows[11:]
+    broken = render_pdf(LAYOUTS["A"], opening, rows[-1].balance, printed, d, c, "clean", 970001)
+    return {"diag_3_restored_27rows": (restored.pdf, "adds up; same ledger as 3_missing_row_caught.pdf with the missing salary restored"),
+            "diag_variant26_missing_row": (broken, "does not add up; variant_1page_26rows.pdf with its 11th line removed")}
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for name, (n, seed) in SPECS.items():
@@ -41,6 +56,9 @@ def main() -> None:
         (OUT / f"{name}.pdf").write_bytes(pdf)
         (OUT / f"{name}.truth.json").write_text(json.dumps(truth, indent=1), encoding="utf-8")
         print(f"{name}.pdf: {truth['rows']} rows, {truth['pages']} page(s), opening {truth['opening']}, closing {truth['closing']}")
+    for name, (pdf, note) in diagnostics().items():
+        (OUT / f"{name}.pdf").write_bytes(pdf)
+        print(f"{name}.pdf: {note}")
 
 
 if __name__ == "__main__":

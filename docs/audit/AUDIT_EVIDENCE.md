@@ -47,6 +47,9 @@ Because opening + the lines as shown = ₹18,23,047.66, **₹50,846.66 (2 × 25,
 The edit screen shows `Current balance 18,73,894` for a printed 18,73,894.32 (paise dropped again). Account type `Savings` was pre-filled; the holder name has to be chosen from the family list (that screenshot shows a personal name and is not used anywhere).
 Our pipeline holds this file because it cannot read scans; given the app's reading, our checks hold it at row 31 (`balance_break`).
 
+**Size test, 2 Dec evening.** `variant_1page_26rows.pdf` (clean, adds up): **failed**. `variant_1page_32rows.pdf` (clean, adds up): **parsed**; all 32 lines read exactly (date, amount, direction, reference), header `₹14.96L`, account holder shown as `Xxxxxx4321`, edit screen `Current balance 14,95,684` for a printed 14,95,684.03 (paise dropped again), account type left blank, `Accept & import` active.
+So a clean 1-page file failed and a larger clean 1-page file passed: **page count and row count do not explain the failures.** Results for the other variants and the two diagnostic files are pending.
+
 `fixtures/audit/variant_*.pdf` (1 and 2 pages, 26 to 45 rows) were made to find out whether rows or pages matter; results go below once run.
 
 ## [INFERENCE] & [PROPOSED]
