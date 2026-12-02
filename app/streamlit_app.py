@@ -63,15 +63,16 @@ def signed_inr(v: Decimal) -> str:
 
 
 @st.cache_data(show_spinner=False, max_entries=64)
-def process_cached(data: bytes, mode: str, name: str):
-    return process(data, mode=mode, name=name)
+def process_cached(data: bytes, mode: str, name: str, ocr: bool = False):
+    return process(data, mode=mode, name=name, ocr=ocr)
 
 
 def load(name: str, data: bytes) -> None:
     st.session_state.view = None
     st.session_state.pdf = data
     st.session_state.name = name
-    st.session_state.stmt = process_cached(data, mode=st.session_state.get("mode", "full_fixed"), name=name)
+    st.session_state.stmt = process_cached(data, mode=st.session_state.get("mode", "full_fixed"), name=name,
+                                                  ocr=bool(st.session_state.get("ocr", False)))
     st.session_state.original = st.session_state.stmt
     st.session_state.rev = st.session_state.get("rev", 0) + 1
 
@@ -369,6 +370,12 @@ with st.sidebar:
                "**Synthetic data only. Do not upload real statements.**")
     st.selectbox("Pipeline", MODES, index=MODES.index("full_fixed"), key="mode",
                  help="full_fixed = the demo pipeline. baseline/naive show what happens without checks.")
+    from statement_guard.ocr_reader import available as ocr_available
+    if ocr_available():
+        st.toggle("Read scanned PDFs with OCR (slow, optional)", key="ocr",
+                  help="Offline OCR reads the picture; every value is then checked against the printed balances.")
+    else:
+        st.caption("Scanned PDFs are held. Optional OCR: see requirements-ocr.txt.")
     if st.button("Two statements at once", key="batch", width="stretch", type="primary"):
         st.session_state.view = "batch"
     st.subheader("Try a sample")
@@ -390,8 +397,10 @@ if _q and st.session_state.get("loaded_q") != _q:          # deep link: ?sample=
     _hit = [p for n, p in labels.items() if n.startswith(f"{_q}_")]
     if _hit:
         load(_hit[0].name, _hit[0].read_bytes())
-if st.session_state.get("pdf") and st.session_state.get("stmt_mode", st.session_state["mode"]) != st.session_state["mode"]:
-    load(st.session_state.name, st.session_state.pdf)          # pipeline changed: re-run on the same file
+_cfg = (st.session_state["mode"], bool(st.session_state.get("ocr", False)))
+if st.session_state.get("pdf") and st.session_state.get("stmt_cfg", _cfg) != _cfg:
+    load(st.session_state.name, st.session_state.pdf)          # pipeline or OCR switch changed: re-run on the same file
+st.session_state.stmt_cfg = _cfg
 st.session_state.stmt_mode = st.session_state["mode"]
 stmt = st.session_state.get("stmt")
 st.title("Statement Guard")

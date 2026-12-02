@@ -1,0 +1,42 @@
+{
+ "1_clean_statement.pdf": {
+  "app": "failed, 3 of 3 (toast only)",
+  "ours": "ready",
+  "detail": "45 rows; opening + in - out = closing"
+ },
+ "variant_1page_26rows.pdf": {
+  "app": "failed (toast only)",
+  "ours": "ready",
+  "detail": "26 rows; opening + in - out = closing"
+ },
+ "variant_2pages_36rows.pdf": {
+  "app": "failed (toast only)",
+  "ours": "ready",
+  "detail": "36 rows; opening + in - out = closing"
+ },
+ "diag_first_debit.pdf": {
+  "app": "failed (toast only)",
+  "ours": "ready",
+  "detail": "32 rows; opening + in - out = closing"
+ },
+ "diag_first_credit.pdf": {
+  "app": "failed (toast only)",
+  "ours": "ready",
+  "detail": "28 rows; opening + in - out = closing"
+ },
+ "variant_1page_32rows.pdf": {
+  "app": "parsed; all 32 lines exact; Accept & import",
+  "ours": "ready",
+  "detail": "32 rows; opening + in - out = closing"
+ },
+ "3_missing_row_caught.pdf": {
+  "app": "parsed; all 26 lines exact; Accept & import with no warning, though 1,43,554.84 short",
+  "ours": "held (does not add up)",
+  "detail": "26 rows; first break at row 6"
+ },
+ "5_scanned_image_only.pdf": {
+  "app": "parsed; 49 of 51 lines exact; a credit shown as a debit; Accept & import",
+  "ours": "held (cannot read)",
+  "detail": "Image-only PDF (no text layer). OCR is not implemented in this prototype, so the statement"
+ }
+}

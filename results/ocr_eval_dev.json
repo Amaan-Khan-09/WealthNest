@@ -1,0 +1,52 @@
+{
+ "summary": {
+  "drawn": {
+   "files": 3,
+   "reading_exact": 2,
+   "outcomes": {
+    "ready_exact": 2,
+    "held": 1
+   },
+   "not_exact_and_held": 1,
+   "not_exact_total": 1
+  }
+ },
+ "cases": [
+  {
+   "name": "B_scan_only_2011",
+   "variant": "drawn",
+   "layout": "B",
+   "status": "READY",
+   "outcome": "ready_exact",
+   "reading_exact": true,
+   "rows": "51/51",
+   "flags": [],
+   "seconds": 23.3
+  },
+  {
+   "name": "C_scan_only_3008",
+   "variant": "drawn",
+   "layout": "C",
+   "status": "NEEDS_REVIEW",
+   "outcome": "held",
+   "reading_exact": false,
+   "rows": "35/34",
+   "flags": [
+    "amount_missing",
+    "unanchored"
+   ],
+   "seconds": 11.4
+  },
+  {
+   "name": "D_scan_only_4005",
+   "variant": "drawn",
+   "layout": "D",
+   "status": "READY_AUTOFIXED",
+   "outcome": "ready_exact",
+   "reading_exact": true,
+   "rows": "62/62",
+   "flags": [],
+   "seconds": 21.4
+  }
+ ]
+}

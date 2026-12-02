@@ -26,20 +26,41 @@ def _unsupported(name: str, reason: str, mode: str, pages: int = 0) -> Statement
                      flags=[Flag(code="unsupported", severity="error", message=reason)])
 
 
-def process(src: bytes | str | Path, mode: str = "full_fixed", name: str = "") -> Statement:
+def process(src: bytes | str | Path, mode: str = "full_fixed", name: str = "", ocr: bool = False) -> Statement:
     """Never raises for bad input: anything that cannot be processed safely comes back as UNSUPPORTED
     (routed to review), so a damaged or hostile PDF can neither crash the caller nor be imported."""
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
     t0 = time.perf_counter()
     name = name or (Path(src).name if isinstance(src, (str, Path)) else "upload.pdf")
-    st = _process(src, mode, name)
+    st = _process(src, mode, name, ocr)
     st.mode = mode
     st.runtime_ms = (time.perf_counter() - t0) * 1000
     return st
 
 
-def _process(src: bytes | str | Path, mode: str, name: str) -> Statement:
+def _read_scan(src: bytes | str | Path, mode: str, name: str, pages: int) -> Statement:
+    """Opt-in: OCR the pages offline, then run the unchanged pipeline on the result. OCR can be wrong, so a file is only ready when every
+    running balance confirms what it read; totals alone are not enough for a reader that can misread digits."""
+    from .ocr_reader import OcrUnavailable, ocr_to_text_layer
+    try:
+        data = src if isinstance(src, bytes) else Path(src).read_bytes()
+        doc = open_pdf(ocr_to_text_layer(data))
+    except OcrUnavailable as e:
+        return _unsupported(name, f"Image-only PDF (no text layer). {e}.", mode, pages)
+    try:
+        st = validate(recover(extract_robust(doc, name, fixes=(mode == "full_fixed"))))
+    finally:
+        doc.close()
+    st.layout_notes.append("read by OCR (RapidOCR); every value was checked against the printed balances, not trusted")
+    if st.importable and st.verification_level != "full_chain":
+        st.flags.append(Flag(code="ocr_weak_verification", severity="error",
+                             message="Read by OCR and not confirmed by a running balance on every row, so it is held for review."))
+        st.status = Status.NEEDS_REVIEW
+    return st
+
+
+def _process(src: bytes | str | Path, mode: str, name: str, ocr: bool = False) -> Statement:
     try:
         doc = open_pdf(src)
     except UnsupportedPDF as e:
@@ -50,7 +71,9 @@ def _process(src: bytes | str | Path, mode: str, name: str) -> Statement:
     try:
         pages = len(doc)
         if mode not in ("naive", "baseline") and is_image_only(doc):
-            return _unsupported(name, "Image-only PDF (no text layer). OCR is not implemented in this prototype, "
+            if ocr and mode in ("full", "full_fixed"):
+                return _read_scan(src, mode, name, pages)
+            return _unsupported(name, "Image-only PDF (no text layer). OCR is off (it is optional: see requirements-ocr.txt), "
                                       "so the statement is routed to review instead of guessing.", mode, pages)
         if mode in ("naive", "baseline"):
             st = (extract_naive if mode == "naive" else extract_baseline)(doc, name)

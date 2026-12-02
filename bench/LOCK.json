@@ -70,6 +70,14 @@
    ],
    "reason": "Two-line wrapped table headers and trailing-minus amounts ('5,000.00-') are now read in full_fixed mode (commit 422d838, 29 Nov 2026). Written before the independent HTML/CSS set existed, in response to real-format layout knowledge, not to its results.",
    "affects": "Locked arm `full` runs fixes=False, so its behaviour is unchanged: `python -m bench.run_eval --split holdout` still gives 87/100 for `full` and 93/100 for `full_fixed` (same as before). New modules (holdings.py, ocr_gate.py, isolated.py, resolve.py) are not part of the locked benchmark path."
+  },
+  {
+   "files": [
+    "statement_guard/pipeline.py (new optional argument `ocr`, default False)",
+    "statement_guard/ocr_reader.py (new)"
+   ],
+   "reason": "Opt-in path that reads image-only files with offline OCR, then runs the unchanged pipeline. Off by default; the image-only message now says OCR is off.",
+   "affects": "Locked benchmark re-run: `full` 87/100 and `full_fixed` 93/100 unchanged (ocr=False never reaches the new code). Measured separately: challenge/OCR_SPEC.md, results/ocr_eval_*.json."
   }
  ],
  "integrity": {

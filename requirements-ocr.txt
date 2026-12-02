@@ -1,0 +1,3 @@
+# Optional: read scanned (image-only) statements. Off by default; the core path needs none of this.
+-r requirements.txt
+rapidocr-onnxruntime==1.2.3
