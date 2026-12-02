@@ -40,6 +40,13 @@ Per-line **balance is not shown** in the account feed or in `Transaction Details
 What the app did **not** do: notice that the lines do not add up (they are ₹1,43,554.84 short) or show any warning. The feed has no balance column.
 The `Edit Account details` screen shows `Current balance 7,79,210` for a printed 7,79,209.90 (`img/s4_balance_rounded_edit.png`); account type and holder name are blank.
 `1_clean_statement.pdf` has therefore failed in **3 of 3** attempts (30 Nov once, 2 Dec twice). The cause is **not known**; our own pipeline reads it in about 60 ms.
+**`5_scanned_image_only.pdf` (2 pages, image only), 2 Dec, about 5:58 to 6:00 pm, 12 screenshots.** All 51 lines are present. Compared one by one with the file's ground truth, **49 of 51 are exact** (date, amount, direction, description). Two are wrong:
+(1) the 1 Apr 2026 salary **credit** of ₹25,423.33 is shown as a **debit** (`-₹25,423.33 Dr`, `img/s4_scan_direction_error.png`); (2) a reference in a description is misread (`N369999018` for `N369899018`, 20 Apr).
+Within the same day the feed lists lines in reverse statement order here, but in statement order for the text file, so the two files are ordered differently.
+Because opening + the lines as shown = ₹18,23,047.66, **₹50,846.66 (2 × 25,423.33) short of the printed closing balance**, a check would have caught it. The app showed the printed closing balance (`₹18.74L`) and offered `Accept & import` with no warning.
+The edit screen shows `Current balance 18,73,894` for a printed 18,73,894.32 (paise dropped again). Account type `Savings` was pre-filled; the holder name has to be chosen from the family list (that screenshot shows a personal name and is not used anywhere).
+Our pipeline holds this file because it cannot read scans; given the app's reading, our checks hold it at row 31 (`balance_break`).
+
 `fixtures/audit/variant_*.pdf` (1 and 2 pages, 26 to 45 rows) were made to find out whether rows or pages matter; results go below once run.
 
 ## [INFERENCE] & [PROPOSED]

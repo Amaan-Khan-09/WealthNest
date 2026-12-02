@@ -92,7 +92,7 @@
       <div class="crop" style="height:84px; width:300px; margin-bottom:8px"><img src="../../docs/audit/img/s3_account_discovered_review.png" style="top:-6px"></div>
       <p style="font-size:16px; margin-bottom:6px"><span class="tag obs">OBSERVED 2</span> <b>Clean 2-page file:</b> failed <b>3 of 3</b> tries (30 Nov, twice on 2 Dec) after 85 s to 2 min, with only a toast: &ldquo;Parsing failed for 1 statement&rdquo;. No file name, reason or retry. <i>We do not know why.</i></p>
       <div class="crop" style="height:62px; width:300px; margin-bottom:8px"><img src="../../docs/audit/img/s3_parsing_failed_toast.png" style="bottom:0"></div>
-      <p style="font-size:16px; margin-bottom:4px"><span class="tag obs">OBSERVED 3</span> The edit screen shows the balance as <b>7,79,210</b> for a printed 7,79,209.90. A scanned file parsed, and accepting it set Net Worth to &#8377;18.74L. <span class="tag hyp">INFERENCE</span> OCR or a vision model reads scans.</p>
+      <p style="font-size:16px; margin-bottom:4px"><span class="tag obs">OBSERVED 3</span> <b>Scanned file:</b> 49 of 51 lines exact, but a &#8377;25,423.33 salary <b>credit was shown as a debit</b> (1 Apr). The lines then miss the closing balance by &#8377;50,846.66, yet Accept &amp; import stayed active. The edit screen shows balances without paise (7,79,210 for 7,79,209.90).</p>
       <div class="card blue" style="margin-top:6px; padding:8px 14px"><p style="margin:0; font-size:16px"><b>So we propose:</b> check the arithmetic <i>before</i> Accept &amp; import, hold the file, and name the file and the line (slide 5).</p></div>
     </div>
   </div>

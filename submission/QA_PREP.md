@@ -101,5 +101,7 @@
 
 **Why did your clean file fail three times?** We do not know. Our own pipeline reads it in about 60 ms, and clean files of 26 to 45 rows on 1 or 2 pages (`fixtures/audit/variant_*.pdf`) all pass here. We report it as an observation (no file name, reason or retry after 85 s to 2 min), not as a diagnosis.
 
+**Did the scan come out right?** Mostly: 49 of 51 lines were exact. One salary credit was shown as a debit and a reference number had a wrong digit. The wrong direction leaves the lines ₹50,846.66 short of the closing balance, which a check would catch; the wrong digit in text it would not.
+
 ## Limitations to volunteer
 Synthetic only; no user study yet; real CAMS/KFintech/bank PDFs untested; no bundled OCR engine; single account per PDF; descriptions and in-order dates unverified; a confirmed wrong explanation passes if copied from screen; strict anchoring costs review; worker isolation is not an OS security sandbox.

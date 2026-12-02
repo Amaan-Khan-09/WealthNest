@@ -68,3 +68,19 @@ def test_clean_statements_of_any_size_are_ready_and_exact(name):
     st = run(f"{name}.pdf", "audit")
     assert st.status == Status.READY and len(st.txns) == truth["rows"] and st.page_count == truth["pages"]
     assert (str(st.opening), str(st.closing)) == (truth["opening"], truth["closing"])
+
+
+def test_a_scan_read_with_one_salary_shown_as_a_debit_is_held_at_that_row():
+    """The live app showed the 1 Apr salary credit of 25,423.33 as a debit and still offered Accept & import. The closing balance it
+    showed was the printed one, so only a check of the lines against the balances could notice."""
+    from statement_guard.ocr_gate import verify_external_extraction
+
+    t = json.loads((ROOT / "fixtures" / "dev" / "B_scan_only_2011.truth.json").read_text(encoding="utf-8"))
+    rows = [{k: r[k] for k in ("date", "description", "debit", "credit", "balance")} for r in t["printed_rows"]]
+    i = next(k for k, r in enumerate(rows) if "N000298708" in r["description"])
+    rows[i]["debit"], rows[i]["credit"] = rows[i]["credit"], rows[i]["debit"]
+    st = verify_external_extraction(rows, opening=t["opening"], closing=t["closing"], reader_name="as displayed",
+                                    source_name="5_scanned_image_only.pdf")
+    assert st.status == Status.NEEDS_REVIEW and not st.importable
+    assert any(f.code == "balance_break" and f.row_idx == i for f in st.errors())
+

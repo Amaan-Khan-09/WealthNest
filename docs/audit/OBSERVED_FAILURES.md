@@ -12,7 +12,9 @@ not how the app works inside. Each row below is turned into a requirement for ou
 | 5 | The edit screen showed the balance as 7,79,210 for a printed 7,79,209.90 | Money is exact to the paisa everywhere, including exports | `test_paise_are_never_rounded_in_any_export` |
 | 6 | Parsing a 1-page, 26-line file took 65 to 75 s | Reading is fast enough to answer in the same screen (about 60 ms in our pipeline; see `results/load_test.json`) | `bench/load_test.py` |
 | 7 | A scanned file parsed and, once accepted, set Net Worth to ₹18.74L | We do not read scans; they are held with a reason, and a reader that can read them must pass the same checks before import | `tests/test_ocr_gate.py` |
-| 8 | What WealthNest did right: all 26 lines were read correctly | Our reader must do at least as well, even on files we hold | `test_every_line_of_the_held_statement_is_still_read_correctly` |
+| 9 | A scanned file was read with 49 of 51 lines exact, but a salary **credit** was shown as a **debit**, and the app still offered Accept & import. The displayed lines then disagree with the closing balance by ₹50,846.66 | Whatever reads a file, the same checks decide whether it is ready; a wrong direction breaks the running balance at that row | `test_a_scan_read_with_one_salary_shown_as_a_debit_is_held_at_that_row`, `tests/test_ocr_gate.py` |
+| 10 | A reference number in a description was misread (`N369999018` for `N369899018`) | Arithmetic cannot see text errors; we say so (slide 10) and keep the source line next to every value so a person can check it | stated limit, not testable by arithmetic |
+| 8 | What WealthNest did right: all 26 lines of the text file, and 49 of 51 of the scan, were read exactly | Our reader must do at least as well, even on files we hold | `test_every_line_of_the_held_statement_is_still_read_correctly` |
 
 `tests/test_observed_cases.py` also checks that the clean 2-page statement imports with 45 rows and exact totals, and that clean statements of
 26 to 45 rows on 1 or 2 pages (`fixtures/audit/variant_*.pdf`) are all read exactly.
