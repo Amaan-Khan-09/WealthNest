@@ -45,7 +45,19 @@ def diagnostics() -> dict[str, tuple[bytes, str]]:
     c = sum((r.credit or Decimal(0) for r in rows), Decimal(0))
     printed = rows[:10] + rows[11:]
     broken = render_pdf(LAYOUTS["A"], opening, rows[-1].balance, printed, d, c, "clean", 970001)
-    return {"diag_3_restored_27rows": (restored.pdf, "adds up; same ledger as 3_missing_row_caught.pdf with the missing salary restored"),
+    def trimmed(seed: int, n: int, want_debit_first: bool, note: str):
+        """Same ledger with leading lines dropped (and the opening balance moved up to match) until the first line is the wanted kind. Still adds up."""
+        op, rs = build_ledger(random.Random(seed), n, wide=False, overdraft=False)
+        k = 0
+        while (rs[k].debit is not None) != want_debit_first:
+            k += 1
+        op2, rs2 = rs[k - 1].balance if k else op, rs[k:]
+        d2 = sum((r.debit or Decimal(0) for r in rs2), Decimal(0))
+        c2 = sum((r.credit or Decimal(0) for r in rs2), Decimal(0))
+        return render_pdf(LAYOUTS["A"], op2, rs2[-1].balance, rs2, d2, c2, "clean", seed), note
+    first_debit = trimmed(970002, 34, True, "clean, adds up, FIRST line is a debit (built from the 32-row file that parsed)")
+    first_credit = trimmed(970001, 30, False, "clean, adds up, FIRST line is a credit (built from the 26-row file that failed)")
+    return {"diag_first_debit": first_debit, "diag_first_credit": first_credit, "diag_3_restored_27rows": (restored.pdf, "adds up; same ledger as 3_missing_row_caught.pdf with the missing salary restored"),
             "diag_variant26_missing_row": (broken, "does not add up; variant_1page_26rows.pdf with its 11th line removed")}
 
 

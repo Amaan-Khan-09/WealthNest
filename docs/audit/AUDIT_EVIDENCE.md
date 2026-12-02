@@ -48,7 +48,23 @@ The edit screen shows `Current balance 18,73,894` for a printed 18,73,894.32 (pa
 Our pipeline holds this file because it cannot read scans; given the app's reading, our checks hold it at row 31 (`balance_break`).
 
 **Size test, 2 Dec evening.** `variant_1page_26rows.pdf` (clean, adds up): **failed**. `variant_1page_32rows.pdf` (clean, adds up): **parsed**; all 32 lines read exactly (date, amount, direction, reference), header `₹14.96L`, account holder shown as `Xxxxxx4321`, edit screen `Current balance 14,95,684` for a printed 14,95,684.03 (paise dropped again), account type left blank, `Accept & import` active.
-So a clean 1-page file failed and a larger clean 1-page file passed: **page count and row count do not explain the failures.** Results for the other variants and the two diagnostic files are pending.
+So a clean 1-page file failed and a larger clean 1-page file passed: **page count and row count do not explain the failures.** 
+
+**Full size/content test, 2 Dec evening (all uploaded under Bank Accounts → Import Bank statement; every file is a clean statement that adds up unless noted):**
+
+| File | Pages / rows | First line | Result |
+|---|---|---|---|
+| `1_clean_statement.pdf` | 2 / 45 | debit | failed, 3 of 3 |
+| `variant_1page_26rows.pdf` | 1 / 26 | debit | failed |
+| `variant_2pages_36rows.pdf` | 2 / 36 | debit | failed |
+| `diag_first_debit.pdf` (the 32-row file minus its first 2 lines) | 1 / 32 | debit | failed |
+| `diag_first_credit.pdf` | 1 / 28 | credit | failed |
+| `variant_1page_32rows.pdf` | 1 / 32 | credit | parsed |
+| `3_missing_row_caught.pdf` (does not add up) | 1 / 26 | credit | parsed |
+
+**Repeat uploads gave the same results**, so the outcome is not random on a given file. A pattern we predicted (first line a debit) was refuted by `diag_first_credit.pdf`.
+5 of 7 clean files failed with the same toast and no reason; removing two lines from a file that parsed made it fail. We do not know what in the file decides the outcome, and make no claim about it.
+`variant_2pages_45rows.pdf`, `diag_3_restored_27rows.pdf` and `diag_variant26_missing_row.pdf` were not uploaded.
 
 `fixtures/audit/variant_*.pdf` (1 and 2 pages, 26 to 45 rows) were made to find out whether rows or pages matter; results go below once run.
 
