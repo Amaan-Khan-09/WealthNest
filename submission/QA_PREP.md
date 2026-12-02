@@ -103,5 +103,12 @@
 
 **Did the scan come out right?** Mostly: 49 of 51 lines were exact. One salary credit was shown as a debit and a reference number had a wrong digit. The wrong direction leaves the lines ₹50,846.66 short of the closing balance, which a check would catch; the wrong digit in text it would not.
 
+## Scans and OCR
+**WealthNest reads scans and you do not?** By default we hold them. We also built an optional offline OCR path (RapidOCR, no key) that runs the unchanged checks on what it reads. On 48 new synthetic scans (planned and frozen before they were generated): 24 as drawn: 20 read exactly, 9 reached ready, 15 held, 0 ready and wrong. 24 degraded (lower resolution, blur, a slight tilt): none read, all held. So it is safe, not yet useful on real phone scans.
+
+**Why only 9 of 24?** Eleven more were read exactly but held, mostly because the opening or closing balance in a summary box was not read, and an OCR-read file must be confirmed by a running balance on every row. That costs a human review and is a choice, not an error.
+
+**Why not fix the tilt now?** Those 48 files are the test; changing the code and re-running on them would make the result a development result. The next step is a deskew and a fresh set of files.
+
 ## Limitations to volunteer
-Synthetic only; no user study yet; real CAMS/KFintech/bank PDFs untested; no bundled OCR engine; single account per PDF; descriptions and in-order dates unverified; a confirmed wrong explanation passes if copied from screen; strict anchoring costs review; worker isolation is not an OS security sandbox.
+Synthetic only; no user study yet; real CAMS/KFintech/bank PDFs untested; OCR is optional, slow and fails on tilted or blurry scans; single account per PDF; descriptions and in-order dates unverified; a confirmed wrong explanation passes if copied from screen; strict anchoring costs review; worker isolation is not an OS security sandbox.

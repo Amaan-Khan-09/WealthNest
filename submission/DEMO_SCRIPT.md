@@ -44,7 +44,7 @@ Leave the choice on **I can't confirm it yet: keep it held** and say: "Without t
 - **CAS & Demat Holdings (PoC):** open the **CAS Holdings (PoC)** tab and click **Sample: Valuation mismatch** or **Sample: Demat equity break** to show unit rollforward and `units × NAV = market_value` checks with red-box row crops.
 - **2 · Amount does not add up:** the case where the amount explanation is the true one.
 - **4 · Damaged text, repaired:** repairs listed with their evidence.
-- **5 · Scanned image:** `UNSUPPORTED` with live `Scan diagnostics` (DPI and grayscale contrast); no OCR guessing.
+- **5 · Scanned image:** held as `UNSUPPORTED` by default, with scan diagnostics. If `requirements-ocr.txt` is installed, switch on **Read scanned PDFs with OCR** in the sidebar (about 20 to 60 s): the same file is read and checked.
 - **Compare with a parser that has no checks** toggle for a side-by-side.
 
 ## Framing sentence about the real app

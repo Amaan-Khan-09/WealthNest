@@ -13,7 +13,7 @@ Tested on Python 3.14 / Windows 11.
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                                   # 117 tests
+python -m pytest -q                                   # 121 tests (1 needs OCR installed)
 python -m statement_guard.cli fixtures/samples/3_missing_row_caught.pdf   # exit code 2 = held
 streamlit run app/streamlit_app.py                    # demo + review flow (http://localhost:8501)
 ```
@@ -28,6 +28,8 @@ streamlit run app/streamlit_app.py                    # demo + review flow (http
 | Validator-only benchmark | `python -m bench.injection_eval` |
 | CAS / Demat holdings PoC | `python -m bench.holdings_eval` → `results/holdings_eval.md` |
 | OCR / VLM gate benchmark | `python -m bench.ocr_gate_eval` → `results/ocr_gate_eval.md` |
+| Real OCR on scans (optional) | `pip install -r requirements-ocr.txt` then `python -m bench.ocr_eval` → `docs/OCR_RESULTS.md` |
+| Our pipeline on the files we uploaded to the app | `python -m bench.app_comparison` → `results/app_comparison.md` |
 | Real-format stress suite | `python -m bench.real_format_stress` → `results/real_format_stress.md` |
 | Tables + per-case CSV | `python -m bench.report` → `results/RESULTS_TABLES.md`, `results/per_case_*.csv` |
 | Charts + diagram | `python -m bench.charts` → `docs/img/` |
@@ -70,7 +72,7 @@ challenge/         pre-registered date/merge/truncation set
 llm/               local-model comparison and failure taxonomy (not in the product path)
 bench/             generator.py  make_fixtures.py  metrics.py  run_eval.py  injection_eval.py  holdings_eval.py  ocr_gate_eval.py  real_format_stress.py  lock.py  report.py  charts.py  LOCK.json
 app/               streamlit_app.py            demo + review UI (batch family rollup + CAS PoC tab)
-tests/             117 tests: money, validator, PDF pipeline, robustness/fuzz, exports/CLI, resolution, holdings, OCR gate, real formats, app smoke
+tests/             121 tests (1 needs OCR installed): money, validator, PDF pipeline, robustness/fuzz, exports/CLI, resolution, holdings, OCR gate, real formats, app smoke
 fixtures/          dev/ holdout/ (generated)  samples/ (6 demo PDFs)  audit/
 results/           eval_*.json  RESULTS_TABLES.md  per_case_*.csv  injection.json  holdings_eval.*  ocr_gate_eval.*  real_format_stress.*  llm_taxonomy.md  summary.json
 docs/              SCOPE_DECISION  ARCHITECTURE  RESULTS  RESOLUTION_RESULTS  REVIEW_NOTES  PILOT_PLAN  audit/ (evidence)  img/

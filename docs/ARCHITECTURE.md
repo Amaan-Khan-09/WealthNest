@@ -58,7 +58,7 @@ overridden: that is a source defect and goes to a human. Every repair is listed 
 
 - **Strict anchoring vs. review load.** Requiring opening+closing means statements without them always need a human. Chosen because
   an unanchored first row cannot be verified.
-- **No OCR.** Reproducibility and an honest failure mode over coverage; image-only files return `UNSUPPORTED`.
+- **OCR is optional and off by default.** Core path and benchmark need no OCR; image-only files return `UNSUPPORTED`. With `requirements-ocr.txt` installed, `ocr=True` reads the picture with offline OCR and runs the unchanged pipeline on it; an OCR-read file is ready only when a running balance confirms every row. Measured on 48 new scans in [`OCR_RESULTS.md`](OCR_RESULTS.md): 0 ready-and-wrong, 9 of 24 clean scans ready, no degraded scan read.
 - **Pure geometry, no model.** Everything is deterministic and explainable in Q&A. An LLM/constrained-model fallback was considered and
   not built: it could not be benchmarked reproducibly without API keys, and the brief's question is about *catching* errors.
 - **Evidence-gated repair vs. recall.** Repairs are conservative: some fixable documents go to review instead.

@@ -39,7 +39,7 @@ because the fixtures contain no such edge cases; they are covered by unit tests 
 
 ## Known gaps left as they are (not fixed)
 - Statements with no printed opening/closing are always held for review (layout H, 16 false alarms): a policy trade-off.
-- No OCR; no sandboxing of the in-process PDF parser; no per-file timeout (worst observed 0.11 s, but a pathological PDF could be slower).
+- OCR is optional and weak on tilted or blurry scans (`OCR_RESULTS.md`); no sandboxing of the in-process PDF parser; no per-file timeout (worst observed 0.11 s, but a pathological PDF could be slower).
 - Right-hand "balance suffix" forms like `5,000.00-` and multi-line header cells are not parsed (they fail safe into review).
 - Benchmark is synthetic; real bank layouts remain unmeasured.
 

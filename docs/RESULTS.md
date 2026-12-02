@@ -113,7 +113,7 @@ Real banks can post a transaction just outside the printed period; such a file w
    confirms 0% detection of description errors and of dates that are wrong but still in order.
 6. **Without a running balance, offsetting errors pass.** Two amount errors that cancel are caught 100% of the time when a
    running balance exists and **0%** when only opening/closing balances exist (layout G-type statements).
-7. **Image-only scans (4/100) are not extracted at all.** They are routed to review as `UNSUPPORTED`. OCR was not built.
+7. **Image-only scans (4/100) are not extracted by the locked pipeline.** They are routed to review as `UNSUPPORTED`. An optional OCR path was added later and is measured separately on new files ([`OCR_RESULTS.md`](OCR_RESULTS.md)); it is not part of these numbers.
 8. **Synthetic only.** Seven invented layouts are not a sample of real bank statements. Nothing here estimates real-world accuracy.
 
 ## Post-lock changes (disclosed)

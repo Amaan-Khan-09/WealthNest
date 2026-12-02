@@ -37,7 +37,7 @@ check would be needed for a supported type (see `docs/audit/PHONE_WALKTHROUGH.md
 
 ## Explicitly out of scope (and routed to review, not guessed)
 
-- **Image-only scans.** No OCR is implemented (no OCR engine was available and reproducibility mattered more). They
+- **Image-only scans.** The core path does not read them. An optional offline OCR path exists (`requirements-ocr.txt`, `docs/OCR_RESULTS.md`); it is off by default and was not used for the locked benchmark. They
   return `UNSUPPORTED` with a reason. This is a deliberate fail-safe.
 - Password-protected PDFs, files over 15 MB or 40 pages.
 - Multi-account PDFs, foreign-currency statements, mutual-fund and demat statements.
