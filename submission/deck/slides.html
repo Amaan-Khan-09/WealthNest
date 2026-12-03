@@ -90,7 +90,7 @@
     <div class="col" style="margin-top:-4px">
       <p style="font-size:16px; margin-bottom:6px"><span class="tag obs">OBSERVED 1</span> <b>Missing salary:</b> it read all 26 lines correctly in about 70 s, then showed &ldquo;1 account discovered &rarr; Review&rdquo; and an active <b>Accept &amp; import</b>. The list shows <b>no balance per line</b>; the pencil edits account details only. Nothing checks that the lines add up.</p>
       <div class="crop" style="height:84px; width:300px; margin-bottom:8px"><img src="../../docs/audit/img/s3_account_discovered_review.png" style="top:-6px"></div>
-      <p style="font-size:16px; margin-bottom:6px"><span class="tag obs">OBSERVED 2</span> <b>Clean files:</b> <b>5 of 7</b> failed, the same on every retry (85 s to 2 min), with only a toast: &ldquo;Parsing failed for 1 statement&rdquo;. No file name, reason or retry. Removing two lines from a file that parsed made it fail. <i>We do not know why.</i></p>
+      <p style="font-size:16px; margin-bottom:6px"><span class="tag obs">OBSERVED 2</span> <b>Clean text files:</b> <b>5 of 6</b> failed (85 s to 2 min; the 2-page one 3 times out of 3), with only a toast: &ldquo;Parsing failed for 1 statement&rdquo;. No file name, reason or retry. A copy of the one that parsed, minus its first two lines, failed. <i>We do not know why.</i></p>
       <div class="crop" style="height:62px; width:300px; margin-bottom:8px"><img src="../../docs/audit/img/s3_parsing_failed_toast.png" style="bottom:0"></div>
       <p style="font-size:16px; margin-bottom:4px"><span class="tag obs">OBSERVED 3</span> <b>Scanned file:</b> 49 of 51 lines exact, but a &#8377;25,423.33 salary <b>credit was shown as a debit</b> (1 Apr). The lines then miss the closing balance by &#8377;50,846.66, yet Accept &amp; import stayed active. The edit screen shows balances without paise (7,79,210 for 7,79,209.90).</p>
       <div class="card blue" style="margin-top:6px; padding:8px 14px"><p style="margin:0; font-size:16px"><b>So we propose:</b> check the arithmetic <i>before</i> Accept &amp; import, hold the file, and name the file and the line (slide 5).</p></div>
@@ -249,13 +249,13 @@
       <div class="card green" style="margin-top:10px"><p style="margin:0; font-size:15.5px"><b>Takeaway:</b> on the locked set the checks marked <code>0/28</code> wrong files ready, and column learning plus repair cuts unnecessary review from 52% to 22%. The wrong files we <i>cannot</i> catch are on slide 10.</p></div>
     </div>
   </div>
-  <table style="font-size:15px; margin-top:10px">
+  <table style="font-size:14.5px; margin-top:2px">
     <tr><th style="width:300px">The files we uploaded to the app</th><th>WealthNest app, as we saw it</th><th>Statement Guard, same files</th></tr>
-    <tr><td>5 clean text statements</td><td>all 5 <b class="bad">failed</b>, toast only</td><td><b class="good">ready</b>: rows and totals reconcile</td></tr>
+    <tr><td>6 clean text statements</td><td>5 <b class="bad">failed</b>, toast only; 1 read exactly</td><td>all 6 <b class="good">ready</b>: rows and totals reconcile</td></tr>
     <tr><td>1 statement &#8377;1,43,554.84 short</td><td>read correctly; <b class="bad">Accept &amp; import</b>, no warning</td><td><b class="good">held</b> at row 6, gap shown</td></tr>
-    <tr><td>1 scanned statement</td><td>49 of 51 lines exact; a credit shown as a debit; accepted</td><td>held by default; <b>with optional OCR: 51 of 51, ready</b> (one file)</td></tr>
+    <tr><td>1 scanned statement</td><td>49 of 51 exact; a credit shown as a debit; still offered</td><td>held; <b>with optional OCR: 51 of 51, ready</b></td></tr>
   </table>
-  <p style="font-size:13px; color:#52514e; margin-top:4px">Our own synthetic files; the app may handle real bank formats we have not tried. python -m bench.app_comparison</p>
+  <p style="font-size:13px; color:#52514e; margin-top:4px">Our own synthetic files; the app may handle real bank formats we have not tried.</p>
   <div class="foot"><span>python -m bench.run_eval --split holdout &middot; python -m bench.independent_eval &middot; python -m bench.lock --strict</span><span>8</span></div>
   <aside class="notes">Say it plainly: on the independent set the simple parser beat the locked pipeline (8/10 vs 4/10) but imported every bad file; the locked pipeline held what it could not read. The set is ours and not blind.</aside>
 </section>

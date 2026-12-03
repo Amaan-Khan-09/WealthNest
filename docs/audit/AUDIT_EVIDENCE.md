@@ -62,8 +62,8 @@ So a clean 1-page file failed and a larger clean 1-page file passed: **page coun
 | `variant_1page_32rows.pdf` | 1 / 32 | credit | parsed |
 | `3_missing_row_caught.pdf` (does not add up) | 1 / 26 | credit | parsed |
 
-**Repeat uploads gave the same results**, so the outcome is not random on a given file. A pattern we predicted (first line a debit) was refuted by `diag_first_credit.pdf`.
-5 of 7 clean files failed with the same toast and no reason; removing two lines from a file that parsed made it fail. We do not know what in the file decides the outcome, and make no claim about it.
+**Repeats:** `1_clean_statement.pdf` failed 3 of 3. Re-uploading files gave the same results as before (team member's report, 2 Dec evening); a per-file repeat count was not recorded for the others. A pattern we predicted (first line a debit) was refuted by `diag_first_credit.pdf`.
+5 of 6 clean text files failed with the same toast and no reason (the seventh text file, which does not add up, parsed). A copy of the parsed clean file with its first two lines removed failed. We do not know what in the file decides the outcome, and make no claim about it.
 `variant_2pages_45rows.pdf`, `diag_3_restored_27rows.pdf` and `diag_variant26_missing_row.pdf` were not uploaded.
 
 `fixtures/audit/variant_*.pdf` (1 and 2 pages, 26 to 45 rows) were made to find out whether rows or pages matter; results go below once run.
