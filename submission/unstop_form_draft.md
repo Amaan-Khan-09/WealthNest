@@ -1,4 +1,4 @@
-# Unstop submission form: DRAFT (ready for final team name & upload)
+# Unstop submission form: DRAFT (team BalanceLens; ready for final review and upload)
 
 ## Dates
 - **Case submission closes Sun 6 Dec 2026, 11:59 PM IST** (plan final upload by Sat 5 Dec night).
@@ -25,7 +25,8 @@ Source: Android walkthroughs on `26 Nov 2026` (~16 min), `30 Nov 2026` (18 min) 
 
 ## Self-check before you submit
 - [x] Registered on Unstop
-- [ ] Team name on slide 1; second member added or tag removed; "DRAFT" mark removed (`submission/deck/slides.html`, then `python submission/deck/build_deck.py`)
+- [x] Team name and both members on slide 1; "DRAFT" mark removed
+- [ ] Unstop team is named BalanceLens and includes Mukkam Nithish Kumar
 - [ ] PDF renamed with your team name
 - [ ] 5-person user test (`submission/USER_TEST.md`) added to Slide 6
 - [ ] Final commits pushed; repository opens without login; CI passes on the pushed tip

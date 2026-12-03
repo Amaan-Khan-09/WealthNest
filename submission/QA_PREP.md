@@ -15,7 +15,11 @@
 | 27–29 | Pilot | 11 |
 | 29–30 | Close | 12 |
 
-**Individual contribution:** `PENDING: write only what you personally built, decided and tested.` Rehearse: explain one check, one repair rule, the resolution logic and one failure from the code (`statement_guard/validate.py`, `recover.py`, `resolve.py`) without notes.
+**Individual contributions** (each member writes only what they personally built, decided and tested):
+- Mohammed Amaan Khan: `PENDING`
+- Mukkam Nithish Kumar: `PENDING`
+
+ Rehearse: explain one check, one repair rule, the resolution logic and one failure from the code (`statement_guard/validate.py`, `recover.py`, `resolve.py`) without notes.
 
 ## The review step
 

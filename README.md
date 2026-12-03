@@ -94,7 +94,7 @@ submission/        deck/slides.html (editable)  BalanceLens_Tech.pdf  REQUIREMEN
 Things only the team can supply. The checklist with sources is [`submission/REQUIREMENTS_CHECKLIST.md`](submission/REQUIREMENTS_CHECKLIST.md).
 
 1. **Register on Unstop** (the listing shows a registration deadline of 06 Dec 26, 12:00 AM IST).
-2. Team name, any second member, remove the DRAFT mark, rename the PDF, rebuild (`python submission/deck/build_deck.py`).
+2. Team BalanceLens: check both members are in the Unstop team. After any slide edit, rebuild with `python submission/deck/build_deck.py`.
 3. Your individual contribution (Q&A notes). Rewrite deck text in your own words where needed.
 4. Push the commits, check the public link and CI, upload on Unstop.
 5. Optional but valuable: the one app capture at the end of [`docs/audit/AUDIT_EVIDENCE.md`](docs/audit/AUDIT_EVIDENCE.md).
