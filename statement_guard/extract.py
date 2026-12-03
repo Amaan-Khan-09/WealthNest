@@ -292,7 +292,8 @@ def _norm(w: Word) -> str:
     return w.text.lower().strip(":")
 
 
-def find_summary(lines_by_page: list[list[Line]], robust: bool, skip_dated: bool = False) -> dict[str, Decimal]:
+def find_summary(lines_by_page: list[list[Line]], robust: bool, skip_dated: bool = False,
+                 whole: bool = False) -> dict[str, Decimal]:
     """Opening/closing/total labels. Pass 1: value on the same line. Pass 2 (robust only): value printed
     under the label (summary boxes), skipping the table's own header row."""
     out: dict[str, Decimal] = {}
@@ -323,7 +324,7 @@ def find_summary(lines_by_page: list[list[Line]], robust: bool, skip_dated: bool
                                     if _norm(w) in ("total", "opening", "closing"):
                                         break
                                     a = parse_amount(w.text.strip(":"))
-                                    if a and _has_decimals(a):
+                                    if a and (whole or _has_decimals(a)):
                                         val = balance_value(a)
                                         break
                             elif li + 1 < len(lines):
@@ -333,7 +334,7 @@ def find_summary(lines_by_page: list[list[Line]], robust: bool, skip_dated: bool
                                     best = None
                                     for w in nxt.words:
                                         a = parse_amount(w.text)
-                                        if not (a and _has_decimals(a)):
+                                        if not (a and (whole or _has_decimals(a))):
                                             continue
                                         d = min(abs(w.x0 - lx0), abs(w.x1 - lx1), abs(w.xc - (lx0 + lx1) / 2))
                                         if d < 45 and (best is None or d < best[0]):
@@ -493,7 +494,7 @@ def _merge_suffix_words(lines: list[Line]) -> None:
         ln.words = out
 
 
-def extract_robust(doc: pymupdf.Document, name: str = "", fixes: bool = False) -> Statement:
+def extract_robust(doc: pymupdf.Document, name: str = "", fixes: bool = False, whole_rupees: bool = True) -> Statement:
     """fixes=False is the behaviour frozen in bench/LOCK.json. fixes=True adds two post-lock fixes (see docs/RESULTS.md)."""
     pages, dropped = read_words(doc, drop_oversized=True)
     lines_by_page = [group_lines(p) for p in pages]
@@ -545,6 +546,24 @@ def extract_robust(doc: pymupdf.Document, name: str = "", fixes: bool = False) -
             relaxed = pick(toks_body, 1)
             if len(relaxed) == n_roles:
                 clusters = relaxed
+    whole = False
+    if not clusters and fixes and whole_rupees and hdr_cells:
+        # amounts printed without paise: accept whole numbers, but only those sitting under a money column header
+        money_cells = [c for c in hdr_cells if c.role in NUMERIC_ROLES]
+        ints: list[Word] = []
+        for reg in regions:
+            for ln in reg:
+                low_ln = ln.text.lower()
+                if FURNITURE.search(low_ln) or OPENING.search(low_ln) or CLOSING.search(low_ln) or FWD.search(low_ln):
+                    continue
+                for w in ln.words:
+                    a = parse_amount(w.text)
+                    if a and not _has_decimals(a) and a.grouping_ok and any(w.x1 >= c.x0 - 10 and w.x0 <= c.x1 + 10 for c in money_cells):
+                        ints.append(w)
+        found = pick(ints, 1)
+        if money_cells and 1 <= len(found) <= len(money_cells):
+            clusters, whole = found, True
+            notes.append("amounts printed without paise: read from the money columns")
     clusters = sorted(clusters, key=lambda c: c.pos)
     if not clusters:
         notes.append("no numeric columns found")
@@ -553,7 +572,7 @@ def extract_robust(doc: pymupdf.Document, name: str = "", fixes: bool = False) -
     # --- 3. roles for clusters
     role_note = _assign_roles(clusters, hdr_cells, regions, notes, fixes)
 
-    summ = find_summary(lines_by_page, robust=True, skip_dated=fixes)
+    summ = find_summary(lines_by_page, robust=True, skip_dated=fixes, whole=whole)
     rows: list[Txn] = []
     cur: Txn | None = None
     cur_last_y: float | None = None
@@ -637,6 +656,8 @@ def extract_robust(doc: pymupdf.Document, name: str = "", fixes: bool = False) -
                 t = Txn(idx=0, page=pno, date=d, date_text=dtxt, value_date=vd, description=_join(desc_words),
                         ref=_join(ref_words) or None, source_text=ln.text, bbox=ln.bbox, notes=notes_row)
                 _fill_amounts_robust(t, num_words, ind_words, trailing_minus=fixes)
+                if fixes:
+                    _blank_zero_side(t)
                 rows.append(t)
                 cur, cur_last_y = t, ln.y
             elif cur is not None and body and not num_words:
@@ -729,6 +750,15 @@ def _assign_roles(clusters: list[Cluster], hdr: list[HCell] | None, regions: lis
     else:
         notes.append("column structure ambiguous")
     return out
+
+
+def _blank_zero_side(t: Txn) -> None:
+    """Many banks print 0.00 in the column that does not apply. That is a blank, not a second amount."""
+    if t.debit is not None and t.credit is not None:
+        if t.debit == 0 and t.credit != 0:
+            t.debit = None
+        elif t.credit == 0 and t.debit != 0:
+            t.credit = None
 
 
 def _fill_amounts_robust(t: Txn, nw: dict[str, Word], ind_words: list[Word], trailing_minus: bool = False) -> None:

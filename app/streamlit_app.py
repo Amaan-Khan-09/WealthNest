@@ -449,6 +449,17 @@ if stmt.txns:
 if stmt.reviewer_edits:
     changes_panel(stmt)
 
+if st.session_state.get("name") == "6_plausible_but_wrong.pdf":
+    st.info("**What this sample shows.** The statement is correct: money in ₹13,06,760.05, money out ₹5,05,372.51. "
+            "**full_fixed** reads it that way. Switch Pipeline to **baseline** to see a simple parser import it with money out ₹0.00, "
+            "then to **validated** to see the same reading held by the checks.")
+
+if not stmt.txns and stmt.status != Status.UNSUPPORTED:
+    found = [name for name, value in (("opening balance", stmt.opening), ("closing balance", stmt.closing)) if value is not None]
+    st.info(f"**Layout not supported.** Read from this file: {' and '.join(found) if found else 'no balances'}. "
+            "Not read: the transaction table, so nothing is imported. Next step: ask the bank for the e-statement PDF with a "
+            "table that has Date, Description, Debit, Credit and Balance columns, or enter the transactions by hand.")
+
 if stmt.status == Status.NEEDS_REVIEW and stmt.mode not in ("baseline", "naive"):
     if any(f.code == "unanchored" for f in stmt.errors()) and not first_problem(stmt):
         anchor_card(stmt)
@@ -508,6 +519,8 @@ with tab_fix:
     if stmt.status == Status.UNSUPPORTED:
         st.warning("Nothing to edit: the file could not be read. Re-export a text-based PDF from the bank, "
                    "or enter the statement manually.")
+    elif not stmt.txns:
+        st.warning("No transaction rows were read, so there is nothing to edit. The file stays held.")
     else:
         st.caption("Add, delete or change rows. Re-validation applies the same checks; only a clean result unlocks import.")
         df = pd.DataFrame(table_rows(stmt))

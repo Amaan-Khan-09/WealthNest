@@ -78,6 +78,15 @@
    ],
    "reason": "Opt-in path that reads image-only files with offline OCR, then runs the unchanged pipeline. Off by default; the image-only message now says OCR is off.",
    "affects": "Locked benchmark re-run: `full` 87/100 and `full_fixed` 93/100 unchanged (ocr=False never reaches the new code). Measured separately: challenge/OCR_SPEC.md, results/ocr_eval_*.json."
+  },
+  {
+   "files": [
+    "statement_guard/extract.py (fixes=True only)",
+    "statement_guard/pipeline.py",
+    "app/streamlit_app.py"
+   ],
+   "reason": "Outside review (3 Dec 2026): whole-rupee amounts gave zero rows and the app crashed on the empty table. full_fixed now reads whole-number columns under money headers when no decimal columns exist, and treats 0.00 in the unused column as blank. Not applied to the OCR path's whole-number fallback.",
+   "affects": "Locked arm `full` unchanged. Evaluations re-run: see docs/REVIEW_NOTES.md."
   }
  ],
  "integrity": {

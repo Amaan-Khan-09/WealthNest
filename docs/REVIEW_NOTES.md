@@ -84,3 +84,15 @@ because the fixtures contain no such edge cases; they are covered by unit tests 
 | README and scope notes said nothing was claimed about the live app | Reworded: only our own observations are claimed |
 | Fallback screenshots and slide 5 showed the old app design | Re-captured from the current app; the batch screen now shows held statements kept out of Family Net Worth |
 
+## Outside review (3 Dec 2026)
+
+An independent AI review of the live app, without the deck or repository, found a real defect that our own tests missed, because they all used layouts we generate.
+
+| Finding | Fix | Check |
+|---|---|---|
+| A two-row statement gave zero rows and the app crashed (`KeyError`). Cause: amounts without paise were not treated as money | `full_fixed` reads whole-number columns under money headers when no decimal column exists; the app explains an unreadable table instead of crashing | `tests/test_unfamiliar_layouts.py` |
+| (found while reproducing) `0.00` printed in the unused column held a correct statement | treated as blank | same file |
+| The "plausible but wrong" sample showed no expected value | the app states the correct totals and what to switch | app smoke tests |
+
+Locked benchmark, independent set, stress set, review-card comparison and challenge set: re-run, unchanged. The wider point stands: layouts we did not draw are where this reader is least tested.
+

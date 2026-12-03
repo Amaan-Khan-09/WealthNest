@@ -49,7 +49,7 @@ def _read_scan(src: bytes | str | Path, mode: str, name: str, pages: int) -> Sta
     except OcrUnavailable as e:
         return _unsupported(name, f"Image-only PDF (no text layer). {e}.", mode, pages)
     try:
-        st = validate(recover(extract_robust(doc, name, fixes=(mode == "full_fixed"))))
+        st = validate(recover(extract_robust(doc, name, fixes=(mode == "full_fixed"), whole_rupees=False)))
     finally:
         doc.close()
     st.layout_notes.append("read by OCR (RapidOCR); every value was checked against the printed balances, not trusted")
