@@ -7,6 +7,8 @@ not add up, shows the line, and lists every explanation that would fit **without
 > Synthetic data only. No real statement, account or WealthNest data is used anywhere. The only claims about the live WealthNest app are our own observations from synthetic uploads (`docs/audit/AUDIT_EVIDENCE.md`); nothing is claimed about how it works internally.
 > Status of the submission: see [Open items](#open-items).
 
+**Live demo:** https://statement-guard.streamlit.app/ (synthetic sample files; do not upload real statements). It may take a minute to wake if unused.
+
 ## Quick start
 
 Tested on Python 3.14 / Windows 11.

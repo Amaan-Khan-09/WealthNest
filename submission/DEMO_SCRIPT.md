@@ -10,7 +10,7 @@ pip install -r requirements.txt
 streamlit run app/streamlit_app.py
 ```
 
-Open `http://localhost:8501`. Leave **Pipeline = full_fixed**. All files are synthetic. Rehearse twice so the browser is warm and the typing is quick.
+Open `http://localhost:8501`, or the live link https://statement-guard.streamlit.app/ as a backup (open it a few minutes early: a sleeping app takes a while to wake). Leave **Pipeline = full_fixed**. All files are synthetic. Rehearse twice so the browser is warm and the typing is quick.
 
 **Keep this beside you** (the "bank record" you will type for the missing line):
 

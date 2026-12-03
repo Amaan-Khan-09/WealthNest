@@ -10,7 +10,7 @@
 
 ## Link field (GitHub / Figma / PoC)
 `https://github.com/Amaan-Khan-09/WealthNest`
-*(Add your live Streamlit Community Cloud URL beside it once deployed.)*
+Live demo (add if the field takes two links): `https://statement-guard.streamlit.app/`
 
 ## "Top 3 observations from using the app" (max 100 words)
 **Ready to paste (86 words, list numbers not counted). Edit into your own voice.**
