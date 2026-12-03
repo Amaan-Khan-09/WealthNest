@@ -5,7 +5,7 @@
 - **Registration:** Confirmed registered on Unstop (`24 Nov 2026`, screenshot verified `29 Nov 2026`).
 
 ## File
-- Upload: `submission/TeamName_Tech.pdf`, renamed to `<YourTeam>_Tech.pdf` (or `<YourTeam>_Track.pdf` if the Unstop upload form requires `_Track`). **12 slides** (fits both the brief's 12-slide cap and listing's 15-slide cap).
+- Upload: `submission/BalanceLens_Tech.pdf` (use `BalanceLens_Track.pdf` only if the Unstop upload form requires `_Track`). **12 slides** (fits both the brief's 12-slide cap and listing's 15-slide cap).
 - Re-upload is allowed until the deadline; only the last upload counts.
 
 ## Link field (GitHub / Figma / PoC)

@@ -7,9 +7,9 @@ Status: **Met** · **Partial** (stated gap) · **Yours** (only the team can do i
 
 | # | Requirement | Source | Evidence | Status |
 |---|---|---|---|---|
-| 1 | One PDF deck, max 12 slides (cover and thank-you not counted) | Brief p4 | `submission/TeamName_Tech.pdf`, 12 pages including cover | Met |
+| 1 | One PDF deck, max 12 slides (cover and thank-you not counted) | Brief p4 | `submission/BalanceLens_Tech.pdf`, 12 pages including cover | Met |
 | 2 | Listing says max **15** slides | Listing | 12 satisfies both | Met (discrepancy noted) |
-| 3 | File name `TeamName_Tech.pdf` (Listing: `TeamName_Track.pdf`) | Brief p4, Listing | placeholder name | Yours: rename |
+| 3 | File name `TeamName_Tech.pdf` (Listing: `TeamName_Track.pdf`) | Brief p4, Listing | `BalanceLens_Tech.pdf` | Met (check the name matches Unstop) |
 | 4 | First slide: team name, member names, colleges, track, sub-track | Brief p4 | slide 1 | Yours: team name, second member |
 | 5 | PoC link inside the deck and in the form link field | Brief p3–4, Listing | slides 1 and 12; `unstop_form_draft.md` | Met in files |
 | 6 | Links public or view access | Brief p4 | anonymous request returned HTTP 200 on 27 Nov 2026; synced at `422d838` | Met (re-check after final push) |

@@ -78,7 +78,7 @@ tests/             129 tests (1 needs OCR installed): money, validator, PDF pipe
 fixtures/          dev/ holdout/ (generated)  samples/ (6 demo PDFs)  audit/
 results/           eval_*.json  RESULTS_TABLES.md  per_case_*.csv  injection.json  holdings_eval.*  ocr_gate_eval.*  real_format_stress.*  llm_taxonomy.md  summary.json
 docs/              SCOPE_DECISION  ARCHITECTURE  RESULTS  RESOLUTION_RESULTS  REVIEW_NOTES  PILOT_PLAN  audit/ (evidence)  img/
-submission/        deck/slides.html (editable)  TeamName_Tech.pdf  REQUIREMENTS_CHECKLIST.md  unstop_form_draft.md  DEMO_SCRIPT.md  QA_PREP.md
+submission/        deck/slides.html (editable)  BalanceLens_Tech.pdf  REQUIREMENTS_CHECKLIST.md  unstop_form_draft.md  DEMO_SCRIPT.md  QA_PREP.md
 ```
 
 ## How the benchmark stays honest

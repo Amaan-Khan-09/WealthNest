@@ -1,6 +1,6 @@
 """Render slides.html to PDF with headless Edge/Chrome, check the slide limit, and rasterise pages for inspection.
 
-    python submission/deck/build_deck.py            # writes submission/TeamName_Tech.pdf
+    python submission/deck/build_deck.py            # writes submission/BalanceLens_Tech.pdf
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from pathlib import Path
 import pymupdf
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent / "TeamName_Tech.pdf"      # rename to <YourTeam>_Tech.pdf once the team name is final
+OUT = HERE.parent / "BalanceLens_Tech.pdf"   # brief naming pattern: TeamName_Tech.pdf
 BROWSERS = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
