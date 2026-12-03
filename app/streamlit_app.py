@@ -62,8 +62,20 @@ def signed_inr(v: Decimal) -> str:
     return ("+" if v > 0 else "−" if v < 0 else "") + f"₹{fmt_indian(abs(v))}"
 
 
+@st.cache_resource
+def sample_bytes() -> frozenset:
+    return frozenset(p.read_bytes() for p in SAMPLES.glob("*.pdf"))
+
+
 @st.cache_data(show_spinner=False, max_entries=64)
+def _process_sample(data: bytes, mode: str, name: str, ocr: bool):
+    return process(data, mode=mode, name=name, ocr=ocr)
+
+
 def process_cached(data: bytes, mode: str, name: str, ocr: bool = False):
+    """Cache only the bundled samples. The cache is shared by every visitor, so an uploaded file is never put in it."""
+    if data in sample_bytes():
+        return _process_sample(data, mode, name, ocr)
     return process(data, mode=mode, name=name, ocr=ocr)
 
 
